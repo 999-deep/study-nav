@@ -109,7 +109,11 @@ def main():
         out = os.path.join(DATA, f"vocab-{y}.json")
         with open(out, "w", encoding="utf-8") as f:
             json.dump(sub, f, ensure_ascii=False, separators=(",", ":"))
-        print(y, os.path.getsize(out), len(sub["words"]), len(sub["forms"]), len(sub["phrases"]))
+        # 词组表只有 4-6KB，首屏先加载它即可把词组标成可点；单词释义表在后台或点词时再取
+        ph_out = os.path.join(DATA, f"vocab-{y}-phrases.json")
+        with open(ph_out, "w", encoding="utf-8") as f:
+            json.dump({"meta": sub["meta"], "phrases": sub["phrases"]}, f, ensure_ascii=False, separators=(",", ":"))
+        print(y, os.path.getsize(out), len(sub["words"]), len(sub["forms"]), len(sub["phrases"]), "phrases_file", os.path.getsize(ph_out))
 
 
 if __name__ == "__main__":

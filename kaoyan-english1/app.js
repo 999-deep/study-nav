@@ -304,9 +304,11 @@ async function openPaper(year, type){
   var serial = studyViewSerial;
   $("view-paper").innerHTML = '<div class="empty-tip" id="loading-tip" role="status">⏳ 正在加载 ' + year + ' 年真题……</div>';
   try {
-    await Promise.all([studyLoadYear(year), studyLoadVocab(year).catch(function(){})]);
+    // 首屏只等真题正文 + 4KB 词组表（秒开）；单词释义词库在后台预取，点词时若还没好会自动稍等。
+    await Promise.all([studyLoadYear(year), studyLoadPhrases(year).catch(function(){})]);
     if(serial !== studyViewSerial || year !== curYear || type !== curType) return;
     renderPaperBody(year,type,tName);
+    studyLoadVocab(year).catch(function(){});
   } catch(e) {
     if(serial !== studyViewSerial) return;
     $("view-paper").innerHTML = '<div class="empty-tip" role="status">暂时无法加载这一年的内容，请检查网络。<br><button class="pbtn" id="retry-paper">重新加载</button></div>';

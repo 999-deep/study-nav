@@ -135,13 +135,29 @@ async function studyFindContext(w, explicit){
    背单词词库（来自 kaoyan-vocab5）—— 文章内点词 / 点词组即时看释义
    数据文件：data/vocab-exam.json
    ============================================================ */
-var studyVocab = null, studyVocabForms = null, studyPhraseMap = null, studyVocabYear = 0;
+var studyVocab = null, studyVocabForms = null, studyPhraseMap = null, studyVocabYear = 0, studyPhraseYear = 0;
 var studyVocabLoads = Object.create(null);
+var studyPhraseLoads = Object.create(null);
+function studyLoadPhrases(year){
+  year = Number(year) || 0;
+  if(!year) return Promise.resolve();
+  if(studyPhraseMap && (studyPhraseYear === year || studyVocabYear === year)) return Promise.resolve();
+  if(studyPhraseLoads[year]) return studyPhraseLoads[year];
+  studyPhraseLoads[year] = studyFetch("data/vocab-" + year + "-phrases.json").then(function(raw){
+    if(!raw) throw new Error("词组表为空");
+    if(!curYear || year === Number(curYear)){
+      studyPhraseMap = raw.phrases || {};
+      studyPhraseYear = year;
+    }
+    return raw;
+  }).catch(function(e){ delete studyPhraseLoads[year]; throw e; });
+  return studyPhraseLoads[year];
+}
 function studyLoadVocab(year){
   year = Number(year) || 0;
   if(studyVocab && studyVocabYear === year) return Promise.resolve();
   if(studyVocabLoads[year]) return studyVocabLoads[year];
-  // 每套真题只带当年出现的词/词组（约 200KB），不再等整份 1.96MB 词库。
+  // 每套真题只带当年出现的词/词组；首屏不等这个文件，后台预取，点词时随用随取。
   var path = year ? ("data/vocab-" + year + ".json") : "data/vocab-exam.json";
   studyVocabLoads[year] = studyFetch(path).then(function(raw){
     if(!raw || !raw.words) throw new Error("词库格式错误");
@@ -150,6 +166,7 @@ function studyLoadVocab(year){
       studyVocabForms = raw.forms || {};
       studyPhraseMap = raw.phrases || {};
       studyVocabYear = year;
+      studyPhraseYear = year;
     }
     return raw;
   }).catch(function(e){ delete studyVocabLoads[year]; throw e; });
