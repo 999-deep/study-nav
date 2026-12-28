@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>考研英语一真题带学 · 1998-2025</title>
+<meta name="description" content="考研英语一历年真题带学网站：逐句对照翻译、每日打卡、考研倒计时">
+<link rel="stylesheet" href="styles.css?v=20261228-reading-v3">
+<script>if(location.protocol==='file:')document.write('<script src="data/all-data.js?v=20261228-filefix"><\/script>');</script>
+</head>
+<body>
+
+<!-- ===================== 顶部导航栏 ===================== -->
+<nav id="navbar">
+  <button id="hamburger" title="菜单">☰</button>
+  <div class="logo" onclick="switchView('home')">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V4H6.5A2.5 2.5 0 0 0 4 6.5v13z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg>
+    <span>考研英一带学</span>
+  </div>
+  <!-- 考研倒计时：固定常驻，目标 2027-12-18 -->
+  <div id="countdown" title="2027年考研：2027年12月18日">
+    <span class="cd-label">距离 2027 考研还有</span>
+    <span class="cd-time" id="cd-text">--天--时--分--秒</span>
+  </div>
+  <div id="font-size-box">
+    <button class="nav-btn" onclick="changeFont(-1)" title="减小字体">A-</button>
+    <button class="nav-btn" onclick="changeFont(1)" title="增大字体">A+</button>
+  </div>
+  <button class="nav-btn" id="zh-toggle" onclick="toggleZh()" title="展开全部译文">译</button>
+  <button class="nav-btn" id="theme-btn" onclick="toggleTheme()" title="日间/夜间切换">🌙</button>
+</nav>
+
+<!-- ===================== 主体布局 ===================== -->
+<div id="layout">
+  <!-- 左侧：年份 + 题型筛选 -->
+  <aside id="sidebar">
+    <div class="side-title">📌 真题年份（1998-2025）</div>
+    <div class="year-grid" id="year-grid"></div>
+    <div class="side-title">📚 题型模块</div>
+    <div class="type-list" id="type-list"></div>
+    <div class="side-title">🔤 单词查询</div>
+    <div id="dict-box">
+      <div class="dict-search">
+        <input id="dict-input" type="text" placeholder="输入英文单词，回车查询" autocomplete="off" spellcheck="false">
+        <button class="pbtn" id="dict-go" title="查询">查</button>
+      </div>
+      <div id="dict-result"><div class="dict-tip">点击高亮词或双击英文查词；优先显示原句词义，也可输入单词或短语</div></div>
+    </div>
+    <div class="side-title">📒 生词库 <span id="wb-count" class="badge"></span></div>
+    <div id="wb-side">
+      <div class="dict-tip" id="wb-side-tip">文章里点任意单词/词组会默认加入生词库，可导出背诵</div>
+      <div class="wb-side-summary"><span class="wb-open" onclick="renderWordbook();switchView('wordbook')">📚 打开生词库 →</span></div>
+    </div>
+    <div class="side-title">⭐ 我的收藏</div>
+    <div id="fav-list"><div class="empty-tip" style="padding:12px 0;font-size:.8rem">暂无收藏</div></div>
+  </aside>
+  <div id="sidebar-mask" onclick="closeSidebar()"></div>
+
+  <!-- 中间正文区 -->
+  <main id="main">
+    <!-- 视图：首页 -->
+    <section class="view active" id="view-home">
+      <div class="hero">
+        <h1>📚 考研英语一真题带学</h1>
+        <p>1998-2025 历年真题 · 逐句对照翻译 · 核心词汇高亮 · 每日打卡</p>
+        <div class="cd-big" id="cd-text-big">--</div>
+      </div>
+      <div class="card">
+        <h2>🎯 今日学习任务 <span class="sub" id="today-date"></span></h2>
+        <div id="today-tasks"></div>
+        <div id="today-progress">
+          <div class="pbar"><div id="tp-bar" style="width:0%"></div></div>
+          <div class="ptext" id="tp-text">今日进度 0/5</div>
+        </div>
+      </div>
+      <div class="card">
+        <h2>📅 打卡日历 <span class="sub">每日完成 5 项即自动打卡</span></h2>
+        <div id="cal-header">
+          <button onclick="calMove(-1)">‹ 上月</button>
+          <div id="cal-title"></div>
+          <button onclick="calMove(1)">下月 ›</button>
+        </div>
+        <div id="calendar"></div>
+        <div id="stat-line"></div>
+      </div>
+      <div class="card">
+        <h2>📈 总体进度 <span class="sub">已收录 <span id="stat-papers">0</span> 套模块内容</span></h2>
+        <div id="stat-overall"></div>
+      </div>
+      <div class="card">
+        <h2>☁️ 数据备份与同步 <span class="sub">导出备份 · 可选云同步</span></h2>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <button class="pbtn" onclick="exportJSON()">⬇️ 导出学习数据 (JSON)</button>
+          <button class="pbtn" onclick="document.getElementById('import-file').click()">⬆️ 导入学习数据</button>
+          <input type="file" id="import-file" accept=".json" style="display:none" onchange="importJSON(this)">
+          <button class="pbtn" onclick="syncSettings()">⚙️ Supabase 同步设置</button>
+          <button class="pbtn" onclick="supabasePush()">☁️ 上传学习记录</button>
+          <button class="pbtn" onclick="supabasePull()">⬇️ 拉取学习记录</button>
+        </div>
+        <div class="ptext" style="margin-top:8px;color:var(--fg2);font-size:.8rem" id="sync-status">打卡数据默认保存在本机浏览器；配置 Supabase 后可多设备同步。</div>
+      </div>
+    </section>
+
+    <!-- 视图：生词库 -->
+    <section class="view" id="view-wordbook">
+      <div class="paper-head">
+        <h1>📒 我的生词库</h1>
+        <div class="meta" id="wb-head-meta">0 词</div>
+        <div class="paper-actions">
+          <button class="pbtn" onclick="renderWordbook()">🔄 刷新</button>
+          <button class="pbtn" onclick="wbPrint()">📄 导出背诵 PDF</button>
+          <button class="pbtn" onclick="wbExportTxt()">⬇️ 导出 TXT</button>
+          <button class="pbtn" onclick="wbClear()">🗑 清空生词库</button>
+          <button class="pbtn" onclick="exportJSON()">⬇️ 随学习数据导出</button>
+        </div>
+      </div>
+      <div id="wb-list"></div>
+    </section>
+
+    <!-- 视图：真题内容 -->
+    <section class="view" id="view-paper"></section>
+  </main>
+</div>
+
+<button id="back-top" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+<footer>
+  <p>考研英语一真题带学网站 · 逐句阅读 · 语境查词 · 学习记录保存在当前浏览器</p>
+</footer>
+<div id="toast"></div>
+
+<!-- Static assets and year files must be deployed together; see README.md. -->
+<script defer src="manifest.js?v=20261228-reading-v3"></script>
+<script defer src="study.js?v=20261228-reading-v3"></script>
+<script defer src="learning.js?v=20261228-reading-v3"></script>
+<script defer src="app.js?v=20261228-reading-v3"></script>
+</body>
+</html>

@@ -1,0 +1,259 @@
+/* ============================================================
+   云同步账号 · 悬浮入口 + 登录/注册弹窗样式
+   与错题本同一套橙红主色，兼容各站暗色主题
+   ============================================================ */
+
+.ctb-cloud-pill {
+  position: fixed;
+  right: 18px;
+  bottom: 78px;
+  z-index: 2147481990;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 13px;
+  border: 1px solid #e2b266;
+  border-radius: 999px;
+  background: #fffaf0;
+  color: #9a5a00;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft YaHei", sans-serif;
+  font-size: 12.5px;
+  font-weight: 600;
+  line-height: 1.4;
+  white-space: nowrap;
+  cursor: pointer;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, .14);
+  transition: background .15s ease, border-color .15s ease, color .15s ease, transform .1s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+.ctb-cloud-pill:hover { background: #ffeccc; border-color: #d98a1c; color: #7a4300; }
+.ctb-cloud-pill:active { transform: scale(.96); }
+.ctb-cloud-pill:focus-visible { outline: 2px solid #e8590c; outline-offset: 2px; }
+.ctb-cloud-pill .ctb-cloud-dot {
+  width: 7px; height: 7px; border-radius: 50%;
+  background: #b8b8b8; flex: 0 0 auto;
+}
+.ctb-cloud-pill.is-on { background: #e8590c; border-color: #e8590c; color: #fff; }
+.ctb-cloud-pill.is-on .ctb-cloud-dot { background: #b7f7c6; }
+.ctb-cloud-pill.is-on:hover { background: #cf4a05; border-color: #cf4a05; color: #fff; }
+.ctb-cloud-pill.is-busy .ctb-cloud-dot { background: #ffe08a; animation: ctbCloudPulse 1s ease-in-out infinite; }
+.ctb-cloud-pill.is-err { background: #fff1f0; border-color: #f0a39b; color: #a8261a; }
+.ctb-cloud-pill.is-err .ctb-cloud-dot { background: #e5484d; }
+@keyframes ctbCloudPulse { 0%, 100% { opacity: 1; } 50% { opacity: .25; } }
+
+html[data-theme="dark"] .ctb-cloud-pill,
+html.dark .ctb-cloud-pill,
+html.night .ctb-cloud-pill { background: #3a2a16; border-color: #8a6428; color: #ffd08a; }
+html[data-theme="dark"] .ctb-cloud-pill:hover,
+html.dark .ctb-cloud-pill:hover,
+html.night .ctb-cloud-pill:hover { background: #4a3519; border-color: #c08a36; color: #ffe2b0; }
+html[data-theme="dark"] .ctb-cloud-pill.is-on,
+html.dark .ctb-cloud-pill.is-on,
+html.night .ctb-cloud-pill.is-on { background: #e8590c; border-color: #e8590c; color: #fff; }
+
+/* ---------------- 弹窗 ---------------- */
+.ctb-cloud-mask {
+  position: fixed;
+  inset: 0;
+  z-index: 2147483600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+  background: rgba(15, 23, 42, .46);
+  -webkit-backdrop-filter: blur(2px);
+  backdrop-filter: blur(2px);
+}
+.ctb-cloud-mask[hidden] { display: none; }
+.ctb-cloud-modal {
+  width: 100%;
+  max-width: 400px;
+  max-height: 88vh;
+  overflow: auto;
+  padding: 0;
+  border-radius: 16px;
+  background: #fff;
+  color: #1f2937;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft YaHei", sans-serif;
+  font-size: 14px;
+  line-height: 1.6;
+  box-shadow: 0 18px 60px rgba(0, 0, 0, .26);
+}
+.ctb-cloud-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 18px;
+  border-bottom: 1px solid #f0e6d8;
+  background: #fffaf2;
+  border-radius: 16px 16px 0 0;
+}
+.ctb-cloud-head b { font-size: 15px; color: #7a4300; }
+.ctb-cloud-x {
+  width: 30px; height: 30px; border: 0; border-radius: 8px;
+  background: transparent; color: #8a6a3a; font-size: 20px; line-height: 1;
+  cursor: pointer;
+}
+.ctb-cloud-x:hover { background: #f4e7d2; color: #5c3d12; }
+.ctb-cloud-body { padding: 16px 18px 18px; }
+.ctb-cloud-body p { margin: 0 0 10px; }
+.ctb-cloud-muted { color: #6b7280; font-size: 12.5px; line-height: 1.65; }
+.ctb-cloud-steps { margin: 0 0 12px; padding-left: 18px; color: #4b5563; font-size: 12.5px; line-height: 1.75; }
+.ctb-cloud-steps code {
+  padding: 1px 5px; border-radius: 4px; background: #f3f4f6; color: #b45309;
+  font-family: ui-monospace, Consolas, monospace; font-size: 12px; word-break: break-all;
+}
+.ctb-cloud-field { display: block; margin: 0 0 10px; }
+.ctb-cloud-field span { display: block; margin: 0 0 4px; font-size: 12.5px; font-weight: 600; color: #4b5563; }
+.ctb-cloud-field input {
+  width: 100%; box-sizing: border-box;
+  padding: 9px 11px;
+  border: 1px solid #e5d5bd;
+  border-radius: 9px;
+  background: #fffdf9;
+  color: #1f2937;
+  font-family: inherit;
+  font-size: 14px;
+  outline: none;
+  transition: border-color .15s ease, box-shadow .15s ease;
+}
+.ctb-cloud-field input:focus { border-color: #e8590c; box-shadow: 0 0 0 3px rgba(232, 89, 12, .14); }
+.ctb-cloud-tabs { display: flex; gap: 6px; margin: 0 0 14px; padding: 4px; border-radius: 10px; background: #f6efe4; }
+.ctb-cloud-tabs button {
+  flex: 1 1 0;
+  padding: 7px 0;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: #8a6a3a;
+  font-family: inherit;
+  font-size: 13.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.ctb-cloud-tabs button.active { background: #fff; color: #b45309; box-shadow: 0 1px 4px rgba(0, 0, 0, .1); }
+.ctb-cloud-btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 100%;
+  margin: 4px 0 0;
+  padding: 10px 14px;
+  border: 0;
+  border-radius: 10px;
+  background: #e8590c;
+  color: #fff;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background .15s ease, opacity .15s ease;
+}
+.ctb-cloud-btn:hover { background: #cf4a05; }
+.ctb-cloud-btn:disabled { opacity: .55; cursor: not-allowed; }
+.ctb-cloud-btn.ghost {
+  background: #fff;
+  color: #7a4300;
+  border: 1px solid #e2b266;
+}
+.ctb-cloud-btn.ghost:hover { background: #fff3df; }
+.ctb-cloud-btn.ghost + .ctb-cloud-btn.ghost { margin-top: 8px; }
+.ctb-cloud-msg {
+  display: none;
+  margin: 10px 0 0;
+  padding: 8px 10px;
+  border-radius: 8px;
+  font-size: 12.5px;
+  line-height: 1.55;
+  word-break: break-word;
+}
+.ctb-cloud-msg.show { display: block; }
+.ctb-cloud-msg.ok { background: #ecfdf3; color: #067647; border: 1px solid #b7ebc9; }
+.ctb-cloud-msg.err { background: #fff1f0; color: #a8261a; border: 1px solid #f5c2bd; }
+.ctb-cloud-account {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  margin: 0 0 12px; padding: 10px 12px;
+  border: 1px solid #f0e2cc; border-radius: 10px; background: #fffaf2;
+}
+.ctb-cloud-account .mail {
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  font-weight: 700; color: #5c3d12; font-size: 13.5px;
+}
+.ctb-cloud-badge {
+  flex: 0 0 auto; padding: 2px 8px; border-radius: 999px;
+  background: #e9f9ef; color: #067647; font-size: 11.5px; font-weight: 700;
+}
+.ctb-cloud-badge.warn { background: #fff4e5; color: #b45309; }
+.ctb-cloud-badge.err { background: #fee4e2; color: #a8261a; }
+.ctb-cloud-info { margin: 0 0 12px; padding: 0; list-style: none; font-size: 12.5px; color: #4b5563; }
+.ctb-cloud-info li { display: flex; justify-content: space-between; gap: 12px; padding: 4px 0; border-bottom: 1px dashed #f0e6d8; }
+.ctb-cloud-info li:last-child { border-bottom: 0; }
+.ctb-cloud-info b { color: #1f2937; font-weight: 600; text-align: right; word-break: break-word; }
+.ctb-cloud-link {
+  display: inline-block; margin-top: 10px; padding: 0; border: 0; background: none;
+  color: #9a5a00; font-family: inherit; font-size: 12px; text-decoration: underline; cursor: pointer;
+}
+
+html[data-theme="dark"] .ctb-cloud-modal,
+html.dark .ctb-cloud-modal,
+html.night .ctb-cloud-modal { background: #231a11; color: #f1e5d3; }
+html[data-theme="dark"] .ctb-cloud-head,
+html.dark .ctb-cloud-head,
+html.night .ctb-cloud-head { background: #2d2114; border-bottom-color: #4a3823; }
+html[data-theme="dark"] .ctb-cloud-head b,
+html.dark .ctb-cloud-head b,
+html.night .ctb-cloud-head b { color: #ffd08a; }
+html[data-theme="dark"] .ctb-cloud-x,
+html.dark .ctb-cloud-x,
+html.night .ctb-cloud-x { color: #d8b27a; }
+html[data-theme="dark"] .ctb-cloud-x:hover,
+html.dark .ctb-cloud-x:hover,
+html.night .ctb-cloud-x:hover { background: #4a3519; color: #ffe2b0; }
+html[data-theme="dark"] .ctb-cloud-muted,
+html.dark .ctb-cloud-muted,
+html.night .ctb-cloud-muted { color: #b9aa96; }
+html[data-theme="dark"] .ctb-cloud-steps,
+html.dark .ctb-cloud-steps,
+html.night .ctb-cloud-steps { color: #cdbfa9; }
+html[data-theme="dark"] .ctb-cloud-steps code,
+html.dark .ctb-cloud-steps code,
+html.night .ctb-cloud-steps code { background: #3a2c1f; color: #ffc46b; }
+html[data-theme="dark"] .ctb-cloud-field span,
+html.dark .ctb-cloud-field span,
+html.night .ctb-cloud-field span { color: #cdbfa9; }
+html[data-theme="dark"] .ctb-cloud-field input,
+html.dark .ctb-cloud-field input,
+html.night .ctb-cloud-field input { background: #1b130c; border-color: #4a3823; color: #f1e5d3; }
+html[data-theme="dark"] .ctb-cloud-tabs,
+html.dark .ctb-cloud-tabs,
+html.night .ctb-cloud-tabs { background: #2d2114; }
+html[data-theme="dark"] .ctb-cloud-tabs button,
+html.dark .ctb-cloud-tabs button,
+html.night .ctb-cloud-tabs button { color: #c9a978; }
+html[data-theme="dark"] .ctb-cloud-tabs button.active,
+html.dark .ctb-cloud-tabs button.active,
+html.night .ctb-cloud-tabs button.active { background: #46331f; color: #ffd08a; }
+html[data-theme="dark"] .ctb-cloud-btn.ghost,
+html.dark .ctb-cloud-btn.ghost,
+html.night .ctb-cloud-btn.ghost { background: #2d2114; color: #ffd08a; border-color: #6d5226; }
+html[data-theme="dark"] .ctb-cloud-account,
+html.dark .ctb-cloud-account,
+html.night .ctb-cloud-account { background: #2d2114; border-color: #4a3823; }
+html[data-theme="dark"] .ctb-cloud-account .mail,
+html.dark .ctb-cloud-account .mail,
+html.night .ctb-cloud-account .mail { color: #ffd08a; }
+html[data-theme="dark"] .ctb-cloud-info,
+html.dark .ctb-cloud-info,
+html.night .ctb-cloud-info { color: #c9b9a3; }
+html[data-theme="dark"] .ctb-cloud-info b,
+html.dark .ctb-cloud-info b,
+html.night .ctb-cloud-info b { color: #f1e5d3; }
+html[data-theme="dark"] .ctb-cloud-info li,
+html.dark .ctb-cloud-info li,
+html.night .ctb-cloud-info li { border-bottom-color: #3f2f1d; }
+html[data-theme="dark"] .ctb-cloud-link,
+html.dark .ctb-cloud-link,
+html.night .ctb-cloud-link { color: #ffc46b; }
+
+@media (max-width: 520px) {
+  .ctb-cloud-pill { padding: 6px 10px; font-size: 12px; }
+  .ctb-cloud-modal { max-width: 100%; }
+}

@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>6.2 总线事务和定时 · 第6章 · 408计组带学</title>
+<style>
+/* 408 计组带学站 · 截图风格改版：蓝色顶栏 + 左侧深色目录 + 白卡片主区 */
+:root {
+  --blue: #93814f;        /* 主色：卡其 */
+  --blue-strong: #7c6c3f;
+  --blue-deep: #6b5c33;
+  --blue-light: #ab9760;
+  --page-bg: #f4f0e4;
+  --card-bg: #ffffff;
+  --fg: #2b2820;
+  --fg-soft: #7d7660;
+  --border: #e6dfc9;
+  --accent: #93814f;
+  --accent-soft: #efe8d2;
+  --code-bg: #f1ecdd;
+  --warn-bg: #fdf6e4;   --warn-border: #d97706;   --warn-ink: #92600a;
+  --tip-bg: #eef6e8;    --tip-border: #4e8a3c;    --tip-ink: #3f7431;
+  --ext-bg: #f3eefe;    --ext-border: #7c3aed;    --ext-ink: #6d28d9;
+  --key-bg: #f3ecd7;    --key-border: #93814f;    --key-ink: #6e5f38;
+  --side-bg: #262115;
+  --side-ink: #d9d2be;
+  --side-dim: #a89e80;
+  --topbar-h: 60px;
+  --side-w: 296px;
+  --radius: 14px;
+  --shadow: 0 1px 2px rgba(70, 58, 24, .06), 0 8px 24px -12px rgba(70, 58, 24, .18);
+}
+[data-theme="dark"] {
+  --blue: #c9b37e;
+  --blue-strong: #dbc99c;
+  --blue-deep: #a8935f;
+  --blue-light: #8a7a4e;
+  --page-bg: #14120c;
+  --card-bg: #1c1913;
+  --fg: #e8e2d0;
+  --fg-soft: #a89f87;
+  --border: #362f20;
+  --accent: #c9b37e;
+  --accent-soft: #2c2617;
+  --code-bg: #262215;
+  --warn-bg: #2b2310;   --warn-border: #b48a2a;  --warn-ink: #e2b94f;
+  --tip-bg: #16240f;    --tip-border: #5a9440;   --tip-ink: #93c975;
+  --ext-bg: #221a38;    --ext-border: #9268e8;   --ext-ink: #b394f5;
+  --key-bg: #292314;    --key-border: #c9b37e;   --key-ink: #dbc794;
+  --side-bg: #1a1710;
+  --shadow: 0 1px 2px rgba(0,0,0,.4), 0 10px 28px -14px rgba(0,0,0,.6);
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; font-size: 16px; }
+body {
+  margin: 0;
+  font-family: "Segoe UI", "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", sans-serif;
+  background: var(--page-bg);
+  color: var(--fg);
+  line-height: 1.75;
+}
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+/* ============ 顶部栏 ============ */
+.topbar {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 50;
+  height: var(--topbar-h);
+  background: linear-gradient(90deg, var(--blue-deep), var(--blue) 55%, var(--blue-light));
+  color: #fff; box-shadow: 0 2px 10px rgba(84, 68, 26, .35);
+}
+.topbar-inner {
+  max-width: 1440px; margin: 0 auto; height: 100%;
+  display: flex; align-items: center; gap: 1rem; padding: 0 1.1rem;
+}
+.topbar-brand {
+  color: #fff; font-weight: 800; font-size: 1.12rem; white-space: nowrap;
+  display: flex; align-items: baseline; gap: .6rem; min-width: 0;
+}
+.topbar-brand:hover { text-decoration: none; }
+.topbar-tag { font-size: .74rem; font-weight: 500; opacity: .85; }
+.searchbox { position: relative; flex: 1; max-width: 460px; margin-left: auto; }
+.searchbox .search-ico {
+  position: absolute; left: .8rem; top: 50%; transform: translateY(-50%);
+  font-size: .85rem; opacity: .85; pointer-events: none;
+}
+.searchbox input {
+  width: 100%; height: 38px; border-radius: 999px; border: 1px solid rgba(255,255,255,.25);
+  background: rgba(255,255,255,.14); color: #fff; padding: 0 1rem 0 2.2rem;
+  font-size: .88rem; outline: none; backdrop-filter: blur(4px);
+}
+.searchbox input::placeholder { color: rgba(255,255,255,.75); }
+.searchbox input:focus { background: rgba(255,255,255,.22); }
+#searchResults {
+  position: absolute; top: calc(100% + 8px); left: 0; right: 0; margin: 0; padding: .35rem;
+  list-style: none; background: var(--card-bg); color: var(--fg);
+  border: 1px solid var(--border); border-radius: 12px; box-shadow: var(--shadow);
+  display: none; max-height: 380px; overflow: auto; z-index: 60;
+}
+#searchResults.open { display: block; }
+#searchResults a {
+  display: block; padding: .5rem .7rem; border-radius: 8px; color: var(--fg);
+}
+#searchResults a:hover, #searchResults a.sel { background: var(--accent-soft); text-decoration: none; }
+#searchResults .r-t { font-weight: 600; font-size: .9rem; }
+#searchResults .r-h { font-size: .78rem; color: var(--fg-soft); margin-top: .1rem; }
+#searchResults .none { padding: .6rem .7rem; color: var(--fg-soft); font-size: .85rem; }
+.topbar-actions { display: flex; gap: .45rem; }
+.icon-btn {
+  height: 34px; min-width: 34px; padding: 0 .55rem; border-radius: 9px; cursor: pointer;
+  border: 1px solid rgba(255,255,255,.3); background: rgba(255,255,255,.12); color: #fff;
+  font-size: .82rem; font-weight: 700; line-height: 1;
+}
+.icon-btn:hover { background: rgba(255,255,255,.24); }
+.icon-btn.side-only { display: none; }
+
+/* ============ 左侧目录栏 ============ */
+.sidebar {
+  position: fixed; top: var(--topbar-h); bottom: 0; left: 0; z-index: 40;
+  width: var(--side-w); background: var(--side-bg); color: var(--side-ink);
+  overflow-y: auto; padding: 1rem .85rem 2.2rem;
+  border-right: 1px solid rgba(255,255,255,.06);
+  scrollbar-width: thin; scrollbar-color: rgba(255,255,255,.18) transparent;
+}
+.sidebar::-webkit-scrollbar { width: 8px; }
+.sidebar::-webkit-scrollbar-thumb { background: rgba(255,255,255,.16); border-radius: 8px; }
+.side-brand {
+  border: 1px solid rgba(255,255,255,.22); border-radius: 12px;
+  padding: .9rem .8rem; text-align: center; margin: .2rem .1rem 1.1rem;
+}
+.side-logo {
+  display: inline-block; border: 1.5px solid rgba(255,255,255,.5); border-radius: 8px;
+  padding: .3rem .5rem; font-weight: 800; letter-spacing: .35rem; font-size: .95rem;
+  color: #fff; margin-bottom: .45rem;
+}
+.side-brand-t1 { font-size: .8rem; color: #efe9d4; font-weight: 600; }
+.side-brand-t2 { font-size: .72rem; color: var(--side-dim); margin-top: .1rem; }
+.side-group { margin-bottom: 1.25rem; }
+.side-group-head {
+  display: flex; align-items: center; justify-content: space-between; gap: .5rem;
+  padding: .25rem .45rem .5rem; color: #f5f1e2; font-weight: 700; font-size: .86rem;
+}
+.side-counter {
+  flex: none; font-size: .7rem; font-weight: 600; color: #e8e1c8;
+  background: rgba(255,255,255,.12); border-radius: 999px; padding: .05rem .55rem;
+}
+.side-group ul { list-style: none; margin: 0; padding: 0; }
+.side-item {
+  display: flex; align-items: center; border-radius: 9px; margin: .1rem 0;
+}
+.side-item > a {
+  flex: 1; color: #e8e2cd; font-weight: 700; font-size: .88rem;
+  padding: .5rem .6rem; min-width: 0;
+}
+.side-item > a:hover { color: #fff; text-decoration: none; background: rgba(255,255,255,.07); border-radius: 9px; }
+.side-arrow {
+  flex: none; border: 0; background: none; color: var(--side-dim); cursor: pointer;
+  font-size: .62rem; padding: .55rem .65rem; transition: transform .15s;
+}
+.side-item.expanded > .side-arrow { transform: rotate(90deg); color: #fff; }
+.side-sub { list-style: none; margin: 0; padding: 0 .25rem 0 .9rem; display: none; }
+.side-item.expanded + .side-sub { display: block; }
+.side-sub a {
+  display: flex; align-items: center; gap: .4rem;
+  color: var(--side-ink); font-size: .8rem; padding: .34rem .6rem; border-radius: 8px;
+}
+.side-sub a:hover { background: rgba(255,255,255,.07); color: #fff; text-decoration: none; }
+.side-sub a.active { background: var(--blue); color: #fff; font-weight: 600; }
+.side-sub a.visited::before { content: "✓"; color: #5bd08a; font-weight: 700; font-size: .72rem; }
+.side-sub a.active.visited::before { color: #c7f0d8; }
+.side-backdrop { display: none; }
+
+/* ============ 主区 ============ */
+.main-wrap {
+  margin: var(--topbar-h) 0 0 calc(var(--side-w));
+  padding: 1.4rem 1.5rem 3.5rem; max-width: 1240px;
+}
+.content-card {
+  background: var(--card-bg); border: 1px solid var(--border);
+  border-radius: var(--radius); box-shadow: var(--shadow);
+  padding: 1.6rem 2rem 2rem; margin-bottom: 1.4rem;
+}
+.crumbs { font-size: .82rem; color: var(--fg-soft); margin: 0 0 .9rem; }
+.crumbs a { color: var(--fg-soft); }
+.crumbs a:hover { color: var(--accent); }
+
+h1 { font-size: 1.5rem; line-height: 1.4; margin: .3rem 0 1rem; }
+h2 { font-size: 1.26rem; margin: 2rem 0 .8rem; padding-bottom: .3rem; border-bottom: 1px solid var(--border); }
+h3 { font-size: 1.08rem; margin: 1.5rem 0 .6rem; }
+h4 { font-size: .98rem; margin: 1.2rem 0 .5rem; }
+.sec-id { color: var(--accent); font-family: Consolas, monospace; margin-right: .35em; }
+
+/* ============ 首页 hero ============ */
+.hero { padding: .6rem .2rem .4rem; }
+.hero-top { display: flex; gap: 1rem; align-items: flex-start; }
+.hero-logo {
+  flex: none; width: 58px; height: 58px; border-radius: 50%;
+  border: 2px solid var(--blue); color: var(--blue);
+  display: flex; align-items: center; justify-content: center;
+  font-size: .82rem; font-weight: 800; letter-spacing: .1em; text-align: center; line-height: 1.2;
+}
+.hero h1 { font-size: 1.62rem; margin: .1rem 0 .4rem; }
+.hero .sub { color: var(--fg-soft); margin: .2rem 0 0; }
+.quote-box {
+  margin: 1.1rem 0; background: var(--key-bg); border: 1px dashed var(--key-border);
+  border-radius: 10px; padding: .65rem 1rem; text-align: center;
+  color: var(--key-ink); font-weight: 700; letter-spacing: .12em; font-size: .95rem;
+}
+.quote-box .qmeta { font-weight: 400; letter-spacing: 0; font-size: .78rem; color: var(--fg-soft); margin-left: .8rem; }
+.checkin-card {
+  display: flex; align-items: center; gap: 1rem; flex-wrap: wrap;
+  border: 1px dashed var(--border); border-radius: 12px; padding: .8rem 1rem; margin: 1rem 0;
+}
+.btn-pill {
+  display: inline-flex; align-items: center; gap: .4em;
+  background: var(--blue); color: #fff; font-weight: 700; font-size: .95rem;
+  border: 0; border-radius: 999px; padding: .55rem 1.3rem; cursor: pointer;
+}
+.btn-pill:hover { background: var(--blue-strong); }
+.btn-pill.done { background: #16a34a; cursor: default; }
+.checkin-stat { font-size: .92rem; color: var(--fg); }
+.checkin-stat b { font-size: 1.05rem; }
+.checkin-card a { font-size: .88rem; }
+.tag-legend { font-size: .86rem; color: var(--fg-soft); margin-top: .9rem; }
+.tag-legend b { color: var(--fg); }
+
+/* ============ 卡片宫格 ============ */
+.card-grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 1.1rem; margin: 0 0 1.4rem;
+}
+.info-card {
+  position: relative; background: var(--card-bg); border: 1px solid var(--border);
+  border-top: 3px solid var(--blue); border-radius: var(--radius); box-shadow: var(--shadow);
+  padding: 1.15rem 1.2rem 1.2rem; display: flex; flex-direction: column;
+}
+.info-card .ic-emoji { font-size: 1.5rem; }
+.info-card .ic-badge {
+  position: absolute; top: 1.05rem; right: 1.1rem;
+  font-size: .72rem; color: var(--fg-soft); background: var(--page-bg);
+  border-radius: 999px; padding: .12rem .6rem;
+}
+.info-card h3 { margin: .55rem 0 .4rem; font-size: 1.05rem; }
+.info-card p { margin: 0 0 .95rem; font-size: .86rem; color: var(--fg-soft); flex: 1; }
+.card-btn {
+  align-self: flex-start; display: inline-block; background: var(--blue); color: #fff;
+  font-weight: 700; font-size: .88rem; border-radius: 9px; padding: .45rem 1.05rem;
+}
+.card-btn:hover { background: var(--blue-strong); text-decoration: none; }
+
+/* 内容组件（保持原类名） */
+.card {
+  background: var(--page-bg); border: 1px solid var(--border);
+  border-radius: 10px; padding: 1rem 1.25rem; margin: 1rem 0;
+}
+.callout { border-left: 4px solid var(--border); background: var(--page-bg); border-radius: 0 8px 8px 0; padding: .7rem 1rem; margin: 1rem 0; }
+.callout .tag { font-weight: 700; font-size: .85rem; display: inline-block; margin-right: .4em; }
+.callout.exam { background: var(--key-bg); border-color: var(--key-border); }
+.callout.exam .tag { color: var(--key-ink); }
+.callout.warn { background: var(--warn-bg); border-color: var(--warn-border); }
+.callout.warn .tag { color: var(--warn-ink); }
+.callout.tip { background: var(--tip-bg); border-color: var(--tip-border); }
+.callout.tip .tag { color: var(--tip-ink); }
+.callout.ext { background: var(--ext-bg); border-color: var(--ext-border); }
+.callout.ext .tag { color: var(--ext-ink); }
+.badge-ext {
+  display: inline-block; font-size: .78rem; font-weight: 600; vertical-align: middle;
+  color: var(--ext-ink); border: 1px solid var(--ext-border);
+  border-radius: 999px; padding: 0 .6em; margin-left: .5em; background: var(--ext-bg);
+}
+
+figure { margin: 1.4rem auto; text-align: center; max-width: 100%; }
+figure img {
+  max-width: 100%; height: auto; border: 1px solid var(--border);
+  border-radius: 8px; background: #fff; padding: .35rem;
+}
+figure figcaption { font-size: .88rem; color: var(--fg-soft); margin-top: .45rem; }
+
+table { border-collapse: collapse; margin: 1rem auto; max-width: 100%; display: block; overflow-x: auto; }
+th, td { border: 1px solid var(--border); padding: .42rem .8rem; text-align: center; }
+th { background: var(--page-bg); font-weight: 600; }
+tbody tr:nth-child(even) { background: var(--page-bg); }
+table.small td, table.small th { padding: .3rem .55rem; font-size: .9rem; }
+
+code, pre { font-family: Consolas, "JetBrains Mono", "Courier New", monospace; }
+code { background: var(--code-bg); border-radius: 4px; padding: .1em .4em; font-size: .92em; }
+pre { background: var(--code-bg); border-radius: 8px; padding: .8rem 1rem; overflow-x: auto; line-height: 1.5; }
+pre code { background: none; padding: 0; }
+.bin { letter-spacing: .06em; }
+
+.map-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: .8rem; margin: 1rem 0; }
+.map-card { border: 1px solid var(--border); border-radius: 10px; padding: .8rem 1rem; background: var(--card-bg); }
+.map-card a.sec-link { display: block; font-weight: 600; margin-bottom: .15rem; }
+.map-card .desc { font-size: .86rem; color: var(--fg-soft); }
+
+.q-item { border: 1px solid var(--border); border-radius: 10px; padding: .9rem 1.1rem; margin: 1.1rem 0; background: var(--card-bg); }
+.q-item .q-no { font-weight: 700; color: var(--accent); margin-right: .5em; }
+.q-item ol.options { list-style: upper-alpha; padding-left: 1.8rem; margin: .5rem 0; }
+.q-item ol.options li { margin: .18rem 0; }
+details.ans { margin-top: .6rem; border-top: 1px dashed var(--border); padding-top: .55rem; }
+details.ans summary { cursor: pointer; color: var(--accent); font-weight: 600; user-select: none; }
+details.ans .ans-body { margin-top: .5rem; }
+.ans-letter { font-weight: 700; }
+.q-section-title { margin-top: 2.2rem; }
+
+.pager { display: flex; justify-content: space-between; gap: 1rem; margin-top: 2.2rem; }
+.pager a { flex: 1; border: 1px solid var(--border); border-radius: 10px; padding: .6rem .9rem; }
+.pager a.next { text-align: right; }
+.pager .dir { display: block; font-size: .78rem; color: var(--fg-soft); }
+
+.toc-inpage { font-size: .9rem; background: var(--page-bg); border: 1px solid var(--border); border-radius: 10px; padding: .7rem 1.1rem; }
+.toc-inpage .cap { font-weight: 700; margin-bottom: .3rem; }
+.toc-inpage ol { margin: .2rem 0; padding-left: 1.4rem; }
+
+/* ============ 页脚 ============ */
+.site-footer { border-top: 1px solid var(--border); margin-top: .6rem; padding-top: 1rem; font-size: .82rem; color: var(--fg-soft); }
+.site-footer p { margin: .25rem 0; }
+
+/* ============ 响应式 ============ */
+@media (max-width: 1080px) {
+  .sidebar { transform: translateX(-100%); transition: transform .2s; width: 300px; }
+  body.side-open .sidebar { transform: none; box-shadow: 0 0 60px rgba(0,0,0,.45); }
+  body.side-open .side-backdrop {
+    display: block; position: fixed; inset: var(--topbar-h) 0 0 0; z-index: 35;
+    background: rgba(8, 15, 35, .5);
+  }
+  .icon-btn.side-only { display: inline-block; }
+  .main-wrap { margin-left: 0; padding: 1rem 1rem 3rem; }
+  .topbar-tag { display: none; }
+  .searchbox { max-width: none; }
+}
+@media print {
+  .topbar, .sidebar, .side-backdrop, .pager, .site-footer { display: none !important; }
+  .main-wrap { margin: 0; padding: 0; }
+  .content-card { border: 0; box-shadow: none; padding: 0; }
+}
+
+</style>
+<link rel="stylesheet" href="../assets/vendor/katex/katex.min.css">
+<script defer src="../assets/vendor/katex/katex.min.js"></script>
+<script defer src="../assets/vendor/katex/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'\\(',right:'\\)',display:false}]})"></script>
+<script defer src="../assets/app.js?v=1"></script>
+<link rel="stylesheet" href="../../_cuotiben/cuotiben.css">
+<!-- 错题本模块：解析默认收起 / 题目错题按钮 / 右下角错题本入口 -->
+</head>
+<body data-root="../" data-page="ch6/s-62.html">
+<header class="topbar"><div class="topbar-inner">
+  <button id="menuBtn" class="icon-btn side-only" aria-label="打开目录">☰</button>
+  <a class="topbar-brand" href="../index.html">408计组带学<span class="topbar-tag">清爽带学 · 教材 × 大纲 × 真题</span></a>
+  <div class="searchbox"><span class="search-ico">🔍</span>
+    <input id="searchBox" type="search" placeholder="搜索知识点 / 小节 / 习题…" autocomplete="off">
+    <ul id="searchResults"></ul>
+  </div>
+  <div class="topbar-actions">
+    <button id="fontMinus" class="icon-btn" title="减小字号">A-</button>
+    <button id="fontPlus" class="icon-btn" title="增大字号">A+</button>
+    <button id="themeBtn" class="icon-btn" title="切换夜间模式">🌙</button>
+  </div>
+</div></header>
+<aside class="sidebar">
+<div class="side-brand"><div class="side-logo">温故知新</div><div class="side-brand-t1">408计组 · 带学手册</div><div class="side-brand-t2">王道蓝本 · 紧扣考纲 · 学练结合</div></div>
+<div class="side-group"><div class="side-group-head"><span>王道计组同步精讲</span><span class="side-counter" data-counter-group="g1"></span></div><ul>
+<li class="side-item side-ch" data-ch="1"><a href="../ch1/index.html">第1章 计算机系统概述</a><button class="side-arrow" aria-label="展开目录">▶</button></li>
+<ul class="side-sub">
+<li><a data-page-id="ch1/index.html" data-group="g1" href="../ch1/index.html">本章导学</a></li>
+<li><a data-page-id="ch1/s-11.html" data-group="g1" href="../ch1/s-11.html">*1.1 计算机发展历程</a></li>
+<li><a data-page-id="ch1/s-12.html" data-group="g1" href="../ch1/s-12.html">1.2 计算机系统层次结构</a></li>
+<li><a data-page-id="ch1/s-13.html" data-group="g1" href="../ch1/s-13.html">1.3 计算机的性能指标</a></li>
+<li><a data-page-id="ch1/quiz.html" data-group="g1" href="../ch1/quiz.html">本章习题</a></li>
+</ul>
+<li class="side-item side-ch" data-ch="2"><a href="../ch2/index.html">第2章 数据的表示和运算</a><button class="side-arrow" aria-label="展开目录">▶</button></li>
+<ul class="side-sub">
+<li><a data-page-id="ch2/index.html" data-group="g1" href="../ch2/index.html">本章导学</a></li>
+<li><a data-page-id="ch2/s-21.html" data-group="g1" href="../ch2/s-21.html">2.1 数制与编码</a></li>
+<li><a data-page-id="ch2/s-22.html" data-group="g1" href="../ch2/s-22.html">2.2 运算方法和运算电路</a></li>
+<li><a data-page-id="ch2/s-23.html" data-group="g1" href="../ch2/s-23.html">2.3 浮点数的表示与运算</a></li>
+<li><a data-page-id="ch2/quiz.html" data-group="g1" href="../ch2/quiz.html">本章习题</a></li>
+</ul>
+<li class="side-item side-ch" data-ch="3"><a href="../ch3/index.html">第3章 存储系统</a><button class="side-arrow" aria-label="展开目录">▶</button></li>
+<ul class="side-sub">
+<li><a data-page-id="ch3/index.html" data-group="g1" href="../ch3/index.html">本章导学</a></li>
+<li><a data-page-id="ch3/s-31.html" data-group="g1" href="../ch3/s-31.html">3.1 存储器概述</a></li>
+<li><a data-page-id="ch3/s-32.html" data-group="g1" href="../ch3/s-32.html">3.2 主存储器</a></li>
+<li><a data-page-id="ch3/s-33.html" data-group="g1" href="../ch3/s-33.html">3.3 主存与CPU的连接</a></li>
+<li><a data-page-id="ch3/s-34.html" data-group="g1" href="../ch3/s-34.html">3.4 外部存储器</a></li>
+<li><a data-page-id="ch3/s-35.html" data-group="g1" href="../ch3/s-35.html">3.5 高速缓冲存储器</a></li>
+<li><a data-page-id="ch3/s-36.html" data-group="g1" href="../ch3/s-36.html">3.6 虚拟存储器</a></li>
+<li><a data-page-id="ch3/quiz.html" data-group="g1" href="../ch3/quiz.html">本章习题</a></li>
+</ul>
+<li class="side-item side-ch" data-ch="4"><a href="../ch4/index.html">第4章 指令系统</a><button class="side-arrow" aria-label="展开目录">▶</button></li>
+<ul class="side-sub">
+<li><a data-page-id="ch4/index.html" data-group="g1" href="../ch4/index.html">本章导学</a></li>
+<li><a data-page-id="ch4/s-41.html" data-group="g1" href="../ch4/s-41.html">4.1 指令系统</a></li>
+<li><a data-page-id="ch4/s-42.html" data-group="g1" href="../ch4/s-42.html">4.2 指令的寻址方式</a></li>
+<li><a data-page-id="ch4/s-43.html" data-group="g1" href="../ch4/s-43.html">4.3 程序的机器级代码表示</a></li>
+<li><a data-page-id="ch4/s-44.html" data-group="g1" href="../ch4/s-44.html">4.4 CISC和RISC</a></li>
+<li><a data-page-id="ch4/quiz.html" data-group="g1" href="../ch4/quiz.html">本章习题</a></li>
+</ul>
+<li class="side-item side-ch" data-ch="5"><a href="../ch5/index.html">第5章 中央处理器</a><button class="side-arrow" aria-label="展开目录">▶</button></li>
+<ul class="side-sub">
+<li><a data-page-id="ch5/index.html" data-group="g1" href="../ch5/index.html">本章导学</a></li>
+<li><a data-page-id="ch5/s-51.html" data-group="g1" href="../ch5/s-51.html">5.1 CPU的功能和基本结构</a></li>
+<li><a data-page-id="ch5/s-52.html" data-group="g1" href="../ch5/s-52.html">5.2 指令执行过程</a></li>
+<li><a data-page-id="ch5/s-53.html" data-group="g1" href="../ch5/s-53.html">5.3 数据通路</a></li>
+<li><a data-page-id="ch5/s-54.html" data-group="g1" href="../ch5/s-54.html">5.4 控制器</a></li>
+<li><a data-page-id="ch5/s-55.html" data-group="g1" href="../ch5/s-55.html">5.5 异常和中断机制</a></li>
+<li><a data-page-id="ch5/s-56.html" data-group="g1" href="../ch5/s-56.html">5.6 指令流水线</a></li>
+<li><a data-page-id="ch5/s-57.html" data-group="g1" href="../ch5/s-57.html">5.7 多处理器的基本概念</a></li>
+<li><a data-page-id="ch5/quiz.html" data-group="g1" href="../ch5/quiz.html">本章习题</a></li>
+</ul>
+<li class="side-item side-ch" data-ch="6"><a href="../ch6/index.html">第6章 总线</a><button class="side-arrow" aria-label="展开目录">▶</button></li>
+<ul class="side-sub">
+<li><a data-page-id="ch6/index.html" data-group="g1" href="../ch6/index.html">本章导学</a></li>
+<li><a data-page-id="ch6/s-61.html" data-group="g1" href="../ch6/s-61.html">6.1 总线概述</a></li>
+<li><a class="active" data-page-id="ch6/s-62.html" data-group="g1" href="../ch6/s-62.html">6.2 总线事务和定时</a></li>
+<li><a data-page-id="ch6/quiz.html" data-group="g1" href="../ch6/quiz.html">本章习题</a></li>
+</ul>
+<li class="side-item side-ch" data-ch="7"><a href="../ch7/index.html">第7章 输入/输出系统</a><button class="side-arrow" aria-label="展开目录">▶</button></li>
+<ul class="side-sub">
+<li><a data-page-id="ch7/index.html" data-group="g1" href="../ch7/index.html">本章导学</a></li>
+<li><a data-page-id="ch7/s-71.html" data-group="g1" href="../ch7/s-71.html">*7.1 I/O系统基本概念</a></li>
+<li><a data-page-id="ch7/s-72.html" data-group="g1" href="../ch7/s-72.html">7.2 I/O接口</a></li>
+<li><a data-page-id="ch7/s-73.html" data-group="g1" href="../ch7/s-73.html">7.3 I/O方式</a></li>
+<li><a data-page-id="ch7/quiz.html" data-group="g1" href="../ch7/quiz.html">本章习题</a></li>
+</ul>
+</ul></div>
+<div class="side-group"><div class="side-group-head"><span>备考工具</span></div><ul><li class="side-item"><a href="../index.html#syllabus">408 考纲对照</a></li><li class="side-item"><a href="../index.html#guide">使用说明</a></li></ul></div>
+</aside>
+<div class="side-backdrop"></div>
+<div class="main-wrap">
+<main class="main-content">
+<div class="content-card">
+<nav class="crumbs"><a href="../index.html">首页</a> / <a href="index.html">第6章 总线</a> / 6.2 总线事务和定时</nav>
+
+<h1>6.2 总线事务和定时</h1>
+
+<p>总线只有一条，设备却有许多，这一节讲两件事：一次完整的数据交接过程怎么定义、分几步（6.2.1 总线事务），以及收发双方靠什么规则对上节拍（6.2.2 总线定时：同步、异步、半同步、分离式四种）。本节是选择题的高频产区，「突发传输时间计算」和「互锁方式辨析」几乎年年露面。</p>
+
+<h3><span class="sec-id">6.2.1</span>总线事务</h3>
+<p>在总线上，<strong>主设备</strong>（如 CPU、DMA 控制器）与<strong>从设备</strong>（如主存、I/O 设备）之间完成一次完整的信息交换过程，称为一个<strong>总线事务</strong>。总线事务的类型由操作性质决定，典型的包括存储器读（从主存取数据至处理器）、存储器写（向主存写入数据）、I/O 读/写、中断响应等。</p>
+<p>每个总线事务通常包含三个基本阶段：</p>
+<ol>
+<li><strong>地址传输阶段</strong>：主设备将目标地址和操作类型（读/写）通过总线传送给从设备。</li>
+<li><strong>从设备准备阶段</strong>（也称数据准备阶段）：从设备根据地址准备数据（该阶段的耗时与设备特性相关，若题中未明确提示，则通常可忽略）。</li>
+<li><strong>数据传输阶段</strong>：完成实际数据在总线上的传输。</li>
+</ol>
+<div class="callout tip">
+<span class="tag">口径</span>有的教材将总线事务划分为四个阶段：<strong>请求 → 仲裁 → 寻址/数据传输 → 结束</strong>——主设备先发出总线使用请求，经<strong>总线仲裁部件</strong>裁决获得总线控制权，再传送地址与数据，最后释放总线。这与本教材的三阶段口径并不矛盾：四阶段中的「请求、仲裁」发生在获得总线使用权之前，三阶段描述的是获得使用权之后的事务过程。答题时按题目给定的口径作答即可。
+</div>
+
+<h4>1. 非突发传输与突发传输</h4>
+<p>总线上连续数据的传输可采用非突发或突发两种方式。</p>
+<ul>
+<li><strong>非突发传输方式</strong>：每次传输一个数据单元（通常为一个总线宽度的数据）。每次传输都必须独立完成完整的三阶段流程——先发地址，等待从设备准备数据，再传输数据。因此，即使连续读取多个相邻数据，也需要重复发送地址，导致地址开销大、效率较低（2023 真题考过其时间分析）。</li>
+<li><strong>突发传输方式</strong>（也称猝发传输）：用于高效传输连续成块的数据。事务开始时，主设备仅发送数据块的<strong>首地址</strong>；随后在不释放总线的前提下，连续传送多个数据单元，后续地址由硬件自动递增生成（如首地址+1、首地址+2……），无须重复使用地址线（2012—2014 真题反复考查）。</li>
+</ul>
+<div class="callout exam">
+<span class="tag">考点</span>相同总线宽度和时钟频率下，突发传输省去了多次地址传送开销，显著提升了有效带宽，广泛应用于高速存储器访问（如 SDRAM 行读取、Cache 块填充）等场景。一句话记牢：<strong>非突发是「一次地址，一次数据」，突发是「一次地址，多次数据」</strong>。
+</div>
+
+<h4>2. 串行传输与并行传输</h4>
+<p>数据在总线上的物理传输可采用串行或并行两种方式。</p>
+<p><strong>（1）串行传输方式</strong>：数据按比特位依次顺序传输，通常仅使用一条双向线路或两条单向线路（发送/接收各一）。优点是引脚少、布线简单、抗干扰能力强，适合长距离通信（如 USB、PCIe、SATA）。在串行通信中，根据收发双方的时序协同方式，又可分为同步串行通信和异步串行通信：</p>
+<ol>
+<li><strong>同步串行通信</strong>：由发送方时钟直接控制接收方时钟，实现位同步。收发双方的时钟严格一致，仅在数据块首尾附加开始/结束标记，传输效率高，但硬件实现复杂、成本较高。</li>
+<li><strong>异步串行通信</strong>（2016 真题考过其特点）：收发双方使用独立时钟，无须严格同步。每个字符独立传输，并通过<strong>起始位</strong>（逻辑 0）标识开始、<strong>停止位</strong>（逻辑 1）标识结束。当通信线路空闲时，保持逻辑 1 状态；发送方要传送字符时，先发送一个逻辑 0 作为起始位，接收方检测到该低电平后便开始读取数据。数据<strong>从最低位开始</strong>逐位发送；发送完数值后，可选择性地发送一位奇偶校验位用于简单的差错检测，随后发送停止位，表示该字符的结束。</li>
+</ol>
+<p><strong>（2）并行传输方式</strong>：利用多条数据线同时传输多个比特位（如 32 位、64 位总线），理论上单周期即可完成一个字的传输，短距离内延迟低、吞吐高。但随着频率的提高，信号串扰和时序偏移问题加剧，限制了工作频率的提升。因此，并行传输更适合板级或芯片级的短距离通信（如早期 PCI、内存总线）。</p>
+<div class="callout warn">
+<span class="tag">注意</span>并行传输<strong>并非总比</strong>串行传输更快。受限于电气特性，并行总线的工作频率难以持续提高；而串行传输可通过提升频率等方式实现更高的总带宽。因此，现代高速接口多采用串行化设计。
+</div>
+
+<h3><span class="sec-id">6.2.2</span>总线定时</h3>
+<p>总线定时是指总线上主设备与从设备在交换数据时，用于协调双方操作时序的控制协议，其实质是一种<strong>时序规则</strong>，主要有<strong>同步、异步、半同步和分离式</strong>四种方式（2015、2021 真题考过各种定时方式的特点）。</p>
+
+<h4>1. 同步定时方式</h4>
+<p>同步定时方式采用<strong>系统统一的时钟信号</strong>来协调发送方和接收方的传送定时关系。时钟产生相等的时间间隔，每个间隔构成一个<strong>总线周期</strong>，每次数据传送在一个总线周期内完成。由于采用统一时钟，所有操作必须严格在固定间隔内进行，总线周期连续运行。</p>
+<ul>
+<li><strong>优点</strong>：传送速度快，具有较高的传输速率；总线控制逻辑简单。</li>
+<li><strong>缺点</strong>：主从设备之间属于强制性同步，所有操作严格受时钟节拍约束；缺乏应答或握手机制，无法根据设备的实际状态动态调整操作，可靠性较差。</li>
+<li><strong>适用场景</strong>：适用于总线长度较短，且所挂接各部件的存取时间比较接近的系统。</li>
+</ul>
+
+<h4>2. 异步定时方式</h4>
+<p>异步定时方式不依赖统一的时钟信号，而是通过主从设备之间的<strong>握手信号</strong>实现定时控制：主设备发出「请求」信号，从设备准备就绪后，发出「回答」信号。</p>
+<ul>
+<li><strong>优点</strong>：总线周期长度可变，能可靠连接工作速度差异较大的设备，自适应性强。</li>
+<li><strong>缺点</strong>：控制逻辑复杂，因多次信号交互，整体传输速度较低。</li>
+</ul>
+<p>根据「请求」与「回答」信号的撤销是否互锁，异步定时方式可分为三类：</p>
+<ol>
+<li><strong>不互锁方式</strong>：主设备发出「请求」后，无须等待「回答」即可自行撤销；从设备收到请求后立即发出「回答」，并在延时 \(t_0\) 后自动撤销。双方无互锁关系，如图 6.3(a) 所示。</li>
+<li><strong>半互锁方式</strong>：主设备必须等到「回答」后才撤销「请求」（存在互锁）；但从设备发出「回答」后，无须确认「请求」已撤销，在延时 \(t_1\) 后自动撤销（无互锁），如图 6.3(b) 所示。</li>
+<li><strong>全互锁方式</strong>：主设备需收到「回答」才撤销「请求」，从设备需确认「请求」已撤销后才撤销「回答」。双方完全互锁，可靠性最高，如图 6.3(c) 所示。</li>
+</ol>
+<figure>
+<img src="../assets/ch6/fig-p297.png" alt="请求和回答信号的互锁" loading="lazy">
+<figcaption>图6.3 请求和回答信号的互锁：(a) 不互锁 (b) 半互锁 (c) 全互锁（王道教材）</figcaption>
+</figure>
+<ul>
+<li><strong>适用场景</strong>：适用于连接速度差异大、对可靠性要求较高而对速率要求不苛刻的系统。</li>
+</ul>
+<div class="callout tip">
+<span class="tag">规律</span>互锁越「彻底」，握手越可靠但越慢：速度上<strong>不互锁 &gt; 半互锁 &gt; 全互锁</strong>，可靠性恰好相反（不互锁最差、全互锁最高）。选择题常考两端：最快的互锁方式（不互锁）与最可靠的互锁方式（全互锁）。
+</div>
+
+<h4>3. 半同步定时方式</h4>
+<p>半同步定时方式结合了同步与异步的优点：地址、命令、数据的发送严格参照系统时钟<strong>前沿</strong>（如上升沿）；接收方通常在时钟<strong>后沿</strong>（如下降沿）进行识别；同时增设一条 <strong>Wait 信号线</strong>，允许慢速从设备反馈准备状态。主设备在时钟上升沿检测 Wait 信号状态：若 Wait 无效（高电平），表示数据未就绪，主设备将插入等待周期；直到 Wait 有效（低电平），才从数据线读取数据。</p>
+<ul>
+<li><strong>优点</strong>：在统一时钟下工作，控制比异步方式简单，可靠性较高。</li>
+<li><strong>缺点</strong>：系统时钟频率受限于最慢设备，整体速度不高。</li>
+<li><strong>适用场景</strong>：适用于包含多种速度差异较大设备、但性能要求不高的简单系统。</li>
+</ul>
+
+<h4>4. 分离式定时方式</h4>
+<p>上述三种定时方式均采用「<strong>独占式事务模型</strong>」：从主设备发起请求到传送结束，总线全程被该事务占用；然而在从设备准备数据阶段，总线虽被占用却处于空闲状态，造成资源浪费。分离式定时方式将一个总线事务拆分为两个独立子阶段：<strong>请求阶段</strong>与<strong>应答阶段</strong>，两阶段之间释放总线。请求阶段：主设备 A 获得总线使用权，发送地址和命令后<strong>立即释放总线</strong>，供其他设备使用；应答阶段：从设备 B 准备好数据后，<strong>主动申请总线</strong>，并以主设备身份将数据发回给 A。两个子阶段均为单向信息流，且总线在各期间可被其他事务使用。</p>
+<ul>
+<li><strong>优点</strong>：显著减少总线空闲等待时间，提高总线利用率。</li>
+<li><strong>缺点</strong>：控制逻辑复杂、协议开销大，对总线仲裁和事务管理机制要求高。</li>
+<li><strong>适用场景</strong>：适用于多主设备竞争激烈且从设备响应延迟较大的高性能系统。</li>
+</ul>
+<div class="callout warn">
+<span class="tag">易混</span>两个「异步」不是一个层面的概念：<strong>异步串行通信</strong>是 6.2.1 中数据链路层面的字符传输方式（靠起始位、停止位给字符定界）；<strong>异步定时方式</strong>是本节的总线时序协议（靠「请求/回答」握手信号协调主从设备）。此外，<strong>半同步 ≠ 半互锁</strong>：半同步是一种定时方式（同步时钟 + Wait 线），半互锁是异步握手中的一种信号撤销约定，不要放在一起比大小。
+</div>
+
+<div class="pager">
+  <a class="prev" href="s-61.html"><span class="dir">上一篇</span>6.1 总线概述</a>
+  <a class="next" href="quiz.html"><span class="dir">下一篇</span>第6章 习题精选</a>
+</div>
+
+
+
+
+</div>
+</main>
+<footer class="site-footer">
+<p>本站为个人学习用途整理，内容与插图取自王道《计算机组成原理考研复习指导》，版权归原出版方所有，仅供交流，请勿商用。</p>
+<p><a href="../index.html">← 返回首页</a> · 进度与打卡保存在本机浏览器中</p>
+</footer>
+</div>
+
+<script src="../../_cuotiben/cuotiben.js" defer></script>
+<script src="../../_cuotiben/cloud-sync.js" defer></script>
+</body>
+</html>

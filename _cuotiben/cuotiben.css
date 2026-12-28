@@ -1,0 +1,171 @@
+/* ============================================================
+   错题本 · 注入模块样式（按钮 / 悬浮入口 / 提示）
+   只在原站点里追加按钮和入口，不改动原站点任何已有样式
+   ============================================================ */
+
+/* 题卡里的「＋ 错题本」按钮 */
+.ctb-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  margin: 0 0 0 8px;
+  padding: 1px 10px;
+  border: 1px solid #e2b266;
+  border-radius: 999px;
+  background: #fffaf0;
+  color: #9a5a00;
+  font-family: inherit;
+  font-size: 12.5px;
+  font-weight: 600;
+  line-height: 1.55;
+  letter-spacing: 0;
+  white-space: nowrap;
+  vertical-align: middle;
+  cursor: pointer;
+  transition: background .15s ease, color .15s ease, border-color .15s ease, transform .1s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+.ctb-btn:hover {
+  background: #ffeccc;
+  border-color: #d98a1c;
+  color: #7a4300;
+}
+.ctb-btn:active { transform: scale(.96); }
+.ctb-btn:focus-visible { outline: 2px solid #e8590c; outline-offset: 2px; }
+.ctb-btn.on {
+  background: #e8590c;
+  border-color: #e8590c;
+  color: #fff;
+}
+.ctb-btn.on:hover {
+  background: #cf4a05;
+  border-color: #cf4a05;
+  color: #fff;
+}
+
+/* 暗色主题适配（各站暗色标记不统一，全部兼容） */
+html[data-theme="dark"] .ctb-btn,
+html.dark .ctb-btn,
+html.night .ctb-btn,
+body.dark .ctb-btn,
+body.night .ctb-btn {
+  background: #3a2a16;
+  border-color: #8a6428;
+  color: #ffd08a;
+}
+html[data-theme="dark"] .ctb-btn:hover,
+html.dark .ctb-btn:hover,
+html.night .ctb-btn:hover,
+body.dark .ctb-btn:hover,
+body.night .ctb-btn:hover {
+  background: #4a3519;
+  border-color: #c08a36;
+  color: #ffe2b0;
+}
+html[data-theme="dark"] .ctb-btn.on,
+html.dark .ctb-btn.on,
+html.night .ctb-btn.on,
+body.dark .ctb-btn.on,
+body.night .ctb-btn.on {
+  background: #e8590c;
+  border-color: #e8590c;
+  color: #fff;
+}
+
+/* 右下角悬浮入口「📕 错题本 N」 */
+.ctb-fab {
+  position: fixed;
+  right: 22px;
+  bottom: 86px;
+  z-index: 2147482000;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 9px 14px;
+  border: 1px solid #f0b37a;
+  border-radius: 999px;
+  background: #fff;
+  color: #b23c00;
+  font-family: -apple-system, "PingFang SC", "Microsoft YaHei", "Segoe UI", sans-serif;
+  font-size: 13.5px;
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: 0;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  box-shadow: 0 6px 20px rgba(180, 60, 0, .22);
+  transition: transform .15s ease, background .15s ease, box-shadow .15s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+.ctb-fab:hover {
+  background: #fff4e8;
+  transform: translateY(-2px);
+  box-shadow: 0 9px 24px rgba(180, 60, 0, .28);
+  text-decoration: none;
+}
+.ctb-fab .ctb-fab-n {
+  display: inline-block;
+  min-width: 20px;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: #e8590c;
+  color: #fff;
+  font-size: 12px;
+  line-height: 18px;
+  text-align: center;
+}
+.ctb-fab .ctb-fab-ico { font-size: 15px; line-height: 1; }
+
+/* 各站点避让原有的右下角悬浮按钮 */
+html[data-ctb-site="ds"] .ctb-fab { right: 26px; bottom: 86px; }
+html[data-ctb-site="os"] .ctb-fab { right: 22px; bottom: 82px; }
+html[data-ctb-site="coa"] .ctb-fab { right: 22px; bottom: 26px; }
+html[data-ctb-site="net"] .ctb-fab { right: 18px; bottom: 22px; }
+html[data-ctb-site="jimibook"] .ctb-fab { right: 22px; bottom: 132px; }
+html[data-ctb-site="jimila"] .ctb-fab { right: 20px; bottom: 122px; }
+html[data-ctb-site="jimigv"] .ctb-fab { right: 26px; bottom: 134px; }
+
+/* 暗色主题下的悬浮入口 */
+html[data-theme="dark"] .ctb-fab,
+html.dark .ctb-fab,
+html.night .ctb-fab {
+  background: #2b2118;
+  border-color: #7a5326;
+  color: #ffc98a;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, .45);
+}
+html[data-theme="dark"] .ctb-fab:hover,
+html.dark .ctb-fab:hover,
+html.night .ctb-fab:hover { background: #3a2c1f; }
+
+/* 操作提示 */
+.ctb-toast {
+  position: fixed;
+  left: 50%;
+  bottom: 96px;
+  z-index: 2147483001;
+  max-width: 86vw;
+  padding: 8px 18px;
+  border-radius: 999px;
+  background: rgba(28, 40, 52, .92);
+  color: #fff;
+  font-family: -apple-system, "PingFang SC", "Microsoft YaHei", "Segoe UI", sans-serif;
+  font-size: 13.5px;
+  line-height: 1.5;
+  letter-spacing: 0;
+  text-align: center;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, .25);
+  opacity: 0;
+  transform: translate(-50%, 10px);
+  transition: opacity .22s ease, transform .22s ease;
+  pointer-events: none;
+}
+.ctb-toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+@media (max-width: 600px) {
+  .ctb-fab { padding: 8px 12px; font-size: 12.5px; }
+  .ctb-btn { margin-left: 6px; padding: 1px 8px; font-size: 12px; }
+  .ctb-toast { bottom: 110px; font-size: 12.5px; }
+}

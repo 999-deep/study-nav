@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>我的错题本 · 学习导航</title>
+<link rel="stylesheet" href="_cuotiben/katex/katex.min.css">
+<link rel="stylesheet" href="_cuotiben/page.css">
+</head>
+<body id="cpTop">
+
+<header class="cp-head">
+  <div class="cp-head-in">
+    <h1>📕 我的错题本</h1>
+    <p class="cp-sub">把 RELAX 1000题、408 四本书和英语一站做错的题收进来，自动按「科目 · 书/模块 · 章节」归类；可随时复习、移出，或一键导出成 PDF。</p>
+    <div class="cp-actions no-print">
+      <a href="./index.html">← 返回学习导航</a>
+      <a href="./relax-1000/index.html">RELAX 1000题</a>
+      <a href="./kaoyan-english1/index.html">英语一站</a>
+      <a href="./kaoyan-vocab5/index.html">背单词</a>
+      <a href="./data-structure-site/index.html">数据结构</a>
+      <a href="./kaoyan-408-os/index.html">操作系统</a>
+      <a href="./kaoyan-408-coa/index.html">计算机组成原理</a>
+      <a href="./kaoyan-408-networks/index.html">计算机网络</a>
+    </div>
+    <div class="cp-print-meta" id="cpPrintMeta"></div>
+  </div>
+</header>
+
+<main class="cp-main">
+  <div class="cp-notice" id="cpNotice" hidden>
+    ⚠️ 当前是用 <code>file://</code> 直接打开的。错题本数据保存在浏览器本地，请通过桌面「启动.bat」打开（<code>http://127.0.0.1:8123/</code>）后再使用，这样各科目页面加入的错题才会汇总到这里。
+  </div>
+
+  <div class="cp-toolbar no-print">
+    <div class="cp-stat" id="cpStat">共 0 道错题</div>
+    <div class="cp-filter-row">
+      <label>科目：<select id="fSite" aria-label="按科目筛选"></select></label>
+      <label>书 / 模块：<select id="fBook" aria-label="按书或模块筛选"></select></label>
+      <label>章节：<select id="fChapter" aria-label="按章节筛选"></select></label>
+      <button type="button" class="cp-btn" id="btnExpand">全部展开解析</button>
+      <button type="button" class="cp-btn" id="btnCollapse">全部收起解析</button>
+    </div>
+    <div class="cp-export-row">
+      <button type="button" class="cp-btn primary" id="btnPrint">🖨 导出 PDF（当前筛选）</button>
+      <span class="cp-export-hint">筛选选「全部」时即统一导出所有错题；在打印窗口的「目标打印机 / 另存为」里选「另存为 PDF」即可。</span>
+      <span class="cp-backup">
+        <button type="button" class="cp-btn" id="btnBackup" title="把错题数据导出成 JSON 备份文件">导出备份</button>
+        <label class="cp-btn" title="从备份 JSON 文件恢复错题">导入备份<input type="file" id="fileImport" accept=".json,application/json" hidden></label>
+      </span>
+    </div>
+  </div>
+
+  <div id="cpList"></div>
+  <div id="cpEmpty" class="cp-empty" hidden></div>
+
+  <footer class="cp-foot no-print">
+    错题数据保存在本机浏览器（localStorage），不会上传到网络。换浏览器 / 清理浏览器数据会丢失，重要错题请及时「导出 PDF」或「导出备份」。
+  </footer>
+</main>
+
+<div class="cp-toast" id="cpToast" role="status"></div>
+
+<script defer src="_cuotiben/katex/katex.min.js"></script>
+<script defer src="_cuotiben/katex/auto-render.min.js"></script>
+<script defer src="_cuotiben/page.js"></script>
+<script src="_cuotiben/cloud-sync.js" defer></script>
+</body>
+</html>

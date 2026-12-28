@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>4.2 指令的寻址方式 · 第4章 · 408计组带学</title>
+<style>
+/* 408 计组带学站 · 截图风格改版：蓝色顶栏 + 左侧深色目录 + 白卡片主区 */
+:root {
+  --blue: #93814f;        /* 主色：卡其 */
+  --blue-strong: #7c6c3f;
+  --blue-deep: #6b5c33;
+  --blue-light: #ab9760;
+  --page-bg: #f4f0e4;
+  --card-bg: #ffffff;
+  --fg: #2b2820;
+  --fg-soft: #7d7660;
+  --border: #e6dfc9;
+  --accent: #93814f;
+  --accent-soft: #efe8d2;
+  --code-bg: #f1ecdd;
+  --warn-bg: #fdf6e4;   --warn-border: #d97706;   --warn-ink: #92600a;
+  --tip-bg: #eef6e8;    --tip-border: #4e8a3c;    --tip-ink: #3f7431;
+  --ext-bg: #f3eefe;    --ext-border: #7c3aed;    --ext-ink: #6d28d9;
+  --key-bg: #f3ecd7;    --key-border: #93814f;    --key-ink: #6e5f38;
+  --side-bg: #262115;
+  --side-ink: #d9d2be;
+  --side-dim: #a89e80;
+  --topbar-h: 60px;
+  --side-w: 296px;
+  --radius: 14px;
+  --shadow: 0 1px 2px rgba(70, 58, 24, .06), 0 8px 24px -12px rgba(70, 58, 24, .18);
+}
+[data-theme="dark"] {
+  --blue: #c9b37e;
+  --blue-strong: #dbc99c;
+  --blue-deep: #a8935f;
+  --blue-light: #8a7a4e;
+  --page-bg: #14120c;
+  --card-bg: #1c1913;
+  --fg: #e8e2d0;
+  --fg-soft: #a89f87;
+  --border: #362f20;
+  --accent: #c9b37e;
+  --accent-soft: #2c2617;
+  --code-bg: #262215;
+  --warn-bg: #2b2310;   --warn-border: #b48a2a;  --warn-ink: #e2b94f;
+  --tip-bg: #16240f;    --tip-border: #5a9440;   --tip-ink: #93c975;
+  --ext-bg: #221a38;    --ext-border: #9268e8;   --ext-ink: #b394f5;
+  --key-bg: #292314;    --key-border: #c9b37e;   --key-ink: #dbc794;
+  --side-bg: #1a1710;
+  --shadow: 0 1px 2px rgba(0,0,0,.4), 0 10px 28px -14px rgba(0,0,0,.6);
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; font-size: 16px; }
+body {
+  margin: 0;
+  font-family: "Segoe UI", "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", sans-serif;
+  background: var(--page-bg);
+  color: var(--fg);
+  line-height: 1.75;
+}
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+/* ============ 顶部栏 ============ */
+.topbar {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 50;
+  height: var(--topbar-h);
+  background: linear-gradient(90deg, var(--blue-deep), var(--blue) 55%, var(--blue-light));
+  color: #fff; box-shadow: 0 2px 10px rgba(84, 68, 26, .35);
+}
+.topbar-inner {
+  max-width: 1440px; margin: 0 auto; height: 100%;
+  display: flex; align-items: center; gap: 1rem; padding: 0 1.1rem;
+}
+.topbar-brand {
+  color: #fff; font-weight: 800; font-size: 1.12rem; white-space: nowrap;
+  display: flex; align-items: baseline; gap: .6rem; min-width: 0;
+}
+.topbar-brand:hover { text-decoration: none; }
+.topbar-tag { font-size: .74rem; font-weight: 500; opacity: .85; }
+.searchbox { position: relative; flex: 1; max-width: 460px; margin-left: auto; }
+.searchbox .search-ico {
+  position: absolute; left: .8rem; top: 50%; transform: translateY(-50%);
+  font-size: .85rem; opacity: .85; pointer-events: none;
+}
+.searchbox input {
+  width: 100%; height: 38px; border-radius: 999px; border: 1px solid rgba(255,255,255,.25);
+  background: rgba(255,255,255,.14); color: #fff; padding: 0 1rem 0 2.2rem;
+  font-size: .88rem; outline: none; backdrop-filter: blur(4px);
+}
+.searchbox input::placeholder { color: rgba(255,255,255,.75); }
+.searchbox input:focus { background: rgba(255,255,255,.22); }
+#searchResults {
+  position: absolute; top: calc(100% + 8px); left: 0; right: 0; margin: 0; padding: .35rem;
+  list-style: none; background: var(--card-bg); color: var(--fg);
+  border: 1px solid var(--border); border-radius: 12px; box-shadow: var(--shadow);
+  display: none; max-height: 380px; overflow: auto; z-index: 60;
+}
+#searchResults.open { display: block; }
+#searchResults a {
+  display: block; padding: .5rem .7rem; border-radius: 8px; color: var(--fg);
+}
+#searchResults a:hover, #searchResults a.sel { background: var(--accent-soft); text-decoration: none; }
+#searchResults .r-t { font-weight: 600; font-size: .9rem; }
+#searchResults .r-h { font-size: .78rem; color: var(--fg-soft); margin-top: .1rem; }
+#searchResults .none { padding: .6rem .7rem; color: var(--fg-soft); font-size: .85rem; }
+.topbar-actions { display: flex; gap: .45rem; }
+.icon-btn {
+  height: 34px; min-width: 34px; padding: 0 .55rem; border-radius: 9px; cursor: pointer;
+  border: 1px solid rgba(255,255,255,.3); background: rgba(255,255,255,.12); color: #fff;
+  font-size: .82rem; font-weight: 700; line-height: 1;
+}
+.icon-btn:hover { background: rgba(255,255,255,.24); }
+.icon-btn.side-only { display: none; }
+
+/* ============ 左侧目录栏 ============ */
+.sidebar {
+  position: fixed; top: var(--topbar-h); bottom: 0; left: 0; z-index: 40;
+  width: var(--side-w); background: var(--side-bg); color: var(--side-ink);
+  overflow-y: auto; padding: 1rem .85rem 2.2rem;
+  border-right: 1px solid rgba(255,255,255,.06);
+  scrollbar-width: thin; scrollbar-color: rgba(255,255,255,.18) transparent;
+}
+.sidebar::-webkit-scrollbar { width: 8px; }
+.sidebar::-webkit-scrollbar-thumb { background: rgba(255,255,255,.16); border-radius: 8px; }
+.side-brand {
+  border: 1px solid rgba(255,255,255,.22); border-radius: 12px;
+  padding: .9rem .8rem; text-align: center; margin: .2rem .1rem 1.1rem;
+}
+.side-logo {
+  display: inline-block; border: 1.5px solid rgba(255,255,255,.5); border-radius: 8px;
+  padding: .3rem .5rem; font-weight: 800; letter-spacing: .35rem; font-size: .95rem;
+  color: #fff; margin-bottom: .45rem;
+}
+.side-brand-t1 { font-size: .8rem; color: #efe9d4; font-weight: 600; }
+.side-brand-t2 { font-size: .72rem; color: var(--side-dim); margin-top: .1rem; }
+.side-group { margin-bottom: 1.25rem; }
+.side-group-head {
+  display: flex; align-items: center; justify-content: space-between; gap: .5rem;
+  padding: .25rem .45rem .5rem; color: #f5f1e2; font-weight: 700; font-size: .86rem;
+}
+.side-counter {
+  flex: none; font-size: .7rem; font-weight: 600; color: #e8e1c8;
+  background: rgba(255,255,255,.12); border-radius: 999px; padding: .05rem .55rem;
+}
+.side-group ul { list-style: none; margin: 0; padding: 0; }
+.side-item {
+  display: flex; align-items: center; border-radius: 9px; margin: .1rem 0;
+}
+.side-item > a {
+  flex: 1; color: #e8e2cd; font-weight: 700; font-size: .88rem;
+  padding: .5rem .6rem; min-width: 0;
+}
+.side-item > a:hover { color: #fff; text-decoration: none; background: rgba(255,255,255,.07); border-radius: 9px; }
+.side-arrow {
+  flex: none; border: 0; background: none; color: var(--side-dim); cursor: pointer;
+  font-size: .62rem; padding: .55rem .65rem; transition: transform .15s;
+}
+.side-item.expanded > .side-arrow { transform: rotate(90deg); color: #fff; }
+.side-sub { list-style: none; margin: 0; padding: 0 .25rem 0 .9rem; display: none; }
+.side-item.expanded + .side-sub { display: block; }
+.side-sub a {
+  display: flex; align-items: center; gap: .4rem;
+  color: var(--side-ink); font-size: .8rem; padding: .34rem .6rem; border-radius: 8px;
+}
+.side-sub a:hover { background: rgba(255,255,255,.07); color: #fff; text-decoration: none; }
+.side-sub a.active { background: var(--blue); color: #fff; font-weight: 600; }
+.side-sub a.visited::before { content: "✓"; color: #5bd08a; font-weight: 700; font-size: .72rem; }
+.side-sub a.active.visited::before { color: #c7f0d8; }
+.side-backdrop { display: none; }
+
+/* ============ 主区 ============ */
+.main-wrap {
+  margin: var(--topbar-h) 0 0 calc(var(--side-w));
+  padding: 1.4rem 1.5rem 3.5rem; max-width: 1240px;
+}
+.content-card {
+  background: var(--card-bg); border: 1px solid var(--border);
+  border-radius: var(--radius); box-shadow: var(--shadow);
+  padding: 1.6rem 2rem 2rem; margin-bottom: 1.4rem;
+}
+.crumbs { font-size: .82rem; color: var(--fg-soft); margin: 0 0 .9rem; }
+.crumbs a { color: var(--fg-soft); }
+.crumbs a:hover { color: var(--accent); }
+
+h1 { font-size: 1.5rem; line-height: 1.4; margin: .3rem 0 1rem; }
+h2 { font-size: 1.26rem; margin: 2rem 0 .8rem; padding-bottom: .3rem; border-bottom: 1px solid var(--border); }
+h3 { font-size: 1.08rem; margin: 1.5rem 0 .6rem; }
+h4 { font-size: .98rem; margin: 1.2rem 0 .5rem; }
+.sec-id { color: var(--accent); font-family: Consolas, monospace; margin-right: .35em; }
+
+/* ============ 首页 hero ============ */
+.hero { padding: .6rem .2rem .4rem; }
+.hero-top { display: flex; gap: 1rem; align-items: flex-start; }
+.hero-logo {
+  flex: none; width: 58px; height: 58px; border-radius: 50%;
+  border: 2px solid var(--blue); color: var(--blue);
+  display: flex; align-items: center; justify-content: center;
+  font-size: .82rem; font-weight: 800; letter-spacing: .1em; text-align: center; line-height: 1.2;
+}
+.hero h1 { font-size: 1.62rem; margin: .1rem 0 .4rem; }
+.hero .sub { color: var(--fg-soft); margin: .2rem 0 0; }
+.quote-box {
+  margin: 1.1rem 0; background: var(--key-bg); border: 1px dashed var(--key-border);
+  border-radius: 10px; padding: .65rem 1rem; text-align: center;
+  color: var(--key-ink); font-weight: 700; letter-spacing: .12em; font-size: .95rem;
+}
+.quote-box .qmeta { font-weight: 400; letter-spacing: 0; font-size: .78rem; color: var(--fg-soft); margin-left: .8rem; }
+.checkin-card {
+  display: flex; align-items: center; gap: 1rem; flex-wrap: wrap;
+  border: 1px dashed var(--border); border-radius: 12px; padding: .8rem 1rem; margin: 1rem 0;
+}
+.btn-pill {
+  display: inline-flex; align-items: center; gap: .4em;
+  background: var(--blue); color: #fff; font-weight: 700; font-size: .95rem;
+  border: 0; border-radius: 999px; padding: .55rem 1.3rem; cursor: pointer;
+}
+.btn-pill:hover { background: var(--blue-strong); }
+.btn-pill.done { background: #16a34a; cursor: default; }
+.checkin-stat { font-size: .92rem; color: var(--fg); }
+.checkin-stat b { font-size: 1.05rem; }
+.checkin-card a { font-size: .88rem; }
+.tag-legend { font-size: .86rem; color: var(--fg-soft); margin-top: .9rem; }
+.tag-legend b { color: var(--fg); }
+
+/* ============ 卡片宫格 ============ */
+.card-grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 1.1rem; margin: 0 0 1.4rem;
+}
+.info-card {
+  position: relative; background: var(--card-bg); border: 1px solid var(--border);
+  border-top: 3px solid var(--blue); border-radius: var(--radius); box-shadow: var(--shadow);
+  padding: 1.15rem 1.2rem 1.2rem; display: flex; flex-direction: column;
+}
+.info-card .ic-emoji { font-size: 1.5rem; }
+.info-card .ic-badge {
+  position: absolute; top: 1.05rem; right: 1.1rem;
+  font-size: .72rem; color: var(--fg-soft); background: var(--page-bg);
+  border-radius: 999px; padding: .12rem .6rem;
+}
+.info-card h3 { margin: .55rem 0 .4rem; font-size: 1.05rem; }
+.info-card p { margin: 0 0 .95rem; font-size: .86rem; color: var(--fg-soft); flex: 1; }
+.card-btn {
+  align-self: flex-start; display: inline-block; background: var(--blue); color: #fff;
+  font-weight: 700; font-size: .88rem; border-radius: 9px; padding: .45rem 1.05rem;
+}
+.card-btn:hover { background: var(--blue-strong); text-decoration: none; }
+
+/* 内容组件（保持原类名） */
+.card {
+  background: var(--page-bg); border: 1px solid var(--border);
+  border-radius: 10px; padding: 1rem 1.25rem; margin: 1rem 0;
+}
+.callout { border-left: 4px solid var(--border); background: var(--page-bg); border-radius: 0 8px 8px 0; padding: .7rem 1rem; margin: 1rem 0; }
+.callout .tag { font-weight: 700; font-size: .85rem; display: inline-block; margin-right: .4em; }
+.callout.exam { background: var(--key-bg); border-color: var(--key-border); }
+.callout.exam .tag { color: var(--key-ink); }
+.callout.warn { background: var(--warn-bg); border-color: var(--warn-border); }
+.callout.warn .tag { color: var(--warn-ink); }
+.callout.tip { background: var(--tip-bg); border-color: var(--tip-border); }
+.callout.tip .tag { color: var(--tip-ink); }
+.callout.ext { background: var(--ext-bg); border-color: var(--ext-border); }
+.callout.ext .tag { color: var(--ext-ink); }
+.badge-ext {
+  display: inline-block; font-size: .78rem; font-weight: 600; vertical-align: middle;
+  color: var(--ext-ink); border: 1px solid var(--ext-border);
+  border-radius: 999px; padding: 0 .6em; margin-left: .5em; background: var(--ext-bg);
+}
+
+figure { margin: 1.4rem auto; text-align: center; max-width: 100%; }
+figure img {
+  max-width: 100%; height: auto; border: 1px solid var(--border);
+  border-radius: 8px; background: #fff; padding: .35rem;
+}
+figure figcaption { font-size: .88rem; color: var(--fg-soft); margin-top: .45rem; }
+
+table { border-collapse: collapse; margin: 1rem auto; max-width: 100%; display: block; overflow-x: auto; }
+th, td { border: 1px solid var(--border); padding: .42rem .8rem; text-align: center; }
+th { background: var(--page-bg); font-weight: 600; }
+tbody tr:nth-child(even) { background: var(--page-bg); }
+table.small td, table.small th { padding: .3rem .55rem; font-size: .9rem; }
+
+code, pre { font-family: Consolas, "JetBrains Mono", "Courier New", monospace; }
+code { background: var(--code-bg); border-radius: 4px; padding: .1em .4em; font-size: .92em; }
+pre { background: var(--code-bg); border-radius: 8px; padding: .8rem 1rem; overflow-x: auto; line-height: 1.5; }
+pre code { background: none; padding: 0; }
+.bin { letter-spacing: .06em; }
+
+.map-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: .8rem; margin: 1rem 0; }
+.map-card { border: 1px solid var(--border); border-radius: 10px; padding: .8rem 1rem; background: var(--card-bg); }
+.map-card a.sec-link { display: block; font-weight: 600; margin-bottom: .15rem; }
+.map-card .desc { font-size: .86rem; color: var(--fg-soft); }
+
+.q-item { border: 1px solid var(--border); border-radius: 10px; padding: .9rem 1.1rem; margin: 1.1rem 0; background: var(--card-bg); }
+.q-item .q-no { font-weight: 700; color: var(--accent); margin-right: .5em; }
+.q-item ol.options { list-style: upper-alpha; padding-left: 1.8rem; margin: .5rem 0; }
+.q-item ol.options li { margin: .18rem 0; }
+details.ans { margin-top: .6rem; border-top: 1px dashed var(--border); padding-top: .55rem; }
+details.ans summary { cursor: pointer; color: var(--accent); font-weight: 600; user-select: none; }
+details.ans .ans-body { margin-top: .5rem; }
+.ans-letter { font-weight: 700; }
+.q-section-title { margin-top: 2.2rem; }
+
+.pager { display: flex; justify-content: space-between; gap: 1rem; margin-top: 2.2rem; }
+.pager a { flex: 1; border: 1px solid var(--border); border-radius: 10px; padding: .6rem .9rem; }
+.pager a.next { text-align: right; }
+.pager .dir { display: block; font-size: .78rem; color: var(--fg-soft); }
+
+.toc-inpage { font-size: .9rem; background: var(--page-bg); border: 1px solid var(--border); border-radius: 10px; padding: .7rem 1.1rem; }
+.toc-inpage .cap { font-weight: 700; margin-bottom: .3rem; }
+.toc-inpage ol { margin: .2rem 0; padding-left: 1.4rem; }
+
+/* ============ 页脚 ============ */
+.site-footer { border-top: 1px solid var(--border); margin-top: .6rem; padding-top: 1rem; font-size: .82rem; color: var(--fg-soft); }
+.site-footer p { margin: .25rem 0; }
+
+/* ============ 响应式 ============ */
+@media (max-width: 1080px) {
+  .sidebar { transform: translateX(-100%); transition: transform .2s; width: 300px; }
+  body.side-open .sidebar { transform: none; box-shadow: 0 0 60px rgba(0,0,0,.45); }
+  body.side-open .side-backdrop {
+    display: block; position: fixed; inset: var(--topbar-h) 0 0 0; z-index: 35;
+    background: rgba(8, 15, 35, .5);
+  }
+  .icon-btn.side-only { display: inline-block; }
+  .main-wrap { margin-left: 0; padding: 1rem 1rem 3rem; }
+  .topbar-tag { display: none; }
+  .searchbox { max-width: none; }
+}
+@media print {
+  .topbar, .sidebar, .side-backdrop, .pager, .site-footer { display: none !important; }
+  .main-wrap { margin: 0; padding: 0; }
+  .content-card { border: 0; box-shadow: none; padding: 0; }
+}
+
+</style>
+<link rel="stylesheet" href="../assets/vendor/katex/katex.min.css">
+<script defer src="../assets/vendor/katex/katex.min.js"></script>
+<script defer src="../assets/vendor/katex/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'\\(',right:'\\)',display:false}]})"></script>
+<script defer src="../assets/app.js?v=1"></script>
+<link rel="stylesheet" href="../../_cuotiben/cuotiben.css">
+<!-- 错题本模块：解析默认收起 / 题目错题按钮 / 右下角错题本入口 -->
+</head>
+<body data-root="../" data-page="ch4/s-42.html">
+<header class="topbar"><div class="topbar-inner">
+  <button id="menuBtn" class="icon-btn side-only" aria-label="打开目录">☰</button>
+  <a class="topbar-brand" href="../index.html">408计组带学<span class="topbar-tag">清爽带学 · 教材 × 大纲 × 真题</span></a>
+  <div class="searchbox"><span class="search-ico">🔍</span>
+    <input id="searchBox" type="search" placeholder="搜索知识点 / 小节 / 习题…" autocomplete="off">
+    <ul id="searchResults"></ul>
+  </div>
+  <div class="topbar-actions">
+    <button id="fontMinus" class="icon-btn" title="减小字号">A-</button>
+    <button id="fontPlus" class="icon-btn" title="增大字号">A+</button>
+    <button id="themeBtn" class="icon-btn" title="切换夜间模式">🌙</button>
+  </div>
+</div></header>
+<aside class="sidebar">
+<div class="side-brand"><div class="side-logo">温故知新</div><div class="side-brand-t1">408计组 · 带学手册</div><div class="side-brand-t2">王道蓝本 · 紧扣考纲 · 学练结合</div></div>
+<div class="side-group"><div class="side-group-head"><span>王道计组同步精讲</span><span class="side-counter" data-counter-group="g1"></span></div><ul>
+<li class="side-item side-ch" data-ch="1"><a href="../ch1/index.html">第1章 计算机系统概述</a><button class="side-arrow" aria-label="展开目录">▶</button></li>
+<ul class="side-sub">
+<li><a data-page-id="ch1/index.html" data-group="g1" href="../ch1/index.html">本章导学</a></li>
+<li><a data-page-id="ch1/s-11.html" data-group="g1" href="../ch1/s-11.html">*1.1 计算机发展历程</a></li>
+<li><a data-page-id="ch1/s-12.html" data-group="g1" href="../ch1/s-12.html">1.2 计算机系统层次结构</a></li>
+<li><a data-page-id="ch1/s-13.html" data-group="g1" href="../ch1/s-13.html">1.3 计算机的性能指标</a></li>
+<li><a data-page-id="ch1/quiz.html" data-group="g1" href="../ch1/quiz.html">本章习题</a></li>
+</ul>
+<li class="side-item side-ch" data-ch="2"><a href="../ch2/index.html">第2章 数据的表示和运算</a><button class="side-arrow" aria-label="展开目录">▶</button></li>
+<ul class="side-sub">
+<li><a data-page-id="ch2/index.html" data-group="g1" href="../ch2/index.html">本章导学</a></li>
+<li><a data-page-id="ch2/s-21.html" data-group="g1" href="../ch2/s-21.html">2.1 数制与编码</a></li>
+<li><a data-page-id="ch2/s-22.html" data-group="g1" href="../ch2/s-22.html">2.2 运算方法和运算电路</a></li>
+<li><a data-page-id="ch2/s-23.html" data-group="g1" href="../ch2/s-23.html">2.3 浮点数的表示与运算</a></li>
+<li><a data-page-id="ch2/quiz.html" data-group="g1" href="../ch2/quiz.html">本章习题</a></li>
+</ul>
+<li class="side-item side-ch" data-ch="3"><a href="../ch3/index.html">第3章 存储系统</a><button class="side-arrow" aria-label="展开目录">▶</button></li>
+<ul class="side-sub">
+<li><a data-page-id="ch3/index.html" data-group="g1" href="../ch3/index.html">本章导学</a></li>
+<li><a data-page-id="ch3/s-31.html" data-group="g1" href="../ch3/s-31.html">3.1 存储器概述</a></li>
+<li><a data-page-id="ch3/s-32.html" data-group="g1" href="../ch3/s-32.html">3.2 主存储器</a></li>
+<li><a data-page-id="ch3/s-33.html" data-group="g1" href="../ch3/s-33.html">3.3 主存与CPU的连接</a></li>
+<li><a data-page-id="ch3/s-34.html" data-group="g1" href="../ch3/s-34.html">3.4 外部存储器</a></li>
+<li><a data-page-id="ch3/s-35.html" data-group="g1" href="../ch3/s-35.html">3.5 高速缓冲存储器</a></li>
+<li><a data-page-id="ch3/s-36.html" data-group="g1" href="../ch3/s-36.html">3.6 虚拟存储器</a></li>
+<li><a data-page-id="ch3/quiz.html" data-group="g1" href="../ch3/quiz.html">本章习题</a></li>
+</ul>
+<li class="side-item side-ch" data-ch="4"><a href="../ch4/index.html">第4章 指令系统</a><button class="side-arrow" aria-label="展开目录">▶</button></li>
+<ul class="side-sub">
+<li><a data-page-id="ch4/index.html" data-group="g1" href="../ch4/index.html">本章导学</a></li>
+<li><a data-page-id="ch4/s-41.html" data-group="g1" href="../ch4/s-41.html">4.1 指令系统</a></li>
+<li><a class="active" data-page-id="ch4/s-42.html" data-group="g1" href="../ch4/s-42.html">4.2 指令的寻址方式</a></li>
+<li><a data-page-id="ch4/s-43.html" data-group="g1" href="../ch4/s-43.html">4.3 程序的机器级代码表示</a></li>
+<li><a data-page-id="ch4/s-44.html" data-group="g1" href="../ch4/s-44.html">4.4 CISC和RISC</a></li>
+<li><a data-page-id="ch4/quiz.html" data-group="g1" href="../ch4/quiz.html">本章习题</a></li>
+</ul>
+<li class="side-item side-ch" data-ch="5"><a href="../ch5/index.html">第5章 中央处理器</a><button class="side-arrow" aria-label="展开目录">▶</button></li>
+<ul class="side-sub">
+<li><a data-page-id="ch5/index.html" data-group="g1" href="../ch5/index.html">本章导学</a></li>
+<li><a data-page-id="ch5/s-51.html" data-group="g1" href="../ch5/s-51.html">5.1 CPU的功能和基本结构</a></li>
+<li><a data-page-id="ch5/s-52.html" data-group="g1" href="../ch5/s-52.html">5.2 指令执行过程</a></li>
+<li><a data-page-id="ch5/s-53.html" data-group="g1" href="../ch5/s-53.html">5.3 数据通路</a></li>
+<li><a data-page-id="ch5/s-54.html" data-group="g1" href="../ch5/s-54.html">5.4 控制器</a></li>
+<li><a data-page-id="ch5/s-55.html" data-group="g1" href="../ch5/s-55.html">5.5 异常和中断机制</a></li>
+<li><a data-page-id="ch5/s-56.html" data-group="g1" href="../ch5/s-56.html">5.6 指令流水线</a></li>
+<li><a data-page-id="ch5/s-57.html" data-group="g1" href="../ch5/s-57.html">5.7 多处理器的基本概念</a></li>
+<li><a data-page-id="ch5/quiz.html" data-group="g1" href="../ch5/quiz.html">本章习题</a></li>
+</ul>
+<li class="side-item side-ch" data-ch="6"><a href="../ch6/index.html">第6章 总线</a><button class="side-arrow" aria-label="展开目录">▶</button></li>
+<ul class="side-sub">
+<li><a data-page-id="ch6/index.html" data-group="g1" href="../ch6/index.html">本章导学</a></li>
+<li><a data-page-id="ch6/s-61.html" data-group="g1" href="../ch6/s-61.html">6.1 总线概述</a></li>
+<li><a data-page-id="ch6/s-62.html" data-group="g1" href="../ch6/s-62.html">6.2 总线事务和定时</a></li>
+<li><a data-page-id="ch6/quiz.html" data-group="g1" href="../ch6/quiz.html">本章习题</a></li>
+</ul>
+<li class="side-item side-ch" data-ch="7"><a href="../ch7/index.html">第7章 输入/输出系统</a><button class="side-arrow" aria-label="展开目录">▶</button></li>
+<ul class="side-sub">
+<li><a data-page-id="ch7/index.html" data-group="g1" href="../ch7/index.html">本章导学</a></li>
+<li><a data-page-id="ch7/s-71.html" data-group="g1" href="../ch7/s-71.html">*7.1 I/O系统基本概念</a></li>
+<li><a data-page-id="ch7/s-72.html" data-group="g1" href="../ch7/s-72.html">7.2 I/O接口</a></li>
+<li><a data-page-id="ch7/s-73.html" data-group="g1" href="../ch7/s-73.html">7.3 I/O方式</a></li>
+<li><a data-page-id="ch7/quiz.html" data-group="g1" href="../ch7/quiz.html">本章习题</a></li>
+</ul>
+</ul></div>
+<div class="side-group"><div class="side-group-head"><span>备考工具</span></div><ul><li class="side-item"><a href="../index.html#syllabus">408 考纲对照</a></li><li class="side-item"><a href="../index.html#guide">使用说明</a></li></ul></div>
+</aside>
+<div class="side-backdrop"></div>
+<div class="main-wrap">
+<main class="main-content">
+<div class="content-card">
+<nav class="crumbs"><a href="../index.html">首页</a> / <a href="index.html">第4章 指令系统</a> / 4.2 指令的寻址方式</nav>
+
+<h1>4.2 指令的寻址方式</h1>
+
+<p>寻址方式是指确定指令或操作数<strong>有效地址</strong>的方法，既包括确定下一条待执行指令的地址，也包括确定本条指令操作数的地址。因此寻址方式分为<strong>指令寻址</strong>和<strong>数据寻址</strong>两大类。本节要求掌握各种寻址方式的特点及有效地址的计算，三种偏移寻址（相对寻址、基址寻址和变址寻址）的地址计算方法是历年真题的高频命题点，需具备熟练汇编指令的综合答题能力。</p>
+
+<h3><span class="sec-id">4.2.1</span>指令寻址和数据寻址</h3>
+<p>确定<strong>下一条</strong>将执行的指令地址称为<strong>指令寻址</strong>；确定<strong>本条指令</strong>操作数地址称为<strong>数据寻址</strong>。</p>
+
+<h4>1. 指令寻址</h4>
+<p>指令寻址有两种方式：<strong>顺序寻址</strong>和<strong>跳跃寻址</strong>。</p>
+<h5>（1）顺序寻址</h5>
+<p>通过<strong>程序计数器（PC）加上当前指令的字节长度</strong>，自动形成下一条指令地址。</p>
+<div class="callout exam">
+<span class="tag">考点</span>PC 自增大小与编址方式和指令字长的关系（2013、2014、2019、2023 真题）。现代计算机通常按字节编址，PC 自增量 = 指令字长折成的字节数，不是「+1」。
+</div>
+<div class="callout warn">
+<span class="tag">注意</span>PC 自增的大小与编址方式和指令字长有关。现代计算机通常按字节编址：若指令字长为 16 位（2 字节），则 PC 自增为 (PC)+2；若指令字长为 32 位（4 字节），则 PC 自增为 (PC)+4。
+</div>
+<h5>（2）跳跃寻址</h5>
+<p>通过转移类指令实现。是否发生转移通常由状态寄存器中的条件决定，<strong>转移目标地址由指令给出</strong>。转移方式分为：① <strong>绝对转移</strong>，地址码直接给出目标地址；② <strong>相对转移</strong>，地址码给出相对于当前 PC 的偏移量。无条件转移和条件转移的执行结果都是<strong>修改 PC 的值</strong>，CPU 随后根据新的 PC 从主存取出下一条指令。</p>
+
+<h4>2. 数据寻址</h4>
+<div class="callout exam">
+<span class="tag">考点</span>指令格式中寻址特征位的分析（2020 真题）；指令格式中寻址特征位的作用（2023 真题）。
+</div>
+<p>数据寻址是指令在指令中表示计算操作数的地址。为区分不同的寻址方式，指令中通常设有<strong>寻址特征字段</strong>，其位数决定了可支持的寻址方式种类。典型指令格式如下：</p>
+<table class="small">
+<tbody>
+<tr><td>操作码</td><td>寻址特征</td><td>形式地址 A</td></tr>
+</tbody>
+</table>
+<p>指令中的地址码字段所包含的地址称为<strong>形式地址（A）</strong>，它不代表操作数的真实地址；真实地址通过寻址方式和形式地址计算得到，称为<strong>有效地址（EA）</strong>。不同寻址方式下 A 的身份不同：</p>
+<ul>
+<li>若为<strong>立即寻址</strong>，则形式地址中存放的就是操作数（立即数）本身；</li>
+<li>若为<strong>直接寻址</strong>，则形式地址 A 的位数决定了可寻址的存储空间大小；</li>
+<li>若为<strong>寄存器寻址</strong>，则形式地址 A 的位数决定了通用寄存器的最大数量；</li>
+<li>若为<strong>寄存器间接寻址</strong>，则寄存器的位数决定了可寻址空间的大小。</li>
+</ul>
+<div class="callout warn">
+<span class="tag">注意</span>\((A)\) 表示地址 A 处所存放的内容，A 可以是寄存器编号或内存地址。后面各种寻址的有效地址公式全靠这对括号区分：(A) 与 A 一字之差，访存次数就不同。
+</div>
+
+<h3><span class="sec-id">4.2.2</span>常见的数据寻址方式</h3>
+
+<h4>1. 隐含寻址</h4>
+<p>隐含寻址是指指令中<strong>不显式给出操作数地址</strong>，而将操作数地址隐含在特定寄存器中。例如，在累加器型结构中，单地址指令仅显式指定一个操作数地址，另一个操作数默认来自累加器（ACC），运算结果也通常返回 ACC，如图 4.2 所示。</p>
+<figure>
+<img src="../assets/ch4/fig-p169.png" alt="隐含寻址" loading="lazy">
+<figcaption>图4.2 隐含寻址（王道教材）</figcaption>
+</figure>
+<p><strong>优点</strong>是可有效缩短指令字长；<strong>缺点</strong>是依赖存储隐含操作数的硬件（如 ACC）。</p>
+
+<h4>2. 立即（数）寻址</h4>
+<div class="callout exam">
+<span class="tag">考点</span>立即寻址的概念（2023 真题）。
+</div>
+<p>在立即寻址中，指令的形式地址字段并不是操作数的地址，而是<strong>直接存放操作数本身</strong>，称为<strong>立即数</strong>，通常以补码形式表示。如图 4.3 所示，<code class="bin">#</code> 表示立即寻址特征，A 即为立即数。</p>
+<figure>
+<img src="../assets/ch4/fig-p169_2.png" alt="立即寻址示意图" loading="lazy">
+<figcaption>图4.3 立即寻址示意图（王道教材）</figcaption>
+</figure>
+<p><strong>优点</strong>是操作数已包含在指令中，执行阶段无须访问存储器，<strong>指令执行速度最快</strong>；<strong>缺点</strong>是立即数的大小受限于形式地址字段的位数，寻址范围非常有限。</p>
+
+<h4>3. 直接寻址</h4>
+<div class="callout exam">
+<span class="tag">考点</span>地址位数与直接寻址范围的关系（2010、2021 真题）。
+</div>
+<p>直接寻址是指令中的形式地址 A 就是操作数的真实地址 EA，即 \(EA = A\)，如图 4.4 所示。</p>
+<figure>
+<img src="../assets/ch4/fig-p169_3.png" alt="直接寻址示意图" loading="lazy">
+<figcaption>图4.4 直接寻址示意图（王道教材）</figcaption>
+</figure>
+<p><strong>优点</strong>是实现简单，无须额外计算操作数地址，执行阶段只需<strong>访存一次</strong>；<strong>缺点</strong>是形式地址 A 的位数限制了寻址范围，且地址固定，难以动态修改。</p>
+<p>例如，若形式地址字段占 24 位，则直接寻址范围为 \(2^{24} = 16M\)。</p>
+
+<h4>4. 间接寻址</h4>
+<div class="callout exam">
+<span class="tag">考点</span>间接寻址中 EA 的分析（2016 真题）。
+</div>
+<p>间接寻址是相对于直接寻址而言的，指令中的形式地址 A 并不直接给出操作数的有效地址，而是指向一个主存单元，该单元中存放操作数的有效地址，即 \(EA = (A)\)，如图 4.5 所示。</p>
+<figure>
+<img src="../assets/ch4/fig-p170.png" alt="间接寻址示意图" loading="lazy">
+<figcaption>图4.5 间接寻址示意图（王道教材）</figcaption>
+</figure>
+<p><strong>优点</strong>是可扩大寻址范围——有效地址 EA 的位数通常大于形式地址 A 的位数（由主存字长决定），并支持地址的动态生成（如实现指针和转移）；<strong>缺点</strong>是指令在执行阶段需<strong>多次访存</strong>（一次间接需 2 次访存）。由于访存开销较大，若需兼顾寻址范围与执行效率，通常用寄存器间接寻址。</p>
+
+<h4>5. 寄存器寻址</h4>
+<div class="callout exam">
+<span class="tag">考点</span>寄存器编号位数与寄存器数量的关系（2022、2024 真题）。
+</div>
+<p>与直接寻址类似，寄存器寻址将操作数存放在指令中给出的寄存器内，指令的地址码段给出的是寄存器的编号，即 \(EA = R_i\)，操作数存在于由 \(R_i\) 指定的寄存器内，如图 4.6 所示。例如，若 CPU 有 32 个通用寄存器，则寄存器编号需 5 位，形式地址字段仅占 5 位即可寻址全部寄存器。</p>
+<figure>
+<img src="../assets/ch4/fig-p170_2.png" alt="寄存器寻址" loading="lazy">
+<figcaption>图4.6 寄存器寻址（王道教材）</figcaption>
+</figure>
+<p><strong>优点</strong>是执行阶段无须访存、仅访问寄存器，<strong>执行速度快</strong>；且因寄存器数量远少于内存单元，地址码位数较少，有助于缩短指令字长；<strong>缺点</strong>是寄存器成本高，CPU 中可用寄存器数量有限。</p>
+
+<h4>6. 寄存器间接寻址</h4>
+<div class="callout exam">
+<span class="tag">考点</span>寄存器间接寻址的取数操作（2010 真题）。
+</div>
+<p>寄存器间接寻址结合了间接寻址和寄存器寻址的特点，指令中 \(R_i\) 所指寄存器中存放的<strong>不是操作数</strong>，而是操作数所在主存单元的地址，即 \(EA = (R_i)\)，如图 4.7 所示。</p>
+<figure>
+<img src="../assets/ch4/fig-p170_3.png" alt="寄存器间接寻址示意图" loading="lazy">
+<figcaption>图4.7 寄存器间接寻址示意图（王道教材）</figcaption>
+</figure>
+<p>相比间接寻址，寄存器间接寻址在执行阶段只需<strong>一次访存</strong>，减少了访存开销；同时，由于使用寄存器来存放有效地址，其寻址范围不受形式地址字段位数限制，从而<strong>扩大了寻址范围</strong>。相比寄存器寻址，这种方式在执行阶段需要从主存获取操作数，增加了访存需求。</p>
+
+<h4>7. 相对寻址</h4>
+<div class="callout exam">
+<span class="tag">考点</span>相对寻址的分析与计算（2009、2010、2013、2014、2019、2023 真题），是本节出题最密集的一个。
+</div>
+<p>相对寻址是指将<strong>程序计数器（PC）的内容与指令中的形式地址 A 相加</strong>，形成转移目标地址，即 \(EA = (PC) + A\)，如图 4.8 所示。其中，PC 为<strong>取指完成后自动更新的值</strong>，指向下一条指令的地址；A 是相对于该 PC 值的偏移量，可正可负，通常以补码表示。</p>
+<figure>
+<img src="../assets/ch4/fig-p171.png" alt="相对寻址示意图" loading="lazy">
+<figcaption>图4.8 相对寻址示意图（王道教材）</figcaption>
+</figure>
+<p>相对寻址主要用于<strong>转移类指令</strong>，形式地址 A 的位数决定了转移范围。例如，假设某机器按字节编址，指令长度为 2B，一条相对转移指令（JMP A）位于地址 1000H，其形式地址 A=0005H（补码表示），则取指完成后 PC=1002H，实际转移目标地址为 \(1002\text{H} + 0005\text{H} = 1007\text{H}\)。</p>
+<div class="callout warn">
+<span class="tag">易混</span>相对寻址最常设的坑是 <strong>PC 用哪个值</strong>：算 EA 时 PC 已经完成取指并自增，指向<strong>下一条指令</strong>，而不是本条转移指令自己的地址。上例中指令在 1000H、长 2B，参与加法的是 1002H 而非 1000H——先加指令字长、再加偏移量。
+</div>
+<p><strong>优点</strong>是目标地址不固定，而是相对于当前指令位置偏移，因此程序可在内存中任意浮动而不影响转移正确性，便于实现<strong>重定位</strong>和<strong>共享代码</strong>。</p>
+
+<h4>8. 基址寻址</h4>
+<div class="callout exam">
+<span class="tag">考点</span>基址寻址的 EA 的计算（2019 真题）。
+</div>
+<p>基址寻址是指将<strong>基址寄存器（BR）的内容与指令中的形式地址 A 相加</strong>，形成操作数的有效地址，即 \(EA = (BR) + A\)，如图 4.9 所示。BR 可以是专用基址寄存器，或由指定的通用寄存器充当。</p>
+<figure>
+<img src="../assets/ch4/fig-p171_2.png" alt="基址寻址" loading="lazy">
+<figcaption>图4.9 基址寻址：(a) 采用专用寄存器BR作基址寄存器；(b) 采用通用寄存器R0作基址寄存器（王道教材）</figcaption>
+</figure>
+<p>在多道程序环境下，<strong>基址寄存器的内容由操作系统设定</strong>，在程序执行期间保持不变（作为基地址），而形式地址 A 作为偏移量，由用户程序设定并可根据需要变化。当使用通用寄存器作为基址寄存器时，尽管用户可选择哪个寄存器扮演此角色，但其内容仍由操作系统控制。</p>
+<p><strong>优点</strong>：可扩大地址范围（因基址寄存器位数常大于形式地址 A），能访问更大的地址空间；简化编程，用户无须关注程序在主存的具体位置，有利于<strong>多道程序设计</strong>和<strong>操作系统</strong>的实现。<strong>缺点</strong>是：形式地址 A 的位数较少，限制了偏移量的范围。</p>
+
+<h4>9. 变址寻址</h4>
+<div class="callout exam">
+<span class="tag">考点</span>变址寻址的 EA 的相关计算（2013、2016、2024 真题）；变址寻址的特点与应用（2017、2018、2024 真题）。
+</div>
+<p>变址寻址是指将<strong>变址寄存器（IX）的内容与指令中的形式地址 A 相加</strong>，形成操作数的有效地址，即 \(EA = (IX) + A\)，如图 4.10 所示。IX 可以是专用变址寄存器或指定的通用寄存器。</p>
+<figure>
+<img src="../assets/ch4/fig-p171_3.png" alt="变址寻址" loading="lazy">
+<figcaption>图4.10 变址寻址（王道教材）</figcaption>
+</figure>
+<p>变址寄存器<strong>由用户维护</strong>，其内容（作为偏移量）可以在程序执行过程中由用户<strong>动态修改</strong>，而形式地址 A（作为基地址）保持不变。这种方式不仅扩大了寻址范围，还特别适用于<strong>数组结构</strong>的处理——通过调整 IX 的值，可高效访问数组中的任意元素，非常适合编写循环程序。例如，假设数组 B 首地址为 1000H，存储在形式地址 A 中，变址寄存器 IX 初值为 0。要访问 B[3] 元素（每个元素占 4B），可将 IX 置为 0CH（\(3 \times 4 = 12\)），则该元素的有效地址 \(EA = (IX) + A = 0\text{CH} + 1000\text{H} = 100\text{CH}\)。</p>
+<div class="callout warn">
+<span class="tag">易混</span>基址寻址 vs 变址寻址：两者都通过「寄存器内容 + 形式地址」生成有效地址，但<strong>本质不同</strong>——<strong>基址寻址面向系统</strong>，BR 的内容由操作系统设定且运行时不可变（A 是可变偏移量），用于支持多道程序和存储分配（地址重定位）；<strong>变址寻址面向用户</strong>，IX 的值可由程序动态修改（A 是不变基地址），用于数组等灵活的数据访问。一句话：谁的内容可变、谁说了算，正好相反。
+</div>
+<div class="callout tip">
+<span class="tag">归纳</span>相对寻址、基址寻址和变址寻址均属于<strong>偏移寻址</strong>，其共同特点是通过某个寄存器的值与形式地址相加来求得操作数的有效地址，便于统一理解和应用（偏移寻址的考查见 2011 真题）。
+</div>
+
+<h4>10. 堆栈寻址</h4>
+<p>堆栈是存储器（或寄存器组）中一块按<strong>先进后出</strong>原则管理的特定存储区，其读写单元的地址由一个称为<strong>堆栈指针（SP）</strong>的特定寄存器给出。堆栈可分为两类：<strong>硬堆栈</strong>由高速寄存器构成，成本较高、容量较小；<strong>软堆栈</strong>则是从主存中划分一块区域实现，更为经济实用。</p>
+<p>在采用堆栈结构的计算机中，多数指令表面上表现为<strong>无操作数形式</strong>，因为其操作数地址由 SP 隐含指定。在访问堆栈时，SP 会<strong>自动更新</strong>以指向新的栈顶位置。</p>
+
+<h4>寻址方式总表</h4>
+<p>上述各寻址方式的有效地址计算方法及访存次数（<strong>不含取本条指令</strong>）的总结见表 4.1。</p>
+<table>
+<thead>
+<tr><th>寻址方式</th><th>有效地址</th><th>访存次数</th></tr>
+</thead>
+<tbody>
+<tr><td>立即寻址</td><td>A 即是操作数</td><td>0</td></tr>
+<tr><td>直接寻址</td><td>\(EA = A\)</td><td>1</td></tr>
+<tr><td>一次间接寻址</td><td>\(EA = (A)\)</td><td>2</td></tr>
+<tr><td>寄存器寻址</td><td>\(EA = R_i\)</td><td>0</td></tr>
+<tr><td>寄存器间接一次寻址</td><td>\(EA = (R_i)\)</td><td>1</td></tr>
+<tr><td>相对寻址</td><td>\(EA = (PC) + A\)</td><td>1</td></tr>
+<tr><td>基址寻址</td><td>\(EA = (BR) + A\)</td><td>1</td></tr>
+<tr><td>变址寻址</td><td>\(EA = (IX) + A\)</td><td>1</td></tr>
+</tbody>
+</table>
+<div class="callout tip">
+<span class="tag">小结</span>九（十）种寻址一张网：先问「A 里装的是什么」——是操作数本身（立即）、寄存器号（寄存器）、内存地址（直接）；再问「要不要拐个弯」——经内存拐弯是间接、经寄存器拐弯是寄存器间接；最后看「和谁相加」——PC（相对）、BR（基址）、IX（变址）、SP（堆栈）。有效地址公式 + 访存次数，按这张表条件反射。
+</div>
+
+<div class="pager">
+  <a class="prev" href="s-41.html"><span class="dir">上一篇</span>4.1 指令系统</a>
+  <a class="next" href="s-43.html"><span class="dir">下一篇</span>4.3 程序的机器级代码表示</a>
+</div>
+
+
+
+
+</div>
+</main>
+<footer class="site-footer">
+<p>本站为个人学习用途整理，内容与插图取自王道《计算机组成原理考研复习指导》，版权归原出版方所有，仅供交流，请勿商用。</p>
+<p><a href="../index.html">← 返回首页</a> · 进度与打卡保存在本机浏览器中</p>
+</footer>
+</div>
+
+<script src="../../_cuotiben/cuotiben.js" defer></script>
+<script src="../../_cuotiben/cloud-sync.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>生词笔记 · 考研五书词汇</title>
+<link rel="stylesheet" href="assets/css/base.css?v=19">
+<style>
+/* 日期选择器：收起显示所选日期，点开是一列日期（每页 15 天），选哪天只显示哪天 */
+.datesel {
+  width: 100%; display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+  padding: 14px 18px; border: 1px solid var(--accent); border-radius: 12px;
+  background: var(--bg-card); color: var(--ink); cursor: pointer; font-size: 16.5px;
+  font-weight: 600; text-align: left; box-shadow: var(--shadow);
+}
+.datesel:hover { background: var(--bg-inset); }
+.datesel .caret { margin-left: auto; color: var(--accent); font-size: 13px; transition: transform .15s; }
+.datesel.on .caret { transform: rotate(90deg); }
+.datesel .selcount { color: var(--accent); font-size: 14px; font-weight: 600; }
+.datelist { border: 1px solid var(--line); border-radius: 12px; background: var(--bg-card); margin: 10px 0; overflow: hidden; box-shadow: var(--shadow); }
+.drow { display: flex; align-items: center; gap: 10px; padding: 13px 18px; cursor: pointer; border-bottom: 1px solid var(--line); flex-wrap: wrap; }
+.drow:last-child { border-bottom: 0; }
+.drow:hover { background: var(--bg-inset); }
+.drow.sel { background: var(--accent); color: var(--accent-ink); }
+.drow.sel .dcount { color: var(--accent-ink); }
+.drow .dtitle { font-weight: 600; font-size: 15.5px; }
+.drow .dcount { color: var(--accent); font-size: 14px; font-weight: 600; }
+/* 日期按月分组折叠 + 筛选：百天级笔记也能快速定位与统计 */
+.datelist { max-height: 72vh; overflow: auto; }
+.dsearch { position: sticky; top: 0; z-index: 2; padding: 10px 12px; border-bottom: 1px solid var(--line); background: var(--bg-card); }
+.dsearch input { width: 100%; box-sizing: border-box; padding: 8px 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg-inset); color: var(--ink); font-size: 14px; outline: none; }
+.dsearch input:focus { border-color: var(--accent); }
+.mrow { display: flex; align-items: center; gap: 9px; padding: 11px 16px; cursor: pointer; background: var(--bg-inset); border-bottom: 1px solid var(--line); font-weight: 600; font-size: 14.5px; user-select: none; }
+.mrow:hover { filter: brightness(0.97); }
+.mrow .mcaret { color: var(--accent); font-size: 12px; transition: transform .15s; }
+.mrow.on .mcaret { transform: rotate(90deg); }
+.mrow .mstat { margin-left: auto; color: var(--accent); font-size: 13px; font-weight: 600; }
+.mempty { padding: 16px; color: var(--ink-2); font-size: 14px; }
+
+/* 所选日期的笔记 */
+.daycard { border: 1px solid var(--line); border-radius: 12px; background: var(--bg-card); margin: 14px 0; padding: 6px 16px 16px; box-shadow: var(--shadow); }
+.dayhead { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; padding: 10px 2px 6px; border-bottom: 1px solid var(--line); }
+.dayhead h3 { margin: 0; }
+.dayhead .nmeta { color: var(--ink-2); font-size: 13.5px; }
+
+/* 词卡 */
+.note-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(255px, 1fr)); gap: 10px; margin-top: 10px; }
+.nw { border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; background: var(--bg-inset); }
+.nw-top { display: flex; align-items: baseline; gap: 8px; }
+.nw-w { font-size: 19px; }
+.nw-rank { font-size: 12px; color: var(--warn); letter-spacing: 1px; margin-left: auto; white-space: nowrap; }
+.favbtn { border: 0; background: none; cursor: pointer; font-size: 19px; line-height: 1; color: var(--ink-2); padding: 2px 5px; border-radius: 6px; }
+.favbtn:hover { background: rgba(128,128,128,.15); }
+.favbtn.on { color: #f5a623; }
+/* 取消收藏确认弹窗（防误触） */
+.fc-mask { position: fixed; inset: 0; background: rgba(0,0,0,.45); z-index: 90; }
+.fc-box { position: fixed; z-index: 91; top: 50%; left: 50%; transform: translate(-50%,-50%); background: var(--bg-card); border: 1px solid var(--line); border-radius: 14px; box-shadow: var(--shadow); padding: 20px 22px 16px; width: min(380px, calc(100vw - 40px)); }
+.fc-box p { margin: 0; font-size: 15.5px; line-height: 1.6; overflow-wrap: anywhere; }
+.fc-btns { display: flex; gap: 10px; justify-content: flex-end; margin-top: 18px; }
+.nw .phon-row { margin: 6px 0 4px; gap: 14px; }
+.acc { font-style: normal; font-size: 11px; color: var(--accent); border: 1px solid var(--line); border-radius: 4px; padding: 0 4px; }
+.nw-gloss { font-size: 14.5px; margin: 4px 0 0; }
+.nw-gloss i { color: var(--ink-2); }
+.nw-pts { margin: 7px 0 0; padding: 0; list-style: none; font-size: 13.5px; color: var(--ink-2); }
+.nw-pts li { margin: 3px 0; }
+.nw-memo { margin-top: 7px; font-size: 13.5px; color: var(--warn); }
+.nw-rel { margin-top: 5px; font-size: 13px; color: var(--ink-2); }
+.ng { border: 1px dashed var(--accent); border-radius: 10px; padding: 10px 14px; margin-top: 10px; background: var(--bg-inset); }
+.ng-title { font-weight: 600; color: var(--accent); margin-bottom: 6px; }
+.ng-w { display: block; margin: 5px 0; font-size: 14.5px; line-height: 1.6; }
+</style>
+</head>
+<body>
+<nav class="topnav">
+  <a class="brand" href="index.html">📚 五书词汇</a>
+  <a class="tab" href="index.html">今日</a>
+  <a class="tab" href="browse.html">词库</a>
+  <a class="tab" href="wordbook.html">生词本</a>
+  <a class="tab active" href="notes.html">生词笔记</a>
+  <a class="tab" href="favorites.html">收藏词</a>
+<a class="tab" href="passages.html">短文助记</a>
+  <a class="tab" href="compare.html">词义辨析</a>
+  <a class="tab" href="stats.html">统计</a>
+  <a class="tab" href="settings.html">设置</a>
+  <span class="spacer"></span><span id="authSlot"></span>
+  <button class="iconbtn" id="themeBtn" title="切换深浅色">🌙</button>
+</nav>
+
+<main>
+  <div class="card">
+    <div style="display:flex;align-items:baseline;gap:10px;flex-wrap:wrap">
+      <h2 style="margin:0">📖 生词笔记</h2>
+      <span id="noteSummary" style="margin-left:auto;color:var(--ink-2);font-size:14px"></span>
+    </div>
+    <p style="color:var(--ink-2);font-size:13.5px;margin:8px 0 0">点开下方日期选择当天笔记 · 点击 🔊 听英 / 美发音</p>
+  </div>
+
+  <button class="datesel" id="dateSel" aria-expanded="false"></button>
+  <div class="datelist" id="dateList" hidden>
+    <div class="dsearch"><input id="dateSearch" placeholder="🔍 输入日期筛选，如 09-12、8月、周三" aria-label="按日期筛选笔记"></div>
+    <div id="dateGroups"></div>
+  </div>
+  <div id="dayView"></div>
+</main>
+
+<div id="favConfirm" hidden>
+  <div class="fc-mask" id="fcMask"></div>
+  <div class="fc-box" role="dialog" aria-modal="true" aria-labelledby="fcMsg">
+    <p id="fcMsg"></p>
+    <div class="fc-btns">
+      <button class="btn" id="fcNo">先不取消</button>
+      <button class="btn bad" id="fcYes">取消收藏</button>
+    </div>
+  </div>
+</div>
+
+<script type="module">
+import { initAuthNav } from './assets/js/auth-nav.js?v=18';
+import { startSync } from './assets/js/sync.js?v=19';
+import { initTheme, setTheme, getTheme, icon, toast, bindAudioButtons } from './assets/js/ui.js?v=18';
+import { initAudio, pronounce, prefetchRealAudio } from './assets/js/audio.js?v=24';
+import * as data from './assets/js/data.js?v=24';   // 本地笔记需要查词条
+import * as store from './assets/js/store.js?v=20'; // state.notes（复习页按钮写入，随账号同步）
+
+initAuthNav(); startSync();
+initTheme(); initAudio();
+document.getElementById('themeBtn').textContent = getTheme() === 'dark' ? '☀️' : '🌙';
+document.getElementById('themeBtn').onclick = () => {
+  const next = getTheme() === 'dark' ? 'light' : 'dark';
+  setTheme(next);
+  document.getElementById('themeBtn').textContent = next === 'dark' ? '☀️' : '🌙';
+};
+const $ = id => document.getElementById(id);
+
+function esc(s) { return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+
+const WEEK = ['日','一','二','三','四','五','六'];
+
+function noteWordCard(w) {
+  const ph = w.ph || {};
+  const fav = store.isFav(w.w);
+  return `<div class="nw">
+    <div class="nw-top"><b class="nw-w">${esc(w.w)}</b>${w.rank ? `<span class="nw-rank">${'★'.repeat(w.rank)}</span>` : ''}<button class="favbtn${fav ? ' on' : ''}" data-w="${esc(w.w)}" aria-label="${fav ? '取消收藏' : '收藏'} ${esc(w.w)}" title="${fav ? '取消收藏' : '收藏到收藏词'}">${fav ? '★' : '☆'}</button></div>
+    <div class="phon-row">
+      ${ph.uk ? `<span class="phon"><button class="btn-audio" data-acc="uk" data-w="${esc(w.w)}" aria-label="${esc(w.w)} 英音">${icon('uk')}</button><span class="ph-text">/${esc(ph.uk)}/</span><i class="acc">英</i></span>` : ''}
+      ${ph.us ? `<span class="phon"><button class="btn-audio" data-acc="us" data-w="${esc(w.w)}" aria-label="${esc(w.w)} 美音">${icon('us')}</button><span class="ph-text">/${esc(ph.us)}/</span><i class="acc">美</i></span>` : ''}
+    </div>
+    <div class="nw-gloss"><i>${esc(w.pos || '')}</i> ${esc(w.gloss || '')}</div>
+    ${(w.points && w.points.length) ? `<ul class="nw-pts">${w.points.map(p => `<li>${esc(p)}</li>`).join('')}</ul>` : ''}
+    ${w.memo ? `<div class="nw-memo">💡 ${esc(w.memo)}</div>` : ''}
+    ${w.rel ? `<div class="nw-rel">${esc(w.rel)}</div>` : ''}
+  </div>`;
+}
+
+function noteGroupCard(g) {
+  return `<div class="ng">
+    <div class="ng-title">⚡ 易混辨析 · ${esc(g.title)}</div>
+    ${(g.words || []).map(x => `<span class="ng-w"><b>${esc(x.w)}</b> <button class="btn-audio" data-acc="uk" data-w="${esc(x.w)}" aria-label="${esc(x.w)} 发音">${icon('uk')}</button> <span class="ph-text">/${esc(x.ph || '')}/</span> ${esc(x.gloss || '')}${x.tip ? ` — ${esc(x.tip)}` : ''}</span>`).join('')}
+    ${g.memo ? `<div class="nw-memo">💡 ${esc(g.memo)}</div>` : ''}
+  </div>`;
+}
+
+let days = [];                     // 全部日期（降序，最新在前）
+let selDate = null, listOpen = false;
+let openMonths = new Set();        // 展开的月份（YYYY-MM）；筛选时全部展开
+let monthFilter = '';              // 日期筛选串
+
+const wd = d => { const t = new Date(d + 'T00:00:00'); return isNaN(t) ? '' : ' 周' + WEEK[t.getDay()]; };
+const monthKey = d => String(d).slice(0, 7);
+const monthLabel = k => { const [y, m] = k.split('-'); return `${y}年${+m}月`; };
+
+function renderSel() {
+  const rec = days.find(d => d.date === selDate);
+  if (!rec) { $('dateSel').innerHTML = '📅 选择日期'; return; }
+  $('dateSel').innerHTML = `📅 ${esc(rec.date)}${wd(rec.date)} <span class="selcount">${(rec.words || []).length} 词</span> <span class="caret">${listOpen ? '▾' : '▸'}</span>`;
+  $('dateSel').classList.toggle('on', listOpen);
+  $('dateSel').setAttribute('aria-expanded', listOpen);
+}
+
+/* 日期列表：按月分组的折叠导航（搜索框是 dateList 里的静态节点，重渲只刷 dateGroups 保焦点） */
+function renderGroups() {
+  const q = monthFilter.trim().toLowerCase();
+  const hit = d => !q || d.date.includes(q) || wd(d.date).includes(q) || monthLabel(monthKey(d.date)).includes(q);
+  const groups = [];
+  for (const d of days) {
+    if (!hit(d)) continue;
+    const k = monthKey(d.date);
+    let g = groups[groups.length - 1];
+    if (!g || g.key !== k) groups.push(g = { key: k, days: [] });
+    g.days.push(d);
+  }
+  $('dateGroups').innerHTML = groups.length ? groups.map(g => {
+    const open = q || openMonths.has(g.key);
+    const stat = `${g.days.length} 天 · ${g.days.reduce((n, d) => n + (d.words || []).length, 0)} 词`;
+    const rows = g.days.map(d => `<div class="drow${d.date === selDate ? ' sel' : ''}" data-date="${esc(d.date)}" role="button" tabindex="0">
+        <span class="dtitle">📝 ${esc(d.date)}${wd(d.date)}</span>
+        <span class="dcount">${(d.words || []).length} 词</span>
+      </div>`).join('');
+    return `<div class="mrow${open ? ' on' : ''}" data-m="${g.key}" role="button" tabindex="0" aria-expanded="${open}">
+        <span class="mcaret">▶</span>${esc(monthLabel(g.key))}<span class="mstat">${stat}</span>
+      </div>
+      <div class="mbody" ${open ? '' : 'hidden'}>${rows}</div>`;
+  }).join('') : '<div class="mempty">没有匹配的日期</div>';
+}
+
+function renderList() { renderGroups(); }
+
+/* 一键导出某一天的生词 + 中文释义为 Markdown（只含所选日；浏览器按下载设置保存文件） */
+function buildDayMD(rec) {
+  const words = rec.words || [];
+  const lines = [`# 生词笔记 · ${rec.date}（${words.length} 词）`, ''];
+  for (const w of words) {
+    const g = (w.gloss || '').trim();
+    lines.push(`- **${w.w}**${g ? ' ' + g : ''}`);
+  }
+  if (!words.length) lines.push('（这一天没有生词）');
+  return lines.join('\n') + '\n';
+}
+
+function exportDayMD(rec) {
+  const md = buildDayMD(rec);
+  const blob = new Blob([md], { type: 'text/markdown;charset=utf-8' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `生词笔记-${rec.date}.md`;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  toast(`已导出 ${rec.date}（${(rec.words || []).length} 词）的 MD 文件`);
+}
+
+function renderDay() {
+  const rec = days.find(d => d.date === selDate);
+  if (!rec) { $('dayView').innerHTML = ''; return; }
+  const words = rec.words || [], groups = rec.groups || [];
+  $('dayView').innerHTML = `<section class="daycard">
+    <div class="dayhead">
+      <h3>📝 ${esc(rec.date)}${wd(rec.date)}</h3>
+      <span class="nmeta">${words.length} 词</span>
+      <button class="btn" id="exportMdBtn" style="margin-left:auto;padding:5px 14px;font-size:13.5px" title="把这一天的单词和中文释义导出为 Markdown 文件下载">⬇ 导出 MD</button>
+    </div>
+    <div class="note-grid">${words.map(noteWordCard).join('')}</div>
+    ${groups.map(noteGroupCard).join('')}
+  </section>`;
+  $('exportMdBtn').onclick = () => exportDayMD(rec);
+  for (const w of words) prefetchRealAudio(w.w);
+}
+
+function setListOpen(v) {
+  listOpen = v;
+  $('dateList').hidden = !v;
+  renderSel();
+}
+
+/* 账号笔记词（store 状态 state.notes：复习页「记入今日笔记」按钮写入，按日期永久累积、
+ * 随账号云同步跨设备），与静态 notes.json 合并展示；词条数据从词库分片实时取。
+ * 旧版"仅当天"独立键由 store.load() 自动迁移找回。 */
+async function mergeLocalNotes(raw) {
+  let local = {};
+  try { local = store.getState().notes || {}; } catch (e) {}
+  const dates = Object.keys(local).filter(k => Array.isArray(local[k]) && local[k].length);
+  if (!dates.length) return raw;
+  try { await data.loadIndex(); } catch (e) { return raw; }
+  const seen = new Map();
+  const toCard = async w => {
+    if (seen.has(w)) return seen.get(w);
+    let card = null;
+    try {
+      const e = await data.getEntry(w);
+      if (e) {
+        const m = data.getIndex().map[w];
+        const senses = (e.senses || []).slice(0, 2)
+          .map(s => typeof s === 'string' ? s : ((s.pos || '') + ' ' + (s.gloss || '')).trim()).filter(Boolean);
+        const phrases = (e.phrases || []).slice(0, 2)
+          .map(p => typeof p === 'string' ? p : ((p.p || '') + ' ' + (p.m || '')).trim()).filter(Boolean);
+        card = {
+          w,
+          rank: m ? m[1] : undefined,
+          ph: (e.ph && (e.ph.uk || e.ph.us)) ? { uk: e.ph.uk || e.ph.us, us: e.ph.us || e.ph.uk } : undefined,
+          pos: '', gloss: senses.join('；'),
+          points: phrases.map(p => '【搭配】' + p),
+        };
+      }
+    } catch (err) {}
+    if (!card) card = { w, pos: '', gloss: '（词条数据暂缺，已保留记录）', points: [] };   // 降级卡：词头必须可见
+    seen.set(w, card);
+    return card;
+  };
+  for (const k of dates) {
+    const extras = [];
+    for (const w of local[k]) {
+      const c = await toCard(w);
+      if (c) extras.push(c);
+    }
+    if (!extras.length) continue;
+    const rec = raw.find(x => x.date === k);
+    if (rec) {
+      rec.words = Array.isArray(rec.words) ? rec.words : [];
+      const have = new Set(rec.words.map(x => x.w));
+      rec.words.push(...extras.filter(x => !have.has(x.w)));
+      rec.count = rec.words.length;
+    } else {
+      raw = [{ date: k, label: '复习速记', count: extras.length, words: extras, groups: [] }, ...raw];
+    }
+  }
+  return raw;
+}
+
+async function load() {
+  lastNotesSig = notesSig();   // 记下本次渲染所基于的笔记快照（scheduleReload 靠它滤掉无关写入）
+  let j = null;
+  const v = Date.now();   // 每次加载都取新（同日多次推送不再命中 CDN 旧缓存）   // 日期版缓存击穿
+  try { const r = await fetch(`data/notes.json?v=${v}`); if (r.ok) j = await r.json(); } catch (e) {}
+  let raw = (j && Array.isArray(j.notes)) ? j.notes : [];
+  raw = await mergeLocalNotes(raw);   // 合并账号/本机笔记词（按日期）
+  if (!raw.length) {
+    $('dateSel').hidden = true;
+    $('dayView').innerHTML = '<div class="card"><p style="color:var(--ink-2);margin:6px 0">暂无生词笔记</p></div>';
+    return;
+  }
+  const total = raw.reduce((n, d) => n + (d.words || []).length, 0);
+  $('noteSummary').textContent = `共 ${raw.length} 天 · ${total} 词`;
+  days = [...raw].sort((a, b) => String(b.date).localeCompare(String(a.date)));   // 最新在前
+  // openMonths 不重置：保留用户手动展开的月份（首次为空 = 默认全折叠）
+  if (!selDate || !days.some(d => d.date === selDate)) selDate = days[0].date;   // 首次/所选日已消失才落到最新一天；重载不改变浏览位置
+  renderSel(); renderList(); renderDay();
+}
+
+/* 交互 */
+$('dateSel').addEventListener('click', () => setListOpen(!listOpen));
+$('dateSearch').addEventListener('input', e => { monthFilter = e.target.value; renderGroups(); });
+
+$('dateList').addEventListener('click', e => {
+  const m = e.target.closest('.mrow');
+  if (m) {                          // 月头：展开/收起当月，不影响已选日期
+    const k = m.dataset.m;
+    if (openMonths.has(k)) openMonths.delete(k); else openMonths.add(k);
+    renderGroups();
+    return;
+  }
+  const row = e.target.closest('.drow');
+  if (!row) return;
+  selDate = row.dataset.date;
+  openMonths.add(monthKey(selDate));
+  renderSel(); renderGroups(); renderDay();
+  setListOpen(false);             // 选完日期收起列表，只显示所选那天
+});
+
+/* 取消收藏确认弹窗：返回 Promise<boolean>；Esc/点遮罩/「先不取消」= 否 */
+function confirmUnfav(w) {
+  return new Promise(resolve => {
+    $('fcMsg').textContent = `确定取消收藏「${w}」吗？`;
+    const box = $('favConfirm');
+    box.hidden = false;
+    const close = ok => {
+      box.hidden = true;
+      $('fcYes').onclick = $('fcNo').onclick = $('fcMask').onclick = null;
+      document.removeEventListener('keydown', onKey);
+      resolve(ok);
+    };
+    const onKey = e => { if (e.key === 'Escape') close(false); };
+    $('fcYes').onclick = () => close(true);
+    $('fcNo').onclick = () => close(false);
+    $('fcMask').onclick = () => close(false);
+    document.addEventListener('keydown', onKey);
+    $('fcNo').focus();
+  });
+}
+
+/* 收藏词：词卡 ☆ 切换（写入 state.favs，随账号云同步，收藏词页展示）。取消需确认防误触 */
+$('dayView').addEventListener('click', e => {
+  const b = e.target.closest('.favbtn');
+  if (!b) return;
+  const w = b.dataset.w;
+  if (!store.isFav(w)) {                    // 收藏：直接生效
+    store.addFav(w);
+    b.classList.add('on');
+    b.textContent = '★';
+    b.setAttribute('aria-label', `取消收藏 ${w}`);
+    toast(`⭐ 已收藏「${w}」，到收藏词页查看`);
+    return;
+  }
+  confirmUnfav(w).then(ok => {              // 已收藏再点 = 取消：先确认
+    if (!ok) return;
+    store.removeFav(w);
+    b.classList.remove('on');
+    b.textContent = '☆';
+    b.setAttribute('aria-label', `收藏 ${w}`);
+    toast(`已取消收藏「${w}」`);
+  });
+});
+
+/* 云同步/其他标签页写入后自动重渲：新设备登录首次同步晚于首渲，不再停留在"暂无生词笔记"。
+ * 只在笔记数据真正变化时才重载——收藏词等无关写入直接忽略，收藏/浏览过程不被重载打断 */
+let reloadTimer = 0;
+let lastNotesSig = null;
+const notesSig = () => JSON.stringify(store.getState().notes || {});
+function scheduleReload() {
+  if (notesSig() === lastNotesSig) return;
+  clearTimeout(reloadTimer);
+  reloadTimer = setTimeout(load, 500);
+}
+document.addEventListener('v5:flush', scheduleReload);
+addEventListener('storage', e => { if (e.key === 'v5vocab.state.v1' && e.newValue) scheduleReload(); });
+
+bindAudioButtons(document, pronounce);
+load();
+</script>
+</body>
+</html>

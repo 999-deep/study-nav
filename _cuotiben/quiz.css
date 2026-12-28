@@ -1,0 +1,189 @@
+/* 选择题点击作答：选项高亮 / 对错反馈 / 自动进错题本 */
+.quiz-opt {
+  cursor: pointer;
+  transition: background-color .15s ease, border-color .15s ease, box-shadow .15s ease;
+  border-radius: 6px;
+}
+.quiz-opt:hover {
+  background: rgba(37, 99, 235, .08);
+}
+.quiz-opt:focus-visible {
+  outline: 2px solid #2563eb;
+  outline-offset: 2px;
+}
+/* RELAX 1000题 */
+article.q ol.opts li.opt-item.quiz-opt {
+  padding: 4px 8px;
+  margin: 2px 0;
+  border: 1px solid transparent;
+}
+article.q ol.opts li.opt-item.quiz-opt.selected {
+  background: rgba(37, 99, 235, .12);
+  border-color: #2563eb;
+}
+article.q ol.opts li.opt-item.quiz-opt.correct {
+  background: rgba(22, 163, 74, .14);
+  border-color: #16a34a;
+}
+article.q ol.opts li.opt-item.quiz-opt.wrong {
+  background: rgba(220, 38, 38, .13);
+  border-color: #dc2626;
+}
+/* 数据结构：王道课后题 .opt */
+.prob-desc .opt.quiz-opt {
+  padding: 4px 8px;
+  margin: 2px 0;
+  border: 1px solid rgba(127, 127, 127, .0);
+}
+.prob-desc .opt.quiz-opt:hover {
+  background: rgba(37, 99, 235, .08);
+}
+.prob-desc .opt.quiz-opt.selected {
+  background: rgba(37, 99, 235, .12);
+  border-color: #2563eb;
+}
+.prob-desc .opt.quiz-opt.correct {
+  background: rgba(22, 163, 74, .14);
+  border-color: #16a34a;
+}
+.prob-desc .opt.quiz-opt.wrong {
+  background: rgba(220, 38, 38, .13);
+  border-color: #dc2626;
+}
+/* 操作系统：由 p.mono 转换而来的按钮组 */
+.quiz-opts {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 8px 0 4px;
+}
+.quiz-opts .quiz-opt {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  text-align: left;
+  padding: 7px 11px;
+  font: inherit;
+  line-height: 1.55;
+  color: inherit;
+  background: rgba(127, 127, 127, .07);
+  border: 1px solid rgba(127, 127, 127, .3);
+}
+.quiz-opts .quiz-opt.selected {
+  background: rgba(37, 99, 235, .14);
+  border-color: #2563eb;
+}
+.quiz-opts .quiz-opt.correct {
+  background: rgba(22, 163, 74, .16);
+  border-color: #16a34a;
+  color: #166534;
+}
+.quiz-opts .quiz-opt.wrong {
+  background: rgba(220, 38, 38, .14);
+  border-color: #dc2626;
+  color: #991b1b;
+}
+/* 计组：ol.options li */
+.q-item ol.options .quiz-opt {
+  padding: 4px 8px;
+  margin: 2px 0;
+  border: 1px solid transparent;
+  list-style: none;
+}
+.q-item ol.options .quiz-opt::before {
+  content: attr(data-opt) ". ";
+  font-weight: 700;
+}
+.q-item ol.options .quiz-opt.selected {
+  background: rgba(37, 99, 235, .12);
+  border-color: #2563eb;
+}
+.q-item ol.options .quiz-opt.correct {
+  background: rgba(22, 163, 74, .14);
+  border-color: #16a34a;
+}
+.q-item ol.options .quiz-opt.wrong {
+  background: rgba(220, 38, 38, .13);
+  border-color: #dc2626;
+}
+/* 计网：ul.choices li */
+.quiz-item ul.choices .quiz-opt {
+  padding: 4px 8px;
+  margin: 2px 0;
+  border: 1px solid transparent;
+}
+.quiz-item ul.choices .quiz-opt.selected {
+  background: rgba(37, 99, 235, .12);
+  border-color: #2563eb;
+}
+.quiz-item ul.choices .quiz-opt.correct {
+  background: rgba(22, 163, 74, .14);
+  border-color: #16a34a;
+}
+.quiz-item ul.choices .quiz-opt.wrong {
+  background: rgba(220, 38, 38, .13);
+  border-color: #dc2626;
+}
+/* 解析折叠加一个提示：答错后更容易找到 */
+article.q.quiz-wrong details.ans > summary,
+.prob.quiz-wrong details.ans > summary,
+.q.quiz-wrong details.qa > summary,
+.q-item.quiz-wrong details.ans > summary,
+.quiz-item.quiz-wrong details.ans > summary {
+  color: #b91c1c;
+  font-weight: 600;
+}
+/* 反馈栏 */
+.quiz-fb {
+  margin: 8px 0 2px;
+  padding: 7px 11px;
+  border-radius: 8px;
+  font-size: .92em;
+  line-height: 1.55;
+  border: 1px solid transparent;
+}
+.quiz-fb.ok {
+  background: rgba(22, 163, 74, .12);
+  border-color: rgba(22, 163, 74, .35);
+  color: #166534;
+}
+.quiz-fb.bad {
+  background: rgba(220, 38, 38, .10);
+  border-color: rgba(220, 38, 38, .35);
+  color: #991b1b;
+}
+.quiz-fb.hint {
+  background: rgba(37, 99, 235, .08);
+  border-color: rgba(37, 99, 235, .25);
+  color: inherit;
+}
+.quiz-actions {
+  display: inline-flex;
+  gap: 8px;
+  margin-left: 8px;
+  vertical-align: middle;
+}
+.quiz-submit,
+.quiz-redo {
+  font: inherit;
+  font-size: .88em;
+  padding: 3px 11px;
+  border-radius: 6px;
+  border: 1px solid rgba(127, 127, 127, .35);
+  background: rgba(127, 127, 127, .08);
+  color: inherit;
+  cursor: pointer;
+}
+.quiz-submit {
+  border-color: #2563eb;
+  background: #2563eb;
+  color: #fff;
+}
+.quiz-submit:disabled {
+  opacity: .45;
+  cursor: not-allowed;
+}
+html.night .quiz-fb.ok { color: #86efac; }
+html.night .quiz-fb.bad { color: #fca5a5; }
+html.night .quiz-opts .quiz-opt.correct { color: #86efac; }
+html.night .quiz-opts .quiz-opt.wrong { color: #fca5a5; }

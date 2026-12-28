@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>收藏词 · 考研五书词汇</title>
+<link rel="stylesheet" href="assets/css/base.css?v=19">
+<style>
+/* 收藏词页：紧凑词条卡（单词+词性+发音），点击 3D 翻面查详解；一行 2 词、每页 20 词分页。
+ * 背面绝对定位覆盖正面，翻面零布局位移；详解在背面内滚动。 */
+.favsearch { margin: 14px 0 4px; }
+.favsearch input { width: 100%; box-sizing: border-box; padding: 10px 14px; border: 1px solid var(--line); border-radius: 10px; background: var(--bg-card); color: var(--ink); font-size: 15px; outline: none; }
+.favsearch input:focus { border-color: var(--accent); }
+.favgrid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-top: 12px; }
+@media (max-width: 640px) { .favgrid { grid-template-columns: 1fr; } }
+.favcell { perspective: 1400px; }
+.favflip { position: relative; height: 100%; transform-style: preserve-3d; transition: transform .45s cubic-bezier(.2,.7,.3,1); cursor: pointer; }
+.favflip.flipped { transform: rotateY(180deg); }
+.favface { backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+/* 正面：与旧版紧凑卡同款；统一最小高度让全网格词卡大小一致，内容垂直居中 */
+.favfront { height: 100%; box-sizing: border-box; border: 1px solid var(--line); border-radius: 12px; background: var(--bg-card); padding: 12px 14px; box-shadow: var(--shadow); display: flex; flex-direction: column; justify-content: center; min-height: 140px; }
+.favflip:hover .favfront { border-color: var(--accent); }
+.favhead { display: flex; align-items: center; gap: 8px; }
+.favhead .favdel { margin-left: auto; }
+.favsub { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-top: 3px; }
+.favword { font-size: 21px; font-weight: 700; overflow-wrap: anywhere; }
+.favpos { color: var(--accent); font-size: 13px; font-weight: 700; white-space: nowrap; }
+.phonics { display: inline-flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.favcard .btn-audio { width: 27px; height: 27px; }
+.favcard .ph-text { font-size: 14px; }
+.favbtn { border: 0; background: none; cursor: pointer; font-size: 19px; line-height: 1; color: var(--ink-2); padding: 2px 5px; border-radius: 6px; }
+.favbtn:hover { background: rgba(128,128,128,.15); }
+.favbtn.on { color: #f5a623; }
+.favchev { flex: none; color: var(--ink-2); font-size: 14px; }
+/* 背面：与正面同尺寸（绝对覆盖），内容滚动 */
+.favback { position: absolute; inset: 0; transform: rotateY(180deg); border: 1px solid var(--accent); border-radius: 12px; background: var(--bg-card); box-shadow: var(--shadow); overflow: hidden; }
+.favscroll { position: absolute; inset: 0; overflow: auto; padding: 12px 14px 12px; scrollbar-width: thin; }
+.favscroll .sec { margin-top: 12px; }
+.favscroll .books-row { margin-top: 12px; }
+.favmemo { margin-top: 10px; font-size: 13.5px; color: var(--warn); border-top: 1px dashed var(--line); padding-top: 8px; }
+.favflipback { position: absolute; top: 8px; right: 8px; width: 28px; height: 28px; display: inline-flex; align-items: center; justify-content: center; border: 1px solid var(--line); border-radius: 50%; background: var(--bg-card); color: var(--accent); cursor: pointer; font-size: 15px; z-index: 2; }
+.favflipback:hover { border-color: var(--accent); }
+.pager { display: flex; align-items: center; justify-content: center; gap: 14px; padding: 18px 0 4px; }
+.pgbtn { padding: 7px 16px; font-size: 14px; }
+.pgbtn[disabled] { opacity: .45; cursor: default; pointer-events: none; }
+.pginfo { color: var(--ink-2); font-size: 14px; white-space: nowrap; }
+/* 取消收藏确认弹窗（防误触） */
+.fc-mask { position: fixed; inset: 0; background: rgba(0,0,0,.45); z-index: 90; }
+.fc-box { position: fixed; z-index: 91; top: 50%; left: 50%; transform: translate(-50%,-50%); background: var(--bg-card); border: 1px solid var(--line); border-radius: 14px; box-shadow: var(--shadow); padding: 20px 22px 16px; width: min(380px, calc(100vw - 40px)); }
+.fc-box p { margin: 0; font-size: 15.5px; line-height: 1.6; overflow-wrap: anywhere; }
+.fc-btns { display: flex; gap: 10px; justify-content: flex-end; margin-top: 18px; }
+</style>
+</head>
+<body>
+<nav class="topnav">
+  <a class="brand" href="index.html">📚 五书词汇</a>
+  <a class="tab" href="index.html">今日</a>
+  <a class="tab" href="browse.html">词库</a>
+  <a class="tab" href="wordbook.html">生词本</a>
+  <a class="tab" href="notes.html">生词笔记</a>
+  <a class="tab active" href="favorites.html">收藏词</a>
+<a class="tab" href="passages.html">短文助记</a>
+  <a class="tab" href="compare.html">词义辨析</a>
+  <a class="tab" href="stats.html">统计</a>
+  <a class="tab" href="settings.html">设置</a>
+  <span class="spacer"></span><span id="authSlot"></span>
+  <button class="iconbtn" id="themeBtn" title="切换深浅色">🌙</button>
+</nav>
+
+<main>
+  <div class="card">
+    <div style="display:flex;align-items:baseline;gap:10px;flex-wrap:wrap">
+      <h2 style="margin:0">⭐ 收藏词</h2>
+      <span id="favSummary" style="margin-left:auto;color:var(--ink-2);font-size:14px"></span>
+    </div>
+    <p style="color:var(--ink-2);font-size:13.5px;margin:8px 0 0">在「生词笔记」页点词卡右上角 ☆ 即可收藏到本页（随账号云同步）· 点卡片翻面看详解 · 点击 🔊 听英 / 美发音</p>
+  </div>
+
+  <div class="favsearch"><input id="favSearch" placeholder="🔍 筛选收藏词：词头或已加载词条的释义关键词" aria-label="筛选收藏词"></div>
+  <div id="favList"></div>
+</main>
+
+<div id="favConfirm" hidden>
+  <div class="fc-mask" id="fcMask"></div>
+  <div class="fc-box" role="dialog" aria-modal="true" aria-labelledby="fcMsg">
+    <p id="fcMsg"></p>
+    <div class="fc-btns">
+      <button class="btn" id="fcNo">先不取消</button>
+      <button class="btn bad" id="fcYes">取消收藏</button>
+    </div>
+  </div>
+</div>
+
+<script type="module">
+import { initAuthNav } from './assets/js/auth-nav.js?v=18';
+import { startSync } from './assets/js/sync.js?v=19';
+import { initTheme, setTheme, getTheme, icon, toast, esc, cardBack, bindAudioButtons } from './assets/js/ui.js?v=18';
+import { initAudio, pronounce, prefetchRealAudio } from './assets/js/audio.js?v=24';
+import * as data from './assets/js/data.js?v=24';   // 词条按页懒取（chunk 缓存），翻面即出
+import * as store from './assets/js/store.js?v=20'; // state.favs（生词笔记页 ☆ 写入，随账号云同步）
+
+initAuthNav(); startSync();
+initTheme(); initAudio();
+document.getElementById('themeBtn').textContent = getTheme() === 'dark' ? '☀️' : '🌙';
+document.getElementById('themeBtn').onclick = () => {
+  const next = getTheme() === 'dark' ? 'light' : 'dark';
+  setTheme(next);
+  document.getElementById('themeBtn').textContent = next === 'dark' ? '☀️' : '🌙';
+};
+const $ = id => document.getElementById(id);
+
+const PAGE_SIZE = 20;            // 每页 20 词（一行 2 词 × 10 行）
+let page = 1;                    // 当前页（1 起）
+let renderEpoch = 0;             // 异步取词条后重绘前，页面可能已切换
+const flipped = new Set();       // 翻到背面的词（跨翻页保留）
+const entryCache = new Map();    // word -> 词条|null（null = 词库暂缺）
+let memoMap = {};                // word -> [笔记memo,...]（静态 notes.json）
+let memosLoaded = false;
+
+async function loadMemos() {
+  if (memosLoaded) return;
+  try {
+    const r = await fetch(`data/notes.json?v=${Date.now()}`);   // 每次会话取新，防 CDN 旧缓存
+    if (r.ok) {
+      const j = await r.json();
+      const map = {};
+      for (const day of (j.notes || []).slice().sort((a, b) => String(b.date).localeCompare(String(a.date)))) {
+        for (const w of (day.words || [])) if (w.memo) (map[w.w] = map[w.w] || []).push(w.memo);
+      }
+      memoMap = map;
+    }
+  } catch (e) {}
+  memosLoaded = true;
+}
+
+async function ensureEntries(words) {
+  await Promise.all(words.map(async w => {
+    if (entryCache.has(w)) return;
+    try { entryCache.set(w, await data.getEntry(w)); }
+    catch (e) { entryCache.set(w, null); }   // 词库拉取失败也出降级卡，词头必须可见
+  }));
+}
+
+const favItems = () => {
+  const favs = store.getState().favs || {};
+  return Object.entries(favs).map(([w, r]) => ({ w, at: (r && r.at) || 0 }))
+    .sort((a, b) => b.at - a.at);            // 最新收藏在前
+};
+
+function filteredItems() {
+  const q = $('favSearch').value.trim().toLowerCase();
+  let items = favItems();
+  if (q) items = items.filter(({ w }) => {
+    const e = entryCache.get(w);             // 未加载词条的词只按词头匹配
+    return (w + ' ' + ((e && (e.senses || []).join(' ')) || '')).toLowerCase().includes(q);
+  });
+  return items;
+}
+
+/** 词性：从 senses 前缀提取（最多 3 个去重） */
+function posOf(entry) {
+  if (!entry || !Array.isArray(entry.senses)) return '';
+  const out = [];
+  for (const s of entry.senses) {
+    const str = typeof s === 'string' ? s : (s.pos || '');
+    const m = String(str).match(/^(?:vt|vi|adj|adv|aux|art|conj|prep|pron|num|int|abbr|n|v)\./i);
+    if (m) { const p = m[0].toLowerCase(); if (!out.includes(p)) out.push(p); }
+    if (out.length >= 3) break;
+  }
+  return out.join(' / ');
+}
+
+const memoBlock = w => {
+  const ms = memoMap[w];
+  return ms && ms.length ? `<div class="favmemo">💡 ${esc(ms.join('；'))}</div>` : '';
+};
+
+/* 正面：单词 + 词性 + 发音（紧凑同款） */
+function frontHTML(w, entry) {
+  const pos = posOf(entry);
+  const ph = (entry && entry.ph) || {};
+  const strip = s => esc(String(s || '').replace(/^\/|\/$/g, ''));
+  return `<div class="favhead">
+      <b class="favword">${esc(w)}</b>
+      <button class="favbtn on favdel" data-w="${esc(w)}" aria-label="取消收藏 ${esc(w)}" title="取消收藏">★</button>
+      <span class="favchev" title="点击翻面看详解">⟳</span>
+    </div>
+    <div class="favsub">
+      ${pos ? `<span class="favpos">${esc(pos)}</span>` : ''}
+      <span class="phonics">
+        ${ph.uk ? `<span class="phon"><button class="btn-audio" data-acc="uk" data-w="${esc(w)}" aria-label="${esc(w)} 英音">${icon('uk')}</button><span class="ph-text">/${strip(ph.uk)}/</span></span>` : ''}
+        ${ph.us ? `<span class="phon"><button class="btn-audio" data-acc="us" data-w="${esc(w)}" aria-label="${esc(w)} 美音">${icon('us')}</button><span class="ph-text">/${strip(ph.us)}/</span></span>` : ''}
+      </span>
+    </div>`;
+}
+
+/* 首次翻面时才注入详解（正面布局零依赖），此后常驻便于反复翻看 */
+function ensureBack(w) {
+  const flip = document.querySelector(`.favflip[data-w="${CSS.escape(w)}"]`);
+  if (!flip) return;
+  const scroll = flip.querySelector('.favscroll');
+  if (!scroll || scroll.dataset.filled) return;
+  const entry = entryCache.get(w);
+  scroll.innerHTML = entry ? cardBack(entry) + memoBlock(w)
+    : '<p style="color:var(--ink-2)">（词条数据暂缺，已保留收藏）</p>';
+  scroll.dataset.filled = '1';
+}
+
+function cardHTML(w) {
+  const entry = entryCache.get(w);
+  const isFlipped = flipped.has(w);
+  return `<div class="favcell">
+    <div class="favflip${isFlipped ? ' flipped' : ''}" data-w="${esc(w)}" role="button" tabindex="0"
+         aria-label="收藏词 ${esc(w)}，点击翻面看详解"${isFlipped ? ' aria-pressed="true"' : ''}>
+      <div class="favface favfront">${frontHTML(w, entry)}</div>
+      <div class="favface favback" aria-hidden="${!isFlipped}">
+        <div class="favscroll"${isFlipped ? '' : ' hidden'}></div>
+        <button class="favflipback" data-w="${esc(w)}" aria-label="翻回正面" title="翻回正面">⟲</button>
+      </div>
+    </div>
+  </div>`;
+}
+
+const pagerHTML = (tp, count) => `<div class="pager">
+    <button class="btn pgbtn" id="pgPrev" ${page <= 1 ? 'disabled' : ''}>‹ 上一页</button>
+    <span class="pginfo" id="pginfo">${page} / ${tp} 页 · 本页 ${count} 词</span>
+    <button class="btn pgbtn" id="pgNext" ${page >= tp ? 'disabled' : ''}>下一页 ›</button>
+  </div>`;
+
+function renderList() {
+  const total = favItems().length;
+  $('favSummary').textContent = total ? `共 ${total} 词` : '';
+  const items = filteredItems();
+  const tp = Math.max(1, Math.ceil(items.length / PAGE_SIZE));
+  if (page > tp) page = tp;
+  if (page < 1) page = 1;
+  if (!items.length) {
+    $('favList').innerHTML = total
+      ? '<div class="card"><p style="color:var(--ink-2);margin:6px 0">没有匹配的收藏词</p></div>'
+      : '<div class="card"><p style="color:var(--ink-2);margin:6px 0">还没有收藏词 —— 到「生词笔记」页点词卡右上角的 ☆，收藏会出现在这里（随账号云同步）</p></div>';
+    return;
+  }
+  const pageItems = items.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE);
+  const paint = () => {
+    $('favList').innerHTML = `<div class="favgrid">${pageItems.map(it => cardHTML(it.w)).join('')}</div>
+      ${tp > 1 ? pagerHTML(tp, pageItems.length) : ''}`;
+    for (const it of pageItems) prefetchRealAudio(it.w);
+    for (const it of pageItems) if (flipped.has(it.w)) ensureBack(it.w);   // 跨页返回的已翻卡补背面内容
+  };
+  paint();                                    // 先出正面紧凑卡
+  const epoch = ++renderEpoch;
+  ensureEntries(pageItems.map(it => it.w)).then(() => {
+    if (epoch !== renderEpoch) return;        // 期间已翻页/重渲，丢弃
+    paint();                                  // 词条到齐后补齐词性与音标
+  });
+}
+
+async function load() {
+  await loadMemos();
+  renderList();
+}
+
+/* 取消收藏确认弹窗：返回 Promise<boolean>；Esc/点遮罩/「先不取消」= 否 */
+function confirmUnfav(w) {
+  return new Promise(resolve => {
+    $('fcMsg').textContent = `确定取消收藏「${w}」吗？`;
+    const box = $('favConfirm');
+    box.hidden = false;
+    const close = ok => {
+      box.hidden = true;
+      $('fcYes').onclick = $('fcNo').onclick = $('fcMask').onclick = null;
+      document.removeEventListener('keydown', onKey);
+      resolve(ok);
+    };
+    const onKey = e => { if (e.key === 'Escape') close(false); };
+    $('fcYes').onclick = () => close(true);
+    $('fcNo').onclick = () => close(false);
+    $('fcMask').onclick = () => close(false);
+    document.addEventListener('keydown', onKey);
+    $('fcNo').focus();
+  });
+}
+
+/* 交互 */
+$('favSearch').addEventListener('input', () => { page = 1; renderList(); });
+
+$('favList').addEventListener('click', e => {
+  if (e.target.closest('.btn-audio')) return;             // 发音按钮由全局委托处理
+  const del = e.target.closest('.favdel');
+  if (del) {
+    const w = del.dataset.w;
+    confirmUnfav(w).then(ok => {
+      if (!ok) return;
+      store.removeFav(w);
+      flipped.delete(w);
+      renderList();
+      toast(`已取消收藏「${w}」`);
+    });
+    return;
+  }
+  if (e.target.closest('#pgPrev')) { page--; renderList(); return; }
+  if (e.target.closest('#pgNext')) { page++; renderList(); return; }
+  const backBtn = e.target.closest('.favflipback');
+  const flipEl = e.target.closest('.favflip');
+  if (!flipEl) return;
+  const w = flipEl.dataset.w;
+  const setFlip = on => {
+    flipEl.classList.toggle('flipped', on);
+    flipEl.setAttribute('aria-pressed', on);
+    flipEl.querySelector('.favback .favscroll').hidden = !on;
+    flipEl.querySelector('.favback').setAttribute('aria-hidden', !on);
+    if (on) { flipped.add(w); ensureBack(w); } else flipped.delete(w);
+  };
+  if (backBtn) { setFlip(false); return; }                // 背面 ⟲ 翻回正面
+  if (e.target.closest('.favscroll')) return;             // 背面滚动区/选字不翻回
+  setFlip(!flipEl.classList.contains('flipped'));         // 正面点击翻面
+});
+
+$('favList').addEventListener('keydown', e => {
+  if (e.key !== 'Enter' && e.key !== ' ') return;
+  const flipEl = e.target.closest('.favflip');
+  if (!flipEl) return;
+  e.preventDefault();
+  const on = !flipEl.classList.contains('flipped');
+  flipEl.classList.toggle('flipped', on);
+  flipEl.setAttribute('aria-pressed', on);
+  flipEl.querySelector('.favback .favscroll').hidden = !on;
+  flipEl.querySelector('.favback').setAttribute('aria-hidden', !on);
+  const w = flipEl.dataset.w;
+  if (on) { flipped.add(w); ensureBack(w); } else flipped.delete(w);
+});
+
+bindAudioButtons(document, pronounce);
+load();
+
+/* 云同步/其他标签页写入后自动重渲：新设备登录首同步晚于首渲，收藏也能及时出现 */
+let reloadTimer = 0;
+function scheduleReload() {
+  clearTimeout(reloadTimer);
+  reloadTimer = setTimeout(load, 500);
+}
+document.addEventListener('v5:flush', scheduleReload);
+addEventListener('storage', e => { if (e.key === 'v5vocab.state.v1' && e.newValue) scheduleReload(); });
+</script>
+</body>
+</html>
