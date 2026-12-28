@@ -3,94 +3,290 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>学习导航 · 408 / RELAX 1000题 / 英语一站</title>
+<title>我的学习导航（本地离线版）</title>
 <style>
-  :root{--bg:#f5f7fb;--card:#fff;--ink:#1e293b;--muted:#64748b;--line:#e2e8f0;--brand:#2563eb;--brand-soft:#eff6ff;--teal:#0f766e;--teal-soft:#f0fdfa;--amber:#b45309;--amber-soft:#fffbeb;}
-  *{box-sizing:border-box}
-  body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei",sans-serif;line-height:1.6}
-  .wrap{max-width:1080px;margin:0 auto;padding:36px 20px 56px}
-  header{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:14px;margin-bottom:24px}
-  h1{margin:0;font-size:30px;letter-spacing:.5px}
-  .sub{color:var(--muted);font-size:14px;margin-top:6px}
-  .cta{display:inline-flex;align-items:center;gap:8px;padding:10px 18px;border-radius:12px;background:#dc2626;color:#fff;text-decoration:none;font-weight:700;box-shadow:0 4px 14px rgba(220,38,38,.25)}
-  .cta:hover{filter:brightness(1.05)}
-  h2{font-size:17px;margin:28px 0 12px;color:#334155;display:flex;align-items:center;gap:8px}
-  h2::before{content:"";width:4px;height:18px;border-radius:2px;background:var(--brand)}
-  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
-  .card{display:block;text-decoration:none;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;transition:transform .15s ease,box-shadow .15s ease,border-color .15s ease}
-  .card:hover{transform:translateY(-2px);border-color:#bfdbfe;box-shadow:0 10px 24px rgba(15,23,42,.08)}
-  .card .ico{font-size:22px;margin-right:6px}
-  .card b{font-size:16px}
-  .card p{margin:6px 0 0;color:var(--muted);font-size:13px}
-  .tag{display:inline-block;margin-top:10px;font-size:12px;padding:2px 8px;border-radius:999px;background:var(--brand-soft);color:var(--brand);font-weight:600}
-  .tag.teal{background:var(--teal-soft);color:var(--teal)}
-  .tag.amber{background:var(--amber-soft);color:var(--amber)}
-  footer{margin-top:36px;color:#94a3b8;font-size:12.5px;text-align:center}
+/* ==================================================
+   --- 样式区域 ---
+   想调整外观：直接改下面对应的颜色/数值，保存后刷新即生效
+   nav-visual-20260923
+   ================================================== */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  min-height: 100vh;
+  background: #f4f7fb;          /* 页面背景 */
+  color: #1c2834;               /* 主文字颜色 */
+  font-family: -apple-system, "PingFang SC", "Microsoft YaHei", "Segoe UI", sans-serif;
+  line-height: 1.6;
+}
+
+/* 内容区宽 1032px，两侧至少 24px；标题带单独铺满视口 */
+.wrap { width: 100%; margin: 0; padding: 0 0 72px; }
+
+/* 顶部标题带 */
+header {
+  margin: 0;
+  padding: 40px max(24px, calc((100% - 1032px) / 2)) 52px;
+  background: linear-gradient(155deg, #14324f 0%, #1d4e78 62%, #24658f 100%);
+}
+header h1 {
+  font-size: 30px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  color: #fff;
+}
+header .sub {
+  max-width: 46em;
+  margin-top: 8px;
+  color: rgba(255, 255, 255, 0.78);
+  font-size: 14px;
+}
+
+/* 搜索框：压在标题带下沿，与卡片左缘对齐 */
+#search {
+  position: relative;
+  z-index: 1;
+  display: block;
+  width: min(560px, calc(100% - 48px));
+  margin: -26px 0 6px max(24px, calc((100% - 1032px) / 2));
+  padding: 13px 16px;
+  font-size: 15px;
+  color: #1c2834;
+  background: #fff;
+  border: 1px solid #d7e1ec;
+  border-radius: 12px;
+  outline: none;
+  box-shadow: 0 8px 22px rgba(20, 50, 79, 0.12);
+}
+#search::placeholder { color: #93a1af; }
+#search:focus {
+  border-color: #2f6fad;
+  box-shadow: 0 0 0 4px rgba(47, 111, 173, 0.16), 0 8px 22px rgba(20, 50, 79, 0.1);
+}
+
+/* 分类标题 */
+.cat-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 32px 0 14px;
+  padding: 0;
+  border: 0;
+  color: #1a4f86;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+}
+.cat-title::before {
+  content: "";
+  width: 4px;
+  height: 15px;
+  border-radius: 4px;
+  background: #2f6fad;
+}
+
+/* 卡片网格：电脑3列 / 平板2列 / 手机1列 */
+#main {
+  width: min(1032px, calc(100% - 48px));
+  margin: 0 auto;
+}
+.grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+@media (max-width: 900px) { .grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 600px) {
+  header { padding-top: 28px; padding-bottom: 46px; }
+  header h1 { font-size: 26px; }
+  .wrap { padding-bottom: 56px; }
+  .grid { grid-template-columns: 1fr; }
+}
+
+/* 网站卡片：悬停轻微上浮 + 阴影加深 */
+.card {
+  position: relative;
+  display: block;
+  padding: 18px 18px 16px;
+  background: #fff;
+  border: 1px solid #e4ebf3;
+  border-radius: 14px;
+  color: #1c2834;
+  text-decoration: none;
+  box-shadow: 0 1px 2px rgba(20, 50, 79, 0.04);
+  transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+}
+.card:hover {
+  transform: translateY(-3px);
+  border-color: #c5d8ec;
+  box-shadow: 0 12px 28px rgba(20, 50, 79, 0.08);
+}
+.card:focus-visible { outline: 2px solid #2f6fad; outline-offset: 3px; }
+.card .name { font-weight: 700; font-size: 16px; padding-right: 28px; }
+.card .desc { color: #7b8b9a; font-size: 13px; line-height: 1.55; margin-top: 6px; }
+
+/* 收藏星标（卡片右上角） */
+.star {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 28px;
+  height: 28px;
+  display: grid;
+  place-items: center;
+  border-radius: 8px;
+  font-size: 16px;
+  line-height: 1;
+  color: #c5ced6;
+  cursor: pointer;
+  user-select: none;
+}
+.star:hover { color: #d99a08; background: #fff8e8; }
+.star.on { color: #e0a106; }
+.star:focus-visible { outline: 2px solid #e0a106; outline-offset: 1px; }
+
+/* 搜索无结果提示 */
+.empty { color: #7b8b9a; text-align: center; padding: 64px 0; font-size: 14px; }
 </style>
 </head>
 <body>
 <div class="wrap">
   <header>
-    <div>
-      <h1>📚 学习导航</h1>
-      <div class="sub">408 四本书 · RELAX 1000题 · 英语一站 · 我的错题本</div>
-    </div>
-    <a class="cta" href="cuotiben.html">📕 我的错题本</a>
+    <h1>我的学习导航</h1>
+    <p class="sub">本地离线版：点击卡片打开本地网页；点击右上角 ☆ 可收藏（保存在本机浏览器）</p>
   </header>
-
-  <h2>408 专业课</h2>
-  <div class="grid">
-    <a class="card" href="relax-1000/index.html">
-      <div><span class="ico">🧮</span><b>RELAX 1000题</b></div>
-      <p>四部分 24 章 1576 题；乱码已全部修复，选择题可点击作答，答错自动进错题本。</p>
-      <span class="tag">选择题可点</span>
-    </a>
-    <a class="card" href="data-structure-site/index.html">
-      <div><span class="ico">🌲</span><b>数据结构</b></div>
-      <p>王道《数据结构》课后题：选择题可点选项、答错进错题本，另含综合题与笔记。</p>
-      <span class="tag">王道课后题</span>
-    </a>
-    <a class="card" href="kaoyan-408-os/index.html">
-      <div><span class="ico">💻</span><b>操作系统</b></div>
-      <p>按章习题：自测模式可点选项，答错自动收进对应章节的错题本。</p>
-      <span class="tag">自测模式</span>
-    </a>
-    <a class="card" href="kaoyan-408-coa/index.html">
-      <div><span class="ico">🧠</span><b>计算机组成原理</b></div>
-      <p>王道选择题与综合题：点击选项立即判分，答错自动进错题本。</p>
-      <span class="tag">选择题可点</span>
-    </a>
-    <a class="card" href="kaoyan-408-networks/index.html">
-      <div><span class="ico">🌐</span><b>计算机网络</b></div>
-      <p>按章选择题：点击选项判分，答错自动进错题本，支持筛选与导出。</p>
-      <span class="tag">选择题可点</span>
-    </a>
-  </div>
-
-  <h2>英语</h2>
-  <div class="grid">
-    <a class="card" href="kaoyan-english1/index.html">
-      <div><span class="ico">🇬🇧</span><b>考研英语一 · 真题带学</b></div>
-      <p>1998–2025 真题逐句翻译（默认收起）、点单词/词组看释义并自动加入生词库。</p>
-      <span class="tag teal">离线可用</span>
-    </a>
-    <a class="card" href="kaoyan-vocab5/index.html">
-      <div><span class="ico">🔤</span><b>背单词 · 生词本</b></div>
-      <p>英语一站点过的生词自动汇入这里，可复习、标记认识与导出背诵。</p>
-      <span class="tag teal">生词本</span>
-    </a>
-  </div>
-
-  <h2>复习工具</h2>
-  <div class="grid">
-    <a class="card" href="cuotiben.html">
-      <div><span class="ico">📕</span><b>我的错题本</b></div>
-      <p>自动收集 RELAX 与 408 四本书答错的选择题，按科目/章节归类，可统一导出 PDF。</p>
-      <span class="tag amber">自动收录</span>
-    </a>
-  </div>
-
-  <footer>数据保存在当前浏览器本地；错误题目会按「科目 → 书/模块 → 章节」自动归档。</footer>
+  <input id="search" type="search" placeholder="搜索网站名称、简介或分类…" aria-label="搜索网站">
+  <main id="main"></main>
 </div>
+
+<script>
+/* ==================================================
+   --- 网站数据区【在此增删网站】 ---
+
+   ★ 新增网站操作方法：
+     复制下面任意一行对象，粘贴到列表末尾，改掉 4 项内容：
+     { name: "网站名称", url: "完整链接", desc: "一句话简介", category: "所属分类" }
+     注意：上一行行末要保留英文逗号。
+
+   ★ 修改分类方法：
+     1) 改某网站的分类 → 直接改该行的 category 值（写一个新分类名会自动生成新分组）
+     2) 调整分组显示顺序 → 修改下面 CAT_ORDER 里文字的先后顺序
+
+   ★ 删除网站 → 整行删掉即可，其余不用动。
+   ※ 注意：各行的 url 不要重复，否则收藏状态会互相影响。
+   ================================================== */
+const SITES = [
+  { name: "我的错题本", url: "./cuotiben.html", desc: "各科错题按章节汇总 · 统一导出 PDF", category: "学习工具" },
+  { name: "C语言入门", url: "./ds-c-notes/index.html#ch1-s1", desc: "C 语言零基础入门带学笔记", category: "408专业课" },
+  { name: "数据结构", url: "./data-structure-site/index.html", desc: "数据结构课程同步带学", category: "408专业课" },
+  { name: "数据结构代码笔记", url: "./ds-code-notes/index.html", desc: "数据结构代码学习笔记", category: "408专业课" },
+  { name: "操作系统", url: "./kaoyan-408-os/index.html", desc: "操作系统自学课程", category: "408专业课" },
+  { name: "计算机组成原理", url: "./kaoyan-408-coa/index.html", desc: "计算机组成原理自学课程", category: "408专业课" },
+  { name: "计算机网络", url: "./kaoyan-408-networks/index.html", desc: "计算机网络自学课程", category: "408专业课" },
+  { name: "计算机网络网课笔记", url: "./cn-net-notes/index.html", desc: "计算机网络网课学习笔记", category: "408专业课" },
+  { name: "英一带学", url: "./kaoyan-english1/index.html", desc: "考研英语一真题带学", category: "考研英语" },
+  { name: "背单词", url: "./kaoyan-vocab5/index.html", desc: "考研英语核心词汇记忆", category: "考研英语" },
+  { name: "长难句", url: "./english-sentences/index.html", desc: "考研英语长难句学习手册", category: "考研英语" },
+  { name: "词汇大全", url: "./dict/index.html", desc: "有道词库在线背单词", category: "考研英语" },
+  { name: "英语六级", url: "./cet6/index.html", desc: "CET-6 真题自学", category: "考研英语" },
+  { name: "张宇1000题", url: "./zhangyu-1000t/index.html", desc: "张宇1000题题目与解析自学", category: "考研数学" },
+  { name: "Kira真题切片", url: "./kira-past-papers/index.html", desc: "考研数学真题分类刷题", category: "考研数学" },
+  { name: "杨超三大计算", url: "./sanda-jisuan/docs/index.html", desc: "考研数学三大计算专项训练", category: "考研数学" },
+  { name: "张宇高数18讲", url: "./zhangyu-30jiang-selfstudy/index.html", desc: "张宇30讲高数18讲自学", category: "考研数学" },
+  { name: "Leetcode动画题解", url: "./LeetCodeAnimation/index.html", desc: "LeetCode 动画题解", category: "其他" },
+  { name: "Hello算法", url: "./hello-algo/index.html", desc: "动画图解数据结构算法", category: "其他" },
+  { name: "吉米概率论", url: "./gailv-tiku/index.html", desc: "概率论与数理统计习题精解", category: "其他" },
+  { name: "吉米高数", url: "./jimibook/index.html", desc: "吉米多维奇高等数学刷题", category: "其他" },
+  { name: "吉米线代", url: "./jimidovich-linear-algebra/index.html", desc: "吉米多维奇线代习题精解", category: "其他" },
+  { name: "RELAX1000题", url: "./relax-1000/index.html", desc: "408 自学题册刷题", category: "其他" },
+  /* ↑ 在这行上面复制粘贴新网站 */
+];
+
+/* 分类显示顺序（不在列表里的新分类会自动排在最后显示） */
+const CAT_ORDER = ["学习工具", "408专业课", "考研英语", "考研数学"];
+
+/* ==================================================
+   --- 交互逻辑 ---（下面的代码日常维护无需改动）
+   ================================================== */
+const KEY = "learnNavFavs";   /* 收藏数据在浏览器 localStorage 里的键名 */
+const $ = s => document.querySelector(s);
+const esc = t => String(t).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const getFavs = () => { try { const v = JSON.parse(localStorage.getItem(KEY)); return Array.isArray(v) ? v : []; } catch (e) { return []; } };
+
+/* 收藏 / 取消收藏 */
+function toggleFav(url) {
+  const f = getFavs(), i = f.indexOf(url);
+  if (i > -1) { f.splice(i, 1); } else { f.push(url); }
+  try { localStorage.setItem(KEY, JSON.stringify(f)); } catch (e) { /* 存储被禁用时静默降级，不影响浏览 */ }
+}
+
+/* 生成一张卡片 */
+function cardHTML(s, fav) {
+  return '<a class="card" href="' + esc(s.url) + '" target="_blank" rel="noopener noreferrer">'
+    + '<span class="star' + (fav ? " on" : "") + '" role="button" tabindex="0" data-url="' + esc(s.url) + '" title="收藏 / 取消收藏">' + (fav ? "★" : "☆") + '</span>'
+    + '<div class="name">' + esc(s.name || "") + '</div>'
+    + '<div class="desc">' + esc(s.desc || "") + '</div></a>';
+}
+
+/* 渲染整页：常用收藏置顶，其余按分类分组 */
+function render() {
+  const q = $("#search").value.trim().toLowerCase();
+  const favs = getFavs();
+  const hit = s => !q || (s.name + " " + s.desc + " " + s.category).toLowerCase().indexOf(q) > -1;
+
+  let html = "";
+
+  /* 顶部「常用收藏」区 */
+  const favList = SITES.filter(s => favs.indexOf(s.url) > -1 && hit(s));
+  if (favList.length) {
+    html += '<h2 class="cat-title">常用收藏</h2><div class="grid">'
+          + favList.map(s => cardHTML(s, true)).join("") + '</div>';
+  }
+
+  /* 其余网站按分类分组（已收藏的只在顶部展示，不重复显示） */
+  const groups = [];
+  CAT_ORDER.forEach(c => groups.push([c, []]));
+  SITES.forEach(s => {
+    if (!hit(s) || favs.indexOf(s.url) > -1) return;
+    let g = null;
+    for (const x of groups) { if (x[0] === s.category) { g = x; break; } }
+    if (!g) { g = [s.category, []]; groups.push(g); }
+    g[1].push(s);
+  });
+  groups.forEach(g => {
+    if (g[1].length) {
+      html += '<h2 class="cat-title">' + esc(g[0]) + '</h2><div class="grid">'
+            + g[1].map(s => cardHTML(s, false)).join("") + '</div>';
+    }
+  });
+
+  $("#main").innerHTML = html || '<p class="empty">没有找到匹配的网站，换个关键词试试</p>';
+}
+
+/* 点击星标：切换收藏（阻止卡片跳转；支持键盘 Tab + 回车） */
+document.addEventListener("click", onStar);
+document.addEventListener("keydown", onStar);
+function onStar(e) {
+  const st = e.target.closest(".star");
+  if (!st || (e.type === "keydown" && e.key !== "Enter")) return;
+  e.preventDefault();
+  toggleFav(st.getAttribute("data-url"));
+  render();
+}
+
+/* 搜索：输入即时筛选 */
+$("#search").addEventListener("input", render);
+
+render();
+</script>
+
+<!--
+【维护速查】完整零基础教程见仓库 README.md
+【增删网站】记事本打开本文件，搜「网站数据区」：
+  新增 = 复制一行改4项（category 写新名字会自动建新分组；上一行末尾英文逗号别丢）
+  删除 = 删整行；修改 = 直接改那行文字
+  保存后到 GitHub 仓库页 Add file → Upload files 覆盖上传 index.html，约 1 分钟生效
+【重新部署】新建 Public 仓库并上传本文件，Settings → Pages →
+  Branch 选 main 与 /(root) 保存，即得 https://用户名.github.io/仓库名/
+字段含义：name=卡片标题 url=链接 desc=简介 category=分组名
+收藏保存在各设备浏览器本地，换设备需重新点 ☆
+-->
+<script src="_cuotiben/cloud-sync.js" defer></script>
 </body>
 </html>
