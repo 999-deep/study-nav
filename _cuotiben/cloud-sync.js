@@ -15,13 +15,16 @@
 
   /* ===== 默认云配置：在 Supabase 建好项目后把 URL 和 anon public key 填在这里 ===== */
   var DEFAULT_CFG = {
-    url: '',        // 形如 https://xxxxxxxxxxxx.supabase.co
-    anonKey: ''     // Supabase 项目设置 → API → anon public key
+    url: 'https://qvemohfojzawpnleyjsb.supabase.co', // 与 kaoyan-vocab5 / ds-code-notes / cn-net-notes 共用同一 Supabase 项目
+    anonKey: 'sb_publishable_VFalDAdNoIgd19oxlZ8wlw_AM-rv7Uq' // 公开的 publishable key（可放前端）
   };
 
   /* ===== 同步键清单 ===== */
   var SYNC_EXACT = [
     'cuotiben_v1', 'learnNavFavs',
+    'relax1000.mastered',
+    'ky_theme', 'ky_font', 'ky_done', 'ky_checkins', 'ky_wordbook', 'ky_favs', 'ky_study_marks', 'ky_zh_hidden', 'ky_wb_page',
+    'v5vocab.state.v1', 'v5theme',
     'jimie_done', 'jimie_theme',
     'jmla-done', 'jmla-theme',
     'tiku-marks', 'tiku-chstats', 'tiku-scroll', 'tiku-theme',
@@ -31,10 +34,10 @@
     'cn404_checkins', 'cn404_selftest', 'cn404_visited', 'cn404_font', 'cn404_theme'
   ];
   var SYNC_PREFIX = ['os408-quiz-'];
-  var NOT_SYNC = ['ds_device_id', 'ctb_cloud_cfg_v1', 'ctb_cloud_meta_v1', 'ctb_cloud_pending_v1', 'ctb_cloud_device_v1', 'ctb_supabase_auth_v1'];
+  var NOT_SYNC = ['ds_device_id', 'ctb_cloud_cfg_v1', 'ctb_cloud_meta_v1', 'ctb_cloud_pending_v1', 'ctb_cloud_device_v1', 'ctb_supabase_auth_v1', 'ky_supabase'];
 
-  var ARRAY_UNION = ['ds_days', 'coa-checkin', 'cn404_checkins', 'learnNavFavs', 'coa-visited', 'cn404_visited'];
-  var MAP_MERGE = ['jimie_done', 'jmla-done', 'tiku-marks', 'tiku-chstats', 'os408-done', 'coa-exp', 'cn404_selftest'];
+  var ARRAY_UNION = ['ds_days', 'coa-checkin', 'cn404_checkins', 'learnNavFavs', 'coa-visited', 'cn404_visited', 'ky_wordbook', 'ky_favs'];
+  var MAP_MERGE = ['jimie_done', 'jmla-done', 'tiku-marks', 'tiku-chstats', 'os408-done', 'coa-exp', 'cn404_selftest', 'relax1000.mastered', 'ky_done', 'ky_checkins'];
 
   var META_KEY = 'ctb_cloud_meta_v1';
   var PENDING_KEY = 'ctb_cloud_pending_v1';
