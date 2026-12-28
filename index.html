@@ -3,6 +3,14 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#14324f">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="学习导航">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
+<link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
 <title>我的学习导航（本地离线版）</title>
 <style>
 /* ==================================================
@@ -288,5 +296,13 @@ render();
 收藏保存在各设备浏览器本地，换设备需重新点 ☆
 -->
 <script src="_cuotiben/cloud-sync.js?v=20261228-hidehome" defer></script>
+<script>
+/* 安卓平板/手机：注册 Service Worker，支持安装到桌面和本地缓存 */
+if ('serviceWorker' in navigator && location.protocol === 'https:') {
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('./sw.js?v=20261229-pwa', { scope: './' }).catch(function () {});
+  });
+}
+</script>
 </body>
 </html>
