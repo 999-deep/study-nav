@@ -251,7 +251,7 @@ for idx, p in enumerate(pages):
     body.append('</main>')
     body.append(f'<script>{INLINE_JS}</script>')
     body.append('<script src="../_cuotiben/cuotiben.js"></script>')
-    body.append('<script src="../_cuotiben/quiz.js"></script>')
+    body.append('<script src="../_cuotiben/quiz.js?v=20261228-submit"></script>')
     body.append('</body></html>')
     with open(os.path.join(SITE, p["file"]), "w", encoding="utf-8") as f:
         f.write("".join(body))
@@ -292,7 +292,7 @@ body.append('<footer class="foot">内容来自《RELAX 1000题》' + htmlmod.esc
 body.append('</main>')
 body.append(f'<script>{INLINE_JS}</script>')
 body.append('<script src="../_cuotiben/cuotiben.js"></script>')
-body.append('<script src="../_cuotiben/quiz.js"></script>')
+body.append('<script src="../_cuotiben/quiz.js?v=20261228-submit"></script>')
 body.append('</body></html>')
 with open(os.path.join(SITE, "index.html"), "w", encoding="utf-8") as f:
     f.write("".join(body))

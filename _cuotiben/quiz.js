@@ -1,8 +1,8 @@
 /* ============================================================
-   选择题点击作答（RELAX 1000题 + 408 王道四本书）
-   - 单选题：点选项立即判对错
-   - 多选题：勾选后点「提交答案」
-   - 答错自动调用 window.CTB.addFor(card, {auto:true}) 收进错题本
+   选择题作答（RELAX 1000题 + 408 王道四本书）
+   - 单选题 / 多选题：都先点击选项选中（可改），再点「提交答案」判对错
+   - 提交后锁定并显示对错与正确答案；答错自动收进错题本
+   - 可点「重做」重新选择提交
    ============================================================ */
 (function () {
   'use strict';
@@ -48,18 +48,16 @@
     fb.appendChild(fbText);
     fb.appendChild(actions);
 
-    var submitBtn = null;
-    if (multi) {
-      submitBtn = document.createElement('button');
-      submitBtn.type = 'button';
-      submitBtn.className = 'quiz-submit';
-      submitBtn.textContent = '提交答案';
-      submitBtn.disabled = true;
-      actions.appendChild(submitBtn);
-      fb.style.display = '';
-      fb.classList.add('hint');
-      setText(fbText, '多选题：选好后点「提交答案」');
-    }
+    var SUBMIT_HINT = multi ? '多选题：选好选项后点「提交答案」' : '选好选项后点「提交答案」';
+    var submitBtn = document.createElement('button');
+    submitBtn.type = 'button';
+    submitBtn.className = 'quiz-submit';
+    submitBtn.textContent = '提交答案';
+    submitBtn.disabled = true;
+    actions.appendChild(submitBtn);
+    fb.style.display = '';
+    fb.classList.add('hint');
+    setText(fbText, SUBMIT_HINT);
 
     function optEl(o) { return o.el; }
     function paint() {
@@ -119,16 +117,13 @@
           locked = false;
           selected = [];
           clearJudge();
-          fb.classList.remove('ok', 'bad', 'hint');
+          fb.classList.remove('ok', 'bad');
+          fb.classList.add('hint');
+          fb.style.display = '';
           actions.innerHTML = '';
-          if (submitBtn) {
-            fb.classList.add('hint');
-            setText(fbText, '多选题：选好后点「提交答案」');
-            submitBtn.disabled = true;
-            actions.appendChild(submitBtn);
-          } else {
-            fb.style.display = 'none';
-          }
+          submitBtn.disabled = true;
+          actions.appendChild(submitBtn);
+          setText(fbText, SUBMIT_HINT);
         });
         actions.appendChild(redo);
       }
@@ -138,14 +133,14 @@
       if (!multi) {
         selected = [letter];
         paint();
-        judge();
+        submitBtn.disabled = selected.length === 0;
         return;
       }
       var idx = selected.indexOf(letter);
       if (idx >= 0) selected.splice(idx, 1);
       else selected.push(letter);
       paint();
-      if (submitBtn) submitBtn.disabled = selected.length === 0;
+      submitBtn.disabled = selected.length === 0;
     }
 
     opts.forEach(function (o) {
@@ -235,17 +230,26 @@
 
   /* ---------- 操作系统 · chN/quiz.html ----------
      页面自带的「自测模式」已经生成了 button.opt 按钮组（.opt-row），
-     这里直接接管这组按钮，不再重复生成选项；答错时补上「自动进错题本」。 */
+     这里直接接管这组按钮：先克隆按钮去掉页面原先「点一下即判分」的事件，
+     改成和其余题库一致：选好选项 → 点「提交答案」判对错 → 答错自动进错题本。 */
   function initOS() {
     var n = 0;
+    var statEl = document.getElementById('qpStat');
+    if (statEl) statEl.textContent = '选好选项后点「提交答案」，错题自动进错题本';
     $$('.q').forEach(function (card) {
       if (card.closest && card.closest('details')) return;
       var box = card.querySelector('.opt-row');
       if (!box || box.getAttribute('data-quiz-done') === '1') return;
-      // 已作答过的（页面原有自测记录）不再重复接管
-      if (box.classList.contains('answered')) return;
-      var btns = $$('button.opt', box);
-      if (btns.length !== 4) return;
+      var rawBtns = $$('button.opt', box);
+      if (rawBtns.length !== 4) return;
+      // 去掉页面原有自测事件与旧作答状态（克隆节点不会带走 addEventListener）
+      box.classList.remove('answered');
+      var btns = rawBtns.map(function (btn) {
+        var clone = btn.cloneNode(true);
+        clone.classList.remove('right', 'wrong', 'dim');
+        btn.parentNode.replaceChild(clone, btn);
+        return clone;
+      });
       var opts = [];
       for (var i = 0; i < btns.length; i++) {
         var k = btns[i].getAttribute('data-k') || '';
