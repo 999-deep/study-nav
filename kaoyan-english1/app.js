@@ -257,6 +257,9 @@ function renderStats(){
    侧边栏：年份 + 题型筛选
    ============================================================ */
 var curYear = null, curType = null;
+function prefetchYear(y){
+  try { studyLoadPhrases(y).catch(function(){}); studyLoadYear(y).catch(function(){}); } catch(e){}
+}
 function renderSidebar(){
   var yg = $("year-grid"); yg.innerHTML = "";
   YEARS.forEach(function(y){
@@ -264,6 +267,10 @@ function renderSidebar(){
     b.className = "year-btn" + (y === curYear ? " active" : "");
     b.textContent = y;
     b.onclick = function(){ curYear = y; renderSidebar(); renderTypeList(); openPaper(curYear, curType || "reading"); };
+    // 鼠标移上去/触摸按下就提前拉正文，点下去时通常已下载完
+    b.addEventListener("pointerenter", function(){ prefetchYear(y); });
+    b.addEventListener("touchstart", function(){ prefetchYear(y); }, {passive:true});
+    b.addEventListener("focus", function(){ prefetchYear(y); });
     yg.appendChild(b);
   });
   renderTypeList();
