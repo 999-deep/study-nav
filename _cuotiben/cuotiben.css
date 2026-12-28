@@ -44,6 +44,56 @@
   color: #fff;
 }
 
+/* 题卡里的「刷题 N 次」计数 */
+.ctb-attempts {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 0 0 6px;
+  padding: 1px 9px;
+  border: 1px solid #c9d6e3;
+  border-radius: 999px;
+  background: #f4f8fc;
+  color: #24527a;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.55;
+  letter-spacing: 0;
+  white-space: nowrap;
+  vertical-align: middle;
+  cursor: pointer;
+  transition: background .15s ease, border-color .15s ease, color .15s ease, transform .1s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+.ctb-attempts:hover {
+  background: #e4effa;
+  border-color: #7aa7cf;
+  color: #17456e;
+}
+.ctb-attempts:active { transform: scale(.96); }
+.ctb-attempts:focus-visible { outline: 2px solid #2563eb; outline-offset: 2px; }
+
+/* 暗色主题适配（各站暗色标记不统一，全部兼容） */
+html[data-theme="dark"] .ctb-attempts,
+html.dark .ctb-attempts,
+html.night .ctb-attempts,
+body.dark .ctb-attempts,
+body.night .ctb-attempts {
+  background: #1b2b3a;
+  border-color: #3a5a78;
+  color: #b9d9f5;
+}
+html[data-theme="dark"] .ctb-attempts:hover,
+html.dark .ctb-attempts:hover,
+html.night .ctb-attempts:hover,
+body.dark .ctb-attempts:hover,
+body.night .ctb-attempts:hover {
+  background: #243b50;
+  border-color: #5b8bb5;
+  color: #dceeff;
+}
+
 /* 暗色主题适配（各站暗色标记不统一，全部兼容） */
 html[data-theme="dark"] .ctb-btn,
 html.dark .ctb-btn,

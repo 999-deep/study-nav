@@ -101,6 +101,7 @@ body {
 .cp-no { font-weight: 700; color: #b23c00; background: #fff3e6; border: 1px solid #f6d3b5; border-radius: 6px; padding: 0 8px; font-size: 12.5px; line-height: 21px; }
 .cp-sec { color: #1a4f86; }
 .cp-date { color: #93a1af; }
+.cp-attempts { color: #1a6b4a; background: #eefaf4; border: 1px solid #b9e2cd; border-radius: 6px; padding: 0 7px; font-size: 12px; line-height: 21px; }
 .cp-item-head .cp-spacer { flex: 1 1 auto; }
 .cp-src { color: #1d5c99; text-decoration: none; }
 .cp-src:hover { text-decoration: underline; }
@@ -220,6 +221,7 @@ body {
   .cp-no { color: #000; background: none; border: none; padding: 0; font-size: 9.2pt; }
   .cp-sec { color: #333; }
   .cp-date { color: #555; }
+  .cp-attempts { color: #333; background: none; border: none; padding: 0; }
   .cp-src { display: none !important; }
   .cp-remove { display: none !important; }
 

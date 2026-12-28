@@ -304,7 +304,7 @@ async function openPaper(year, type){
   var serial = studyViewSerial;
   $("view-paper").innerHTML = '<div class="empty-tip" id="loading-tip" role="status">⏳ 正在加载 ' + year + ' 年真题……</div>';
   try {
-    await Promise.all([studyLoadYear(year), studyLoadVocab().catch(function(){})]);
+    await Promise.all([studyLoadYear(year), studyLoadVocab(year).catch(function(){})]);
     if(serial !== studyViewSerial || year !== curYear || type !== curType) return;
     renderPaperBody(year,type,tName);
   } catch(e) {
@@ -1038,5 +1038,4 @@ window.addEventListener("scroll", function(){
   renderSidebar(); renderHome(); renderFavs(); wbSyncSide();
   learningBind();
   studyBindWordPop();
-  studyLoadVocab().catch(function(){});
 })();

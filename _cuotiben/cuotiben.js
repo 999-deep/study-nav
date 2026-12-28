@@ -12,6 +12,8 @@
   'use strict';
 
   var STORE_KEY = 'cuotiben_v1';
+  var ATTEMPT_KEY = 'cuotiben_attempts_v1';
+  var ATTEMPT_DEV_KEY = 'ctb_practice_device_v1';
 
   /* 站点注册表：目录 → 站点标识 / 显示名 / 科目组 */
   var DIR2SITE = {
@@ -87,6 +89,84 @@
       localStorage.setItem(STORE_KEY, JSON.stringify({ version: 1, updatedAt: Date.now(), items: items }));
       return true;
     } catch (e) { return false; }
+  }
+
+  /* ---------- 每题刷题次数（独立存储，随云同步合并） ---------- */
+  function attemptDeviceId() {
+    try {
+      var v = localStorage.getItem(ATTEMPT_DEV_KEY);
+      if (v) return v;
+      v = 'd_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 8);
+      localStorage.setItem(ATTEMPT_DEV_KEY, v);
+      return v;
+    } catch (e) { return 'd_unknown'; }
+  }
+  function loadAttemptsDoc() {
+    try {
+      var o = JSON.parse(localStorage.getItem(ATTEMPT_KEY) || '{}');
+      if (!o || typeof o !== 'object') o = {};
+      if (!o.items || typeof o.items !== 'object') o.items = {};
+      o.version = 1;
+      return o;
+    } catch (e) { return { version: 1, updatedAt: 0, items: {} }; }
+  }
+  function saveAttemptsDoc(doc) {
+    try {
+      doc.updatedAt = Date.now();
+      localStorage.setItem(ATTEMPT_KEY, JSON.stringify(doc));
+      return true;
+    } catch (e) { return false; }
+  }
+  function attemptTotals(rec) {
+    var out = { n: 0, r: 0, w: 0, first: 0, last: 0 };
+    if (!rec || !rec.devices || typeof rec.devices !== 'object') return out;
+    Object.keys(rec.devices).forEach(function (d) {
+      var x = rec.devices[d] || {};
+      out.n += +x.n || 0;
+      out.r += +x.r || 0;
+      out.w += +x.w || 0;
+      if (+x.first && (!out.first || +x.first < out.first)) out.first = +x.first;
+      if (+x.last && +x.last > out.last) out.last = +x.last;
+    });
+    return out;
+  }
+  function attemptsForUid(uid) {
+    var doc = loadAttemptsDoc();
+    return attemptTotals(doc.items[uid]);
+  }
+  function recordAttemptByUid(uid, correct) {
+    if (!uid) return null;
+    var doc = loadAttemptsDoc();
+    var rec = doc.items[uid];
+    if (!rec || typeof rec !== 'object') rec = doc.items[uid] = { devices: {} };
+    if (!rec.devices || typeof rec.devices !== 'object') rec.devices = {};
+    var devId = attemptDeviceId();
+    var dev = rec.devices[devId];
+    if (!dev || typeof dev !== 'object') dev = rec.devices[devId] = { n: 0, r: 0, w: 0, first: 0, last: 0 };
+    var now = Date.now();
+    dev.n = (+dev.n || 0) + 1;
+    if (correct === true) dev.r = (+dev.r || 0) + 1;
+    else if (correct === false) dev.w = (+dev.w || 0) + 1;
+    if (!dev.first) dev.first = now;
+    dev.last = now;
+    if (!saveAttemptsDoc(doc)) return null;
+    paintAttemptBadges(uid);
+    return attemptTotals(rec);
+  }
+  function paintAttemptBadge(btn, uid) {
+    if (!btn) return;
+    var t = attemptsForUid(uid);
+    btn.textContent = '刷题 ' + t.n + ' 次';
+    btn.title = t.n
+      ? ('已刷 ' + t.n + ' 次' + (t.r || t.w ? '（答对 ' + t.r + ' 次 / 答错 ' + t.w + ' 次）' : '') + '；最近 ' + new Date(t.last || Date.now()).toLocaleString())
+      : '做完一次点一下，记录刷题次数（可累加）';
+  }
+  function paintAttemptBadges(onlyUid) {
+    $$('.ctb-attempts').forEach(function (btn) {
+      var uid = btn.getAttribute('data-ctb-attempt-uid');
+      if (!uid || (onlyUid && uid !== onlyUid)) return;
+      paintAttemptBadge(btn, uid);
+    });
   }
 
   /* ---------- 把已经渲染过的 KaTeX 还原成原始 $...$ / $$...$$ ---------- */
@@ -629,6 +709,19 @@
     uidFor: function (el) {
       var rec = findCardRec(el);
       return rec ? rec.uid : '';
+    },
+    recordAttempt: function (elOrUid, correct) {
+      var uid = typeof elOrUid === 'string' ? elOrUid : ((findCardRec(elOrUid) || {}).uid || '');
+      return uid ? recordAttemptByUid(uid, correct) : null;
+    },
+    attemptsFor: function (elOrUid) {
+      var uid = typeof elOrUid === 'string' ? elOrUid : ((findCardRec(elOrUid) || {}).uid || '');
+      return attemptsForUid(uid);
+    },
+    attemptsAll: function () {
+      var doc = loadAttemptsDoc(), out = {};
+      Object.keys(doc.items || {}).forEach(function (uid) { out[uid] = attemptTotals(doc.items[uid]); });
+      return out;
     }
   };
 
@@ -730,17 +823,42 @@
       if (it.btnWhere === 'prepend' && it.btnHost.firstChild) it.btnHost.insertBefore(btn, it.btnHost.firstChild);
       else it.btnHost.appendChild(btn);
       it.btn = btn;
+
+      /* 刷题次数：选择题提交答案自动 +1；非选择题点一下手动记 1 次 */
+      var attBtn = document.createElement('button');
+      attBtn.type = 'button';
+      attBtn.className = 'ctb-attempts';
+      attBtn.setAttribute('data-ctb-attempt-uid', it.uid);
+      attBtn.setAttribute('aria-label', '刷题次数');
+      paintAttemptBadge(attBtn, it.uid);
+      attBtn.addEventListener('click', function (ev) {
+        ev.preventDefault();
+        ev.stopPropagation();
+        var rec = CARD_MAP[it.uid];
+        var card = rec && rec.it && rec.it.el;
+        if (card && card.querySelector && card.querySelector('.quiz-submit')) {
+          toast('选择题提交答案后会自动记 1 次；点「重做」再提交可继续累计');
+          return;
+        }
+        var t = recordAttemptByUid(it.uid, null);
+        if (t) toast('已记录：这题共刷了 ' + t.n + ' 次');
+        else toast('记录失败：无法写入浏览器本地存储');
+      });
+      if (btn.parentNode) btn.parentNode.insertBefore(attBtn, btn.nextSibling);
+      it.attBtn = attBtn;
     });
 
     function paintAll() {
       var items = loadAll();
       st.cards.forEach(function (it) {
         if (it.btn) paintButton(it.btn, !!items[it.uid], it.meta && it.meta.chapter);
+        if (it.attBtn) paintAttemptBadge(it.attBtn, it.uid);
       });
     }
 
     window.addEventListener('storage', function (e) {
       if (e.key === STORE_KEY || e.key === null) { paintAll(); refreshFab(); }
+      if (e.key === ATTEMPT_KEY || e.key === null) paintAttemptBadges();
     });
   }
 

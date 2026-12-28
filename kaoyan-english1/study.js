@@ -135,18 +135,25 @@ async function studyFindContext(w, explicit){
    背单词词库（来自 kaoyan-vocab5）—— 文章内点词 / 点词组即时看释义
    数据文件：data/vocab-exam.json
    ============================================================ */
-var studyVocab = null, studyVocabForms = null, studyPhraseMap = null, studyVocabLoad = null;
-function studyLoadVocab(){
-  if(studyVocab) return Promise.resolve();
-  if(studyVocabLoad) return studyVocabLoad;
-  studyVocabLoad = studyFetch("data/vocab-exam.json").then(function(raw){
+var studyVocab = null, studyVocabForms = null, studyPhraseMap = null, studyVocabYear = 0;
+var studyVocabLoads = Object.create(null);
+function studyLoadVocab(year){
+  year = Number(year) || 0;
+  if(studyVocab && studyVocabYear === year) return Promise.resolve();
+  if(studyVocabLoads[year]) return studyVocabLoads[year];
+  // 每套真题只带当年出现的词/词组（约 200KB），不再等整份 1.96MB 词库。
+  var path = year ? ("data/vocab-" + year + ".json") : "data/vocab-exam.json";
+  studyVocabLoads[year] = studyFetch(path).then(function(raw){
     if(!raw || !raw.words) throw new Error("词库格式错误");
-    studyVocab = raw.words;
-    studyVocabForms = raw.forms || {};
-    studyPhraseMap = raw.phrases || {};
+    if(!curYear || !year || year === Number(curYear)){
+      studyVocab = raw.words;
+      studyVocabForms = raw.forms || {};
+      studyPhraseMap = raw.phrases || {};
+      studyVocabYear = year;
+    }
     return raw;
-  }).catch(function(e){ studyVocabLoad = null; throw e; });
-  return studyVocabLoad;
+  }).catch(function(e){ delete studyVocabLoads[year]; throw e; });
+  return studyVocabLoads[year];
 }
 function studyVocabResolve(rawWord){
   var w = studyNormalize(rawWord).replace(/^[^a-z]+|[^a-z']+$/g, "");
@@ -556,7 +563,7 @@ function studyShowWordPop(el, opts){
     pop.innerHTML = '<div class="vw-loading">正在加载背单词词库…</div>';
     pop.hidden = false;
     studyPositionPop();
-    studyLoadVocab().then(function(){
+    studyLoadVocab(curYear).then(function(){
       if(pop._anchor === el){
         pop.hidden = false;
         studyPopulateWordPop(el, phraseKey, raw, display, opts);

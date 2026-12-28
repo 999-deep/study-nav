@@ -87,6 +87,11 @@
       var picked = selected.slice().sort();
       var ok = picked.length === answer.length && picked.every(function (L, i) { return L === answer[i]; });
       locked = true;
+      try {
+        if (window.CTB && typeof window.CTB.recordAttempt === 'function') {
+          window.CTB.recordAttempt(card, ok);
+        }
+      } catch (e) {}
       opts.forEach(function (o) {
         var el = optEl(o);
         el.classList.remove('selected');

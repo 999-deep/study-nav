@@ -21,7 +21,7 @@
 
   /* ===== 同步键清单 ===== */
   var SYNC_EXACT = [
-    'cuotiben_v1', 'learnNavFavs',
+    'cuotiben_v1', 'cuotiben_attempts_v1', 'learnNavFavs',
     'relax1000.mastered',
     'ky_theme', 'ky_font', 'ky_done', 'ky_checkins', 'ky_wordbook', 'ky_favs', 'ky_study_marks', 'ky_zh_hidden', 'ky_wb_page',
     'v5vocab.state.v1', 'v5theme',
@@ -145,6 +145,34 @@
           updatedAt: Math.max(+a.updatedAt || 0, +b.updatedAt || 0),
           items: items
         });
+      }
+      if (key === 'cuotiben_attempts_v1') {
+        var ldoc = JSON.parse(localVal), rdoc = JSON.parse(remoteVal);
+        if (!isPlainObj(ldoc) || !isPlainObj(rdoc)) return localVal;
+        var adoc = { version: 1, updatedAt: Math.max(+ldoc.updatedAt || 0, +rdoc.updatedAt || 0), items: {} };
+        function mergeAttemptDoc(src) {
+          Object.keys((src && src.items) || {}).forEach(function (uid) {
+            var r = src.items[uid];
+            if (!isPlainObj(r)) return;
+            var dst = adoc.items[uid] || (adoc.items[uid] = { devices: {} });
+            if (!isPlainObj(dst.devices)) dst.devices = {};
+            var devs = isPlainObj(r.devices) ? r.devices : {};
+            Object.keys(devs).forEach(function (d) {
+              var dv = devs[d];
+              if (!isPlainObj(dv)) return;
+              var cur = dst.devices[d] || (dst.devices[d] = { n: 0, r: 0, w: 0, first: 0, last: 0 });
+              cur.n = Math.max(+cur.n || 0, +dv.n || 0);
+              cur.r = Math.max(+cur.r || 0, +dv.r || 0);
+              cur.w = Math.max(+cur.w || 0, +dv.w || 0);
+              var df = +dv.first || 0, dl = +dv.last || 0;
+              if (df && (!cur.first || df < cur.first)) cur.first = df;
+              if (dl > (+cur.last || 0)) cur.last = dl;
+            });
+          });
+        }
+        mergeAttemptDoc(rdoc);
+        mergeAttemptDoc(ldoc);
+        return JSON.stringify(adoc);
       }
       if (ARRAY_UNION.indexOf(key) >= 0) {
         var la = JSON.parse(localVal), ra = JSON.parse(remoteVal);

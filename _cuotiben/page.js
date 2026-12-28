@@ -7,6 +7,7 @@
   'use strict';
 
   var STORE_KEY = 'cuotiben_v1';
+  var ATTEMPT_KEY = 'cuotiben_attempts_v1';
   var SITE_ORDER = ['relax', 'ds', 'os', 'coa', 'net', 'jimibook', 'jimila', 'jimigv'];
   var SITE_NAMES = {
     relax: 'RELAX 1000题',
@@ -46,6 +47,15 @@
   function saveItems(items) {
     try { localStorage.setItem(STORE_KEY, JSON.stringify({ version: 1, updatedAt: Date.now(), items: items })); return true; }
     catch (e) { return false; }
+  }
+  function attemptCount(uid) {
+    try {
+      var doc = JSON.parse(localStorage.getItem(ATTEMPT_KEY) || '{}');
+      var rec = doc && doc.items && doc.items[uid];
+      var n = 0;
+      if (rec && rec.devices) Object.keys(rec.devices).forEach(function (d) { n += +((rec.devices[d] || {}).n) || 0; });
+      return n;
+    } catch (e) { return 0; }
   }
 
   /* ---------- 状态 ---------- */
@@ -158,12 +168,14 @@
     var stem = e.qhtml || '<p class="cp-missing">（未保存到题干内容，请重新到原页面加入）</p>';
     var sol = e.ahtml ? ('<div class="cp-sol">' + e.ahtml + '</div>')
       : '<div class="cp-sol"><p class="cp-missing">（该题没有解析内容）</p></div>';
+    var times = attemptCount(e.uid);
     return '' +
       '<article class="cp-item" data-uid="' + esc(e.uid) + '">' +
         '<div class="cp-item-head">' +
           '<span class="cp-no">' + esc(e.qno || '错题') + '</span>' +
           (e.section ? '<span class="cp-sec">' + esc(e.section) + '</span>' : '') +
           '<span class="cp-date">加入于 ' + esc(fmtDate(e.addedAt)) + '</span>' +
+          (times ? '<span class="cp-attempts">刷题 ' + times + ' 次</span>' : '') +
           '<span class="cp-spacer"></span>' +
           '<a class="cp-src" href="' + esc(href) + '" target="_blank" rel="noopener">查看原题 ↗</a>' +
           '<button type="button" class="cp-remove no-print" data-uid="' + esc(e.uid) + '">移出</button>' +
@@ -396,7 +408,7 @@
     });
 
     window.addEventListener('storage', function (e) {
-      if (e.key === STORE_KEY || e.key === null) render();
+      if (e.key === STORE_KEY || e.key === ATTEMPT_KEY || e.key === null) render();
     });
 
     if (location.protocol === 'file:') {
