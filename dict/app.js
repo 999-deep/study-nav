@@ -25,7 +25,36 @@ const SB = {
 };
 const auth = { session: null, isAdmin: false };
 
-function saveSession() { if (auth.session) store.set("ydict.session", auth.session); else store.del("ydict.session"); }
+/* 与云同步/背单词共用同一个 Supabase 会话（登录一次全站自动登录） */
+const SHARED_AUTH_KEY = "sb-qvemohfojzawpnleyjsb-auth-token";
+function readSharedSession() {
+  try {
+    const raw = localStorage.getItem(SHARED_AUTH_KEY);
+    if (!raw) return null;
+    const s = JSON.parse(raw);
+    if (s && s.access_token && s.user) return s;
+  } catch (e) {}
+  return null;
+}
+function saveSession() {
+  const s = auth.session;
+  try {
+    if (s) {
+      const shared = {
+        access_token: s.access_token,
+        token_type: "bearer",
+        expires_in: s.expires_in || 3600,
+        expires_at: s.expires_at || (Math.floor(Date.now() / 1000) + 3600),
+        refresh_token: s.refresh_token,
+        user: s.user,
+      };
+      localStorage.setItem(SHARED_AUTH_KEY, JSON.stringify(shared));
+    } else {
+      localStorage.removeItem(SHARED_AUTH_KEY);
+    }
+  } catch (e) { console.warn("session save failed", e); }
+  if (s) store.del("ydict.session"); // 旧版独立键已迁移，避免退出后又被旧值复活
+}
 function setEmail() { $("#user-email").textContent = auth.session ? auth.session.user.email : ""; }
 
 function setSyncState(s) {
@@ -50,9 +79,16 @@ async function sbAuth(path, body) {
 async function refreshSession() {
   try {
     const d = await sbAuth("/auth/v1/token?grant_type=refresh_token", { refresh_token: auth.session.refresh_token });
-    auth.session = { access_token: d.access_token, refresh_token: d.refresh_token, expires_at: d.expires_at, user: d.user };
+    auth.session = {
+      access_token: d.access_token,
+      token_type: d.token_type || "bearer",
+      expires_in: d.expires_in || 3600,
+      expires_at: d.expires_at || (Math.floor(Date.now() / 1000) + 3600),
+      refresh_token: d.refresh_token,
+      user: d.user || auth.session.user,
+    };
     saveSession();
-  } catch { doLogout(); }
+  } catch { doLogout(false); }
 }
 async function ensureToken() {
   if (!auth.session) return;
@@ -81,11 +117,19 @@ async function sbApi(path, opts = {}, retry = true) {
 async function doSignup(email, pw) {
   const d = await sbAuth("/auth/v1/signup", { email, password: pw });
   if (!d.access_token) throw new Error("需要邮箱确认,请查收邮件后再登录");
-  auth.session = { access_token: d.access_token, refresh_token: d.refresh_token, expires_at: d.expires_at, user: d.user };
+  auth.session = {
+    access_token: d.access_token, token_type: d.token_type || "bearer",
+    expires_in: d.expires_in || 3600, expires_at: d.expires_at || (Math.floor(Date.now() / 1000) + 3600),
+    refresh_token: d.refresh_token, user: d.user,
+  };
 }
 async function doLogin(email, pw) {
   const d = await sbAuth("/auth/v1/token?grant_type=password", { email, password: pw });
-  auth.session = { access_token: d.access_token, refresh_token: d.refresh_token, expires_at: d.expires_at, user: d.user };
+  auth.session = {
+    access_token: d.access_token, token_type: d.token_type || "bearer",
+    expires_in: d.expires_in || 3600, expires_at: d.expires_at || (Math.floor(Date.now() / 1000) + 3600),
+    refresh_token: d.refresh_token, user: d.user,
+  };
 }
 function doLogout(push = true) {
   if (auth.session && push) {
@@ -146,6 +190,7 @@ async function pullMerge() {
     const cloudS = await rs.json();
 
     for (const row of cloudP) {
+      if (!row || !row.book_id || row.book_id.startsWith("ctb-kv:")) continue;
       const c = row.data || {};
       const local = store.get(pkey(row.book_id), null);
       if (!local || (c.at || 0) > (local.at || 0)) store.set(pkey(row.book_id), c);
@@ -161,7 +206,7 @@ async function pullMerge() {
     /* 本地较新(或云端缺)的词书推上去 */
     for (let i = 0; i < localStorage.length; i++) {
       const k = localStorage.key(i);
-      if (!k.startsWith("ydict.progress.")) continue;
+      if (!k.startsWith("ydict.progress.") || k.startsWith("ydict.progress.ctb-kv:")) continue;
       const id = k.slice(15), local = store.get(k, null);
       if (!local) continue;
       const crow = cloudP.find(r => r.book_id === id);
@@ -681,12 +726,35 @@ window.addEventListener("hashchange", () => {
 });
 window.addEventListener("beforeunload", saveProgress);
 
+/* 其它页面登录/退出后，本页自动跟随共享会话 */
+window.addEventListener("storage", e => {
+  if (e.key !== SHARED_AUTH_KEY && e.key !== null) return;
+  const s = readSharedSession();
+  if (s && (!auth.session || s.access_token !== auth.session.access_token)) {
+    auth.session = s;
+    saveSession();
+    loadProfile().then(() => { renderAuthUI(); if (auth.session) pullMerge(); });
+  } else if (!s && auth.session) {
+    auth.session = null; auth.isAdmin = false;
+    renderAuthUI();
+  }
+});
+
 /* ---------- 启动 ---------- */
 (async function init() {
   updateStarCount();
   await loadManifest();
   /* 恢复登录态 → 云端合并 → 再选书,保证云端进度先落地 */
-  const saved = store.get("ydict.session", null);
+  let saved = readSharedSession();
+  if (!saved) {
+    // 旧版独立登录态迁移到全站共享会话
+    const legacy = store.get("ydict.session", null);
+    if (legacy && legacy.access_token) {
+      auth.session = legacy;
+      saveSession();
+      saved = readSharedSession();
+    }
+  }
   if (saved && saved.access_token) {
     auth.session = saved;
     try { await loadProfile(); } catch { /* token 可能过期,拉取时再刷新 */ }

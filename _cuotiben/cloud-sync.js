@@ -23,8 +23,8 @@
   var SYNC_EXACT = [
     'cuotiben_v1', 'cuotiben_attempts_v1', 'learnNavFavs',
     'relax1000.mastered',
-    'ky_theme', 'ky_font', 'ky_done', 'ky_checkins', 'ky_wordbook', 'ky_favs', 'ky_study_marks', 'ky_zh_hidden', 'ky_wb_page',
-    'v5vocab.state.v1', 'v5theme',
+    'ky_theme', 'ky_font', 'ky_done', 'ky_checkins', 'ky_wordbook', 'ky_favs', 'ky_study_marks', 'ky_zh_hidden', 'ky_wb_page', 'ky_dict_history',
+    'v5theme',
     'jimie_done', 'jimie_theme',
     'jmla-done', 'jmla-theme',
     'tiku-marks', 'tiku-chstats', 'tiku-scroll', 'tiku-theme',
@@ -36,14 +36,22 @@
   var SYNC_PREFIX = ['os408-quiz-'];
   var NOT_SYNC = ['ds_device_id', 'ctb_cloud_cfg_v1', 'ctb_cloud_meta_v1', 'ctb_cloud_pending_v1', 'ctb_cloud_device_v1', 'ctb_supabase_auth_v1', 'ky_supabase'];
 
-  var ARRAY_UNION = ['ds_days', 'coa-checkin', 'cn404_checkins', 'learnNavFavs', 'coa-visited', 'cn404_visited', 'ky_wordbook', 'ky_favs'];
+  var ARRAY_UNION = ['ds_days', 'coa-checkin', 'cn404_checkins', 'learnNavFavs', 'coa-visited', 'cn404_visited', 'ky_wordbook', 'ky_favs', 'ky_dict_history'];
   var MAP_MERGE = ['jimie_done', 'jmla-done', 'tiku-marks', 'tiku-chstats', 'os408-done', 'coa-exp', 'cn404_selftest', 'relax1000.mastered', 'ky_done', 'ky_checkins'];
 
   var META_KEY = 'ctb_cloud_meta_v1';
   var PENDING_KEY = 'ctb_cloud_pending_v1';
   var CFG_KEY = 'ctb_cloud_cfg_v1';
   var DEVICE_KEY = 'ctb_cloud_device_v1';
-  var AUTH_STORAGE_KEY = 'ctb_supabase_auth_v1';
+  var OLD_AUTH_STORAGE_KEY = 'ctb_supabase_auth_v1';
+  // 与 kaoyan-vocab5 / dict 共用同一个 Supabase 会话存在 localStorage 的键，登录一次全站通用
+  function authStorageKey(url) {
+    try { return 'sb-' + new URL(url).hostname.split('.')[0] + '-auth-token'; }
+    catch (e) { return 'sb-qvemohfojzawpnleyjsb-auth-token'; }
+  }
+  // 复用项目里已经建好的 user_progress 表存全站键值（不再依赖尚未创建的 study_kv/study_state）
+  var KV_TABLE = 'user_progress';
+  var KV_PREFIX = 'ctb-kv:';
   var POLL_MS = 8000;
 
   var state = {
@@ -275,8 +283,8 @@
     if (/Invalid API key|No API key|apikey/i.test(msg)) return 'anon public key 不正确，请检查云配置。';
     if (/Failed to fetch|NetworkError|fetch failed|Load failed/i.test(msg)) return '连不上云端：请检查网络，或确认 Project URL 是否正确。';
     if (/JWT expired|invalid JWT|401/i.test(msg)) return '登录已过期，请重新登录。';
-    if (/relation .*study_kv.* does not exist|study_state.*does not exist/i.test(msg)) return '云端数据表还没建：请在 Supabase SQL Editor 执行 _cuotiben/supabase-schema.sql。';
-    if (/row-level security/i.test(msg)) return '云端权限策略不对：请重新执行 _cuotiben/supabase-schema.sql。';
+    if (/relation .*study_kv.* does not exist|study_state.*does not exist/i.test(msg)) return '云端数据表还没建：请确认 Supabase 项目有 user_progress 表（已有项目可直接用）。';
+    if (/row-level security/i.test(msg)) return '云端权限策略不对：请确认已登录，且 user_progress 表允许本人读写。';
     return msg || '未知错误';
   }
   function handleSyncError(e) {
@@ -308,45 +316,74 @@
     return true;
   }
 
+  function parseCloudRow(row) {
+    if (!row || !row.book_id || row.book_id.indexOf(KV_PREFIX) !== 0) return null;
+    var key = row.book_id.slice(KV_PREFIX.length);
+    var d = row.data;
+    if (typeof d === 'string') { try { d = JSON.parse(d); } catch (e) { d = null; } }
+    if (!isPlainObj(d)) return null;
+    return {
+      key: key,
+      value: (d.v === null || d.v === undefined) ? null : String(d.v),
+      rev: +d.rev || 0,
+      device: d.device || ''
+    };
+  }
+
   async function fetchServerState(uid) {
-    var res = await state.sb.from('study_state').select('rev').eq('user_id', uid).limit(1);
+    var res = await state.sb.from(KV_TABLE)
+      .select('book_id,rev:data->>rev')
+      .eq('user_id', uid)
+      .like('book_id', KV_PREFIX + '%')
+      .limit(2000);
     if (res.error) throw res.error;
-    return (res.data && res.data[0]) ? (+res.data[0].rev || 0) : 0;
+    var maxRev = 0;
+    (res.data || []).forEach(function (r) {
+      var rev = +r.rev || 0;
+      if (rev > maxRev) maxRev = rev;
+    });
+    return maxRev;
   }
 
   async function pushKeys(keys) {
     if (!state.sb || !state.user || !keys.length) return 0;
     var uid = state.user.id;
-    var rows = keys.map(function (k) {
-      return { user_id: uid, key: k, value: safeGet(k), device: DEVICE_ID };
+    var baseRev = Math.max(Date.now() * 1000, (state.lastRev || 0) + 1);
+    var now = Date.now();
+    var rows = keys.map(function (k, i) {
+      return {
+        user_id: uid,
+        book_id: KV_PREFIX + k,
+        data: { v: safeGet(k), device: DEVICE_ID, rev: baseRev + i, at: now }
+      };
     });
-    var res = await state.sb.from('study_kv')
-      .upsert(rows, { onConflict: 'user_id,key' })
-      .select('key,rev');
+    var res = await state.sb.from(KV_TABLE)
+      .upsert(rows, { onConflict: 'user_id,book_id' })
+      .select('book_id');
     if (res.error) throw res.error;
-    var maxRev = state.lastRev;
-    (res.data || []).forEach(function (r) { if (+r.rev > maxRev) maxRev = +r.rev; });
-    state.lastRev = maxRev;
+    state.lastRev = baseRev + keys.length - 1;
     saveMeta();
     return (res.data || []).length;
   }
 
-  async function initialMerge(uid) {
-    var stRes = await state.sb.from('study_state').select('rev').eq('user_id', uid).limit(1);
-    if (stRes.error) throw stRes.error;
-    var kvRes = await state.sb.from('study_kv')
-      .select('key,value,rev,device')
+  async function fetchAllCloudRows(uid) {
+    var res = await state.sb.from(KV_TABLE)
+      .select('book_id,data')
       .eq('user_id', uid)
-      .order('rev', { ascending: true })
+      .like('book_id', KV_PREFIX + '%')
+      .order('book_id', { ascending: true })
       .limit(2000);
-    if (kvRes.error) throw kvRes.error;
+    if (res.error) throw res.error;
+    return res.data || [];
+  }
 
-    var rows = kvRes.data || [];
-    var maxRev = (stRes.data && stRes.data[0]) ? (+stRes.data[0].rev || 0) : 0;
+  async function initialMerge(uid) {
+    var rows = (await fetchAllCloudRows(uid)).map(parseCloudRow).filter(Boolean);
+    var maxRev = 0;
     var remoteMap = {};
     rows.forEach(function (r) {
       remoteMap[r.key] = r;
-      if (+r.rev > maxRev) maxRev = +r.rev;
+      if (r.rev > maxRev) maxRev = r.rev;
     });
 
     var localKeys = enumerateLocalSyncKeys();
@@ -389,20 +426,14 @@
     var applied = 0;
     try {
       var uid = state.user.id;
-      var res = await state.sb.from('study_kv')
-        .select('key,value,rev,device')
-        .eq('user_id', uid)
-        .gt('rev', state.lastRev || 0)
-        .order('rev', { ascending: true })
-        .limit(500);
-      if (res.error) throw res.error;
-      var rows = res.data || [];
+      var rows = (await fetchAllCloudRows(uid)).map(parseCloudRow).filter(Boolean);
       var maxRev = state.lastRev || 0;
       for (var i = 0; i < rows.length; i++) {
         var row = rows[i];
-        if (+row.rev > maxRev) maxRev = +row.rev;
+        if (row.rev > maxRev) maxRev = row.rev;
         if (row.device === DEVICE_ID) continue;       // 自己刚传的，本地已是最新
         if (!isSyncKey(row.key)) continue;
+        if (row.rev <= (state.lastRev || 0)) continue;
         if (applyRemoteToLocal(row.key, row.value)) applied++;
       }
       state.lastRev = maxRev;
@@ -501,28 +532,9 @@
     refreshModal();
   }
 
-  /* ===== Realtime 信号 ===== */
+  /* ===== Realtime 信号（复用 user_progress，不依赖 study_state；用 8s 轮询） ===== */
   function subscribeRealtime(uid) {
-    if (!state.sb) return;
-    try {
-      if (state.channel) { state.sb.removeChannel(state.channel); state.channel = null; }
-      state.channel = state.sb.channel('ctb-study-' + uid + '-' + Math.random().toString(36).slice(2, 7))
-        .on('postgres_changes', {
-          event: '*', schema: 'public', table: 'study_state', filter: 'user_id=eq.' + uid
-        }, function (payload) {
-          var rev = payload && payload.new ? +payload.new.rev : 0;
-          if (rev > (state.lastRev || 0)) {
-            setTimeout(function () {
-              pullIncremental().then(function () { refreshModal(); }).catch(handleSyncError);
-            }, 40);
-          }
-        })
-        .subscribe(function (status) {
-          state.realtimeOk = (status === 'SUBSCRIBED');
-        });
-    } catch (e) {
-      state.realtimeOk = false; // 轮询兜底
-    }
+    state.realtimeOk = false;
   }
 
   /* ===== 启动/停止会话 ===== */
@@ -668,11 +680,17 @@
     if (!state.user || !state.session || !state.session.access_token || !navigator.onLine) return;
     var keys = Object.keys(state.pending).filter(isSyncKey);
     if (!keys.length || !state.cfg) return;
-    var rows = keys.map(function (k) {
-      return { user_id: state.user.id, key: k, value: safeGet(k), device: DEVICE_ID };
+    var baseRev = Math.max(Date.now() * 1000, (state.lastRev || 0) + 1);
+    var now = Date.now();
+    var rows = keys.map(function (k, i) {
+      return {
+        user_id: state.user.id,
+        book_id: KV_PREFIX + k,
+        data: { v: safeGet(k), device: DEVICE_ID, rev: baseRev + i, at: now }
+      };
     });
     try {
-      fetch(state.cfg.url + '/rest/v1/study_kv?on_conflict=user_id,key', {
+      fetch(state.cfg.url + '/rest/v1/' + KV_TABLE + '?on_conflict=user_id,book_id', {
         method: 'POST',
         keepalive: true,
         headers: {
@@ -1012,11 +1030,23 @@
     });
   }
 
+  function migrateOldAuth(cfg) {
+    try {
+      var shared = authStorageKey(cfg.url);
+      if (!localStorage.getItem(shared)) {
+        var legacy = localStorage.getItem(OLD_AUTH_STORAGE_KEY);
+        if (legacy) localStorage.setItem(shared, legacy);
+      }
+      if (localStorage.getItem(shared)) localStorage.removeItem(OLD_AUTH_STORAGE_KEY);
+    } catch (e) {}
+  }
+
   async function initClient() {
     var cfg = loadCfg();
     state.cfg = cfg;
     renderPill();
     if (!cfg) return;
+    migrateOldAuth(cfg);
     var base = getBase();
     try {
       await loadScript(base + 'vendor/supabase.js');
@@ -1032,7 +1062,7 @@
           persistSession: true,
           autoRefreshToken: true,
           detectSessionInUrl: false,
-          storageKey: AUTH_STORAGE_KEY
+          storageKey: authStorageKey(cfg.url)
         }
       });
     } catch (e) {

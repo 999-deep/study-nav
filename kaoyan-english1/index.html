@@ -88,16 +88,14 @@
         <div id="stat-overall"></div>
       </div>
       <div class="card">
-        <h2>☁️ 数据备份与同步 <span class="sub">导出备份 · 可选云同步</span></h2>
+        <h2>☁️ 数据备份与同步 <span class="sub">导出备份 · 全站统一账号云同步</span></h2>
         <div style="display:flex;gap:8px;flex-wrap:wrap">
           <button class="pbtn" onclick="exportJSON()">⬇️ 导出学习数据 (JSON)</button>
           <button class="pbtn" onclick="document.getElementById('import-file').click()">⬆️ 导入学习数据</button>
           <input type="file" id="import-file" accept=".json" style="display:none" onchange="importJSON(this)">
-          <button class="pbtn" onclick="syncSettings()">⚙️ Supabase 同步设置</button>
-          <button class="pbtn" onclick="supabasePush()">☁️ 上传学习记录</button>
-          <button class="pbtn" onclick="supabasePull()">⬇️ 拉取学习记录</button>
+          <button class="pbtn" onclick="window.CTBCloud?CTBCloud.open():location.href='../index.html'">☁️ 统一账号云同步</button>
         </div>
-        <div class="ptext" style="margin-top:8px;color:var(--fg2);font-size:.8rem" id="sync-status">打卡数据默认保存在本机浏览器；配置 Supabase 后可多设备同步。</div>
+        <div class="ptext" style="margin-top:8px;color:var(--fg2);font-size:.8rem" id="sync-status">登录一次全站通用（右下角 ☁ 胶囊也会自动登录）；打卡、收藏、生词库、学习标记会自动同步。</div>
       </div>
     </section>
 
@@ -124,7 +122,7 @@
 
 <button id="back-top" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
 <footer>
-  <p>考研英语一真题带学网站 · 逐句阅读 · 语境查词 · 学习记录保存在当前浏览器</p>
+  <p>考研英语一真题带学网站 · 逐句阅读 · 语境查词 · 学习记录本机保存，登录统一账号后多端同步</p>
 </footer>
 <div id="toast"></div>
 
@@ -132,6 +130,7 @@
 <script defer src="manifest.js?v=20261228-reading-v4"></script>
 <script defer src="study.js?v=20261228-reading-v4"></script>
 <script defer src="learning.js?v=20261228-reading-v4"></script>
+<script defer src="../_cuotiben/cloud-sync.js?v=20261228-sso"></script>
 <script defer src="app.js?v=20261228-reading-v4"></script>
 </body>
 </html>
