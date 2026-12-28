@@ -1135,10 +1135,19 @@
     window.addEventListener('beforeunload', flushKeepalive);
   }
 
+  /* 首页（导航页）不显示悬浮云同步胶囊，但后台自动登录/同步照常运行；子页面保留入口 */
+  function isHomePage(base) {
+    try {
+      var root = new URL(base, location.href).pathname.replace(/_cuotiben\/$/, '');
+      var p = location.pathname;
+      return p === root || p === root.replace(/\/$/, '') || p === root + 'index.html';
+    } catch (e) { return false; }
+  }
+
   function boot() {
     var base = getBase();
     injectCss(base);
-    ensurePill();
+    if (!isHomePage(base)) ensurePill();
     ensureModal();
     installStorageHook();
     loadPending();
