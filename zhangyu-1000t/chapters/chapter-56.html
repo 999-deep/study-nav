@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>第7章 特征值与特征向量 · 2026张宇考研数学1000题 刷题版</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<link rel="stylesheet" href="../assets/style.css?v6">
+</head>
+<body data-page="chapter">
+<header class="topbar">
+  <button id="menu-toggle" class="menu-btn" title="打开目录">☰ 目录</button>
+  <a class="back-home" href="../index.html">← 总目录</a>
+  <div class="top-title">强化篇 · 第7章 特征值与特征向量<span class="top-count">（9题）</span></div>
+  <a class="lib-link" href="../collections.html">📚 收藏库</a>
+  <button id="theme-toggle" class="theme-btn" title="切换夜间模式">🌙</button>
+</header>
+<div class="layout">
+  <aside class="sidebar" id="sidebar">
+    <div class="side-brand">
+      <a class="side-brand-name" href="../index.html">张宇1000题</a>
+      <span class="side-brand-sub">数学一 · 1307题 · 71章</span>
+    </div>
+    <nav class="toc-nav"><div class="toc-l1 closed" data-target="toc-p0" style="--acc:#1a6fb8;--acc-12:rgba(26,111,184,.12);--acc-22:rgba(26,111,184,.22);--acc-35:rgba(26,111,184,.35)" role="button" tabindex="0"><span class="toc-caret">▾</span><span class="toc-part-icon">📘</span><span class="toc-l1-name">基础篇</span><span class="toc-l1-count">31</span></div><div class="toc-group" id="toc-p0" style="--acc:#1a6fb8;--acc-12:rgba(26,111,184,.12);--acc-22:rgba(26,111,184,.22);--acc-35:rgba(26,111,184,.35)"><div class="toc-group-inner"><div class="toc-l2 closed" data-target="toc-p0-s0" role="button" tabindex="0"><span class="toc-caret">▾</span>高等数学<span class="toc-l1-count">19</span></div><div class="toc-group toc-sub" id="toc-p0-s0" style="--acc:#1a6fb8;--acc-12:rgba(26,111,184,.12);--acc-22:rgba(26,111,184,.22);--acc-35:rgba(26,111,184,.35)"><div class="toc-group-inner"><a class="toc-l3" href="chapter-01.html" title="零基础（16题）"><span class="toc-num">0</span><span class="toc-name">零基础</span><span class="toc-qc">16</span></a><a class="toc-l3" href="chapter-02.html" title="第1章 函数极限与连续（23题）"><span class="toc-num">1</span><span class="toc-name">函数极限与连续</span><span class="toc-qc">23</span></a><a class="toc-l3" href="chapter-03.html" title="第2章 数列极限（12题）"><span class="toc-num">2</span><span class="toc-name">数列极限</span><span class="toc-qc">12</span></a><a class="toc-l3" href="chapter-04.html" title="第3章 一元函数微分学的概念（16题）"><span class="toc-num">3</span><span class="toc-name">一元函数微分学的概念</span><span class="toc-qc">16</span></a><a class="toc-l3" href="chapter-05.html" title="第4章 一元函数微分学的计算（16题）"><span class="toc-num">4</span><span class="toc-name">一元函数微分学的计算</span><span class="toc-qc">16</span></a><a class="toc-l3" href="chapter-06.html" title="第5章 一元函数微分学的应用(一)——几何应用（23题）"><span class="toc-num">5</span><span class="toc-name">一元函数微分学的应用(一)——几何应用</span><span class="toc-qc">23</span></a><a class="toc-l3" href="chapter-07.html" title="第6章 一元函数微分学的应用(二)——中值定理、微分等式与微分不等式（22题）"><span class="toc-num">6</span><span class="toc-name">一元函数微分学的应用(二)——中值定理、微分等式与微分不等式</span><span class="toc-qc">22</span></a><a class="toc-l3" href="chapter-08.html" title="第7章 一元函数微分学的应用(三)——物理应用（5题）"><span class="toc-num">7</span><span class="toc-name">一元函数微分学的应用(三)——物理应用</span><span class="toc-qc">5</span></a><a class="toc-l3" href="chapter-09.html" title="第8章 一元函数积分学的概念与性质（25题）"><span class="toc-num">8</span><span class="toc-name">一元函数积分学的概念与性质</span><span class="toc-qc">25</span></a><a class="toc-l3" href="chapter-10.html" title="第9章 一元函数积分学的计算（36题）"><span class="toc-num">9</span><span class="toc-name">一元函数积分学的计算</span><span class="toc-qc">36</span></a><a class="toc-l3" href="chapter-11.html" title="第10章 一元函数积分学的应用(一)——几何应用（20题）"><span class="toc-num">10</span><span class="toc-name">一元函数积分学的应用(一)——几何应用</span><span class="toc-qc">20</span></a><a class="toc-l3" href="chapter-12.html" title="第11章 一元函数积分学的应用(二)——积分等式与积分不等式（11题）"><span class="toc-num">11</span><span class="toc-name">一元函数积分学的应用(二)——积分等式与积分不等式</span><span class="toc-qc">11</span></a><a class="toc-l3" href="chapter-13.html" title="第12章 一元函数积分学的应用(三)——物理应用（8题）"><span class="toc-num">12</span><span class="toc-name">一元函数积分学的应用(三)——物理应用</span><span class="toc-qc">8</span></a><a class="toc-l3" href="chapter-14.html" title="第13章 多元函数微分学（27题）"><span class="toc-num">13</span><span class="toc-name">多元函数微分学</span><span class="toc-qc">27</span></a><a class="toc-l3" href="chapter-15.html" title="第14章 二重积分（24题）"><span class="toc-num">14</span><span class="toc-name">二重积分</span><span class="toc-qc">24</span></a><a class="toc-l3" href="chapter-16.html" title="第15章 微分方程（21题）"><span class="toc-num">15</span><span class="toc-name">微分方程</span><span class="toc-qc">21</span></a><a class="toc-l3" href="chapter-17.html" title="第16章 无穷级数（17题）"><span class="toc-num">16</span><span class="toc-name">无穷级数</span><span class="toc-qc">17</span></a><a class="toc-l3" href="chapter-18.html" title="第17章 多元函数积分学的预备知识（14题）"><span class="toc-num">17</span><span class="toc-name">多元函数积分学的预备知识</span><span class="toc-qc">14</span></a><a class="toc-l3" href="chapter-19.html" title="第18章 多元函数积分学（15题）"><span class="toc-num">18</span><span class="toc-name">多元函数积分学</span><span class="toc-qc">15</span></a></div></div><div class="toc-l2 closed" data-target="toc-p0-s1" role="button" tabindex="0"><span class="toc-caret">▾</span>线性代数<span class="toc-l1-count">6</span></div><div class="toc-group toc-sub" id="toc-p0-s1" style="--acc:#1a6fb8;--acc-12:rgba(26,111,184,.12);--acc-22:rgba(26,111,184,.22);--acc-35:rgba(26,111,184,.35)"><div class="toc-group-inner"><a class="toc-l3" href="chapter-20.html" title="第1章 行列式（10题）"><span class="toc-num">1</span><span class="toc-name">行列式</span><span class="toc-qc">10</span></a><a class="toc-l3" href="chapter-21.html" title="第2章 矩阵（17题）"><span class="toc-num">2</span><span class="toc-name">矩阵</span><span class="toc-qc">17</span></a><a class="toc-l3" href="chapter-22.html" title="第3章 向量组（11题）"><span class="toc-num">3</span><span class="toc-name">向量组</span><span class="toc-qc">11</span></a><a class="toc-l3" href="chapter-23.html" title="第4章 线性方程组（14题）"><span class="toc-num">4</span><span class="toc-name">线性方程组</span><span class="toc-qc">14</span></a><a class="toc-l3" href="chapter-24.html" title="第5章 特征值与特征向量（22题）"><span class="toc-num">5</span><span class="toc-name">特征值与特征向量</span><span class="toc-qc">22</span></a><a class="toc-l3" href="chapter-25.html" title="第6章 二次型（24题）"><span class="toc-num">6</span><span class="toc-name">二次型</span><span class="toc-qc">24</span></a></div></div><div class="toc-l2 closed" data-target="toc-p0-s2" role="button" tabindex="0"><span class="toc-caret">▾</span>概率论与数理统计<span class="toc-l1-count">6</span></div><div class="toc-group toc-sub" id="toc-p0-s2" style="--acc:#1a6fb8;--acc-12:rgba(26,111,184,.12);--acc-22:rgba(26,111,184,.22);--acc-35:rgba(26,111,184,.35)"><div class="toc-group-inner"><a class="toc-l3" href="chapter-26.html" title="第1章 随机事件与概率（13题）"><span class="toc-num">1</span><span class="toc-name">随机事件与概率</span><span class="toc-qc">13</span></a><a class="toc-l3" href="chapter-27.html" title="第2章 一维随机变量及其分布（11题）"><span class="toc-num">2</span><span class="toc-name">一维随机变量及其分布</span><span class="toc-qc">11</span></a><a class="toc-l3" href="chapter-28.html" title="第3章 多维随机变量及其分布（14题）"><span class="toc-num">3</span><span class="toc-name">多维随机变量及其分布</span><span class="toc-qc">14</span></a><a class="toc-l3" href="chapter-29.html" title="第4章 随机变量的数字特征（19题）"><span class="toc-num">4</span><span class="toc-name">随机变量的数字特征</span><span class="toc-qc">19</span></a><a class="toc-l3" href="chapter-30.html" title="第5章 大数定律与中心极限定理（6题）"><span class="toc-num">5</span><span class="toc-name">大数定律与中心极限定理</span><span class="toc-qc">6</span></a><a class="toc-l3" href="chapter-31.html" title="第6章 数理统计（24题）"><span class="toc-num">6</span><span class="toc-name">数理统计</span><span class="toc-qc">24</span></a></div></div></div></div><div class="toc-l1 has-cur" data-target="toc-p1" style="--acc:#e67e22;--acc-12:rgba(230,126,34,.12);--acc-22:rgba(230,126,34,.22);--acc-35:rgba(230,126,34,.35)" role="button" tabindex="0"><span class="toc-caret">▾</span><span class="toc-part-icon">🔥</span><span class="toc-l1-name">强化篇</span><span class="toc-l1-count">36</span></div><div class="toc-group open" id="toc-p1" style="--acc:#e67e22;--acc-12:rgba(230,126,34,.12);--acc-22:rgba(230,126,34,.22);--acc-35:rgba(230,126,34,.35)"><div class="toc-group-inner"><div class="toc-l2 closed" data-target="toc-p1-s0" role="button" tabindex="0"><span class="toc-caret">▾</span>高等数学<span class="toc-l1-count">18</span></div><div class="toc-group toc-sub" id="toc-p1-s0" style="--acc:#e67e22;--acc-12:rgba(230,126,34,.12);--acc-22:rgba(230,126,34,.22);--acc-35:rgba(230,126,34,.35)"><div class="toc-group-inner"><a class="toc-l3" href="chapter-32.html" title="第1章 函数极限与连续（42题）"><span class="toc-num">1</span><span class="toc-name">函数极限与连续</span><span class="toc-qc">42</span></a><a class="toc-l3" href="chapter-33.html" title="第2章 数列极限（15题）"><span class="toc-num">2</span><span class="toc-name">数列极限</span><span class="toc-qc">15</span></a><a class="toc-l3" href="chapter-34.html" title="第3章 一元函数微分学的概念（25题）"><span class="toc-num">3</span><span class="toc-name">一元函数微分学的概念</span><span class="toc-qc">25</span></a><a class="toc-l3" href="chapter-35.html" title="第4章 一元函数微分学的计算（17题）"><span class="toc-num">4</span><span class="toc-name">一元函数微分学的计算</span><span class="toc-qc">17</span></a><a class="toc-l3" href="chapter-36.html" title="第5章 一元函数微分学的应用(一)——几何应用（43题）"><span class="toc-num">5</span><span class="toc-name">一元函数微分学的应用(一)——几何应用</span><span class="toc-qc">43</span></a><a class="toc-l3" href="chapter-37.html" title="第6章 一元函数微分学的应用(二)——中值定理、微分等式与微分不等式（28题）"><span class="toc-num">6</span><span class="toc-name">一元函数微分学的应用(二)——中值定理、微分等式与微分不等式</span><span class="toc-qc">28</span></a><a class="toc-l3" href="chapter-38.html" title="第7章 一元函数微分学的应用(三)——物理应用（2题）"><span class="toc-num">7</span><span class="toc-name">一元函数微分学的应用(三)——物理应用</span><span class="toc-qc">2</span></a><a class="toc-l3" href="chapter-39.html" title="第8章 一元函数积分学的概念与性质（19题）"><span class="toc-num">8</span><span class="toc-name">一元函数积分学的概念与性质</span><span class="toc-qc">19</span></a><a class="toc-l3" href="chapter-40.html" title="第9章 一元函数积分学的计算（28题）"><span class="toc-num">9</span><span class="toc-name">一元函数积分学的计算</span><span class="toc-qc">28</span></a><a class="toc-l3" href="chapter-41.html" title="第10章 一元函数积分学的应用(一)——几何应用（26题）"><span class="toc-num">10</span><span class="toc-name">一元函数积分学的应用(一)——几何应用</span><span class="toc-qc">26</span></a><a class="toc-l3" href="chapter-42.html" title="第11章 一元函数积分学的应用(二)——积分等式与积分不等式（9题）"><span class="toc-num">11</span><span class="toc-name">一元函数积分学的应用(二)——积分等式与积分不等式</span><span class="toc-qc">9</span></a><a class="toc-l3" href="chapter-43.html" title="第12章 一元函数积分学的应用(三)——物理应用（5题）"><span class="toc-num">12</span><span class="toc-name">一元函数积分学的应用(三)——物理应用</span><span class="toc-qc">5</span></a><a class="toc-l3" href="chapter-44.html" title="第13章 多元函数微分学（52题）"><span class="toc-num">13</span><span class="toc-name">多元函数微分学</span><span class="toc-qc">52</span></a><a class="toc-l3" href="chapter-45.html" title="第14章 二重积分（41题）"><span class="toc-num">14</span><span class="toc-name">二重积分</span><span class="toc-qc">41</span></a><a class="toc-l3" href="chapter-46.html" title="第15章 微分方程（52题）"><span class="toc-num">15</span><span class="toc-name">微分方程</span><span class="toc-qc">52</span></a><a class="toc-l3" href="chapter-47.html" title="第16章 无穷级数（43题）"><span class="toc-num">16</span><span class="toc-name">无穷级数</span><span class="toc-qc">43</span></a><a class="toc-l3" href="chapter-48.html" title="第17章 多元函数积分学的预备知识（15题）"><span class="toc-num">17</span><span class="toc-name">多元函数积分学的预备知识</span><span class="toc-qc">15</span></a><a class="toc-l3" href="chapter-49.html" title="第18章 多元函数积分学（29题）"><span class="toc-num">18</span><span class="toc-name">多元函数积分学</span><span class="toc-qc">29</span></a></div></div><div class="toc-l2 has-cur" data-target="toc-p1-s1" role="button" tabindex="0"><span class="toc-caret">▾</span>线性代数<span class="toc-l1-count">9</span></div><div class="toc-group toc-sub open" id="toc-p1-s1" style="--acc:#e67e22;--acc-12:rgba(230,126,34,.12);--acc-22:rgba(230,126,34,.22);--acc-35:rgba(230,126,34,.35)"><div class="toc-group-inner"><a class="toc-l3" href="chapter-50.html" title="第1章 行列式（8题）"><span class="toc-num">1</span><span class="toc-name">行列式</span><span class="toc-qc">8</span></a><a class="toc-l3" href="chapter-51.html" title="第2章 余子式和代数余子式的计算（3题）"><span class="toc-num">2</span><span class="toc-name">余子式和代数余子式的计算</span><span class="toc-qc">3</span></a><a class="toc-l3" href="chapter-52.html" title="第3章 矩阵运算（12题）"><span class="toc-num">3</span><span class="toc-name">矩阵运算</span><span class="toc-qc">12</span></a><a class="toc-l3" href="chapter-53.html" title="第4章 矩阵的秩（5题）"><span class="toc-num">4</span><span class="toc-name">矩阵的秩</span><span class="toc-qc">5</span></a><a class="toc-l3" href="chapter-54.html" title="第5章 线性方程组（10题）"><span class="toc-num">5</span><span class="toc-name">线性方程组</span><span class="toc-qc">10</span></a><a class="toc-l3" href="chapter-55.html" title="第6章 向量组（9题）"><span class="toc-num">6</span><span class="toc-name">向量组</span><span class="toc-qc">9</span></a><a class="toc-l3 cur" href="chapter-56.html" aria-current="page" title="第7章 特征值与特征向量（9题）"><span class="toc-num">7</span><span class="toc-name">特征值与特征向量</span><span class="toc-qc">9</span></a><div class="toc-qs"><span class="toc-qs-label">本章题目</span><div class="toc-qs-grid"><a class="nav-no" href="#q1">1</a><a class="nav-no" href="#q2">2</a><a class="nav-no" href="#q3">3</a><a class="nav-no" href="#q4">4</a><a class="nav-no" href="#q5">5</a><a class="nav-no" href="#q6">6</a><a class="nav-no" href="#q7">7</a><a class="nav-no" href="#q8">8</a><a class="nav-no" href="#q9">9</a></div></div><a class="toc-l3" href="chapter-57.html" title="第8章 相似理论（22题）"><span class="toc-num">8</span><span class="toc-name">相似理论</span><span class="toc-qc">22</span></a><a class="toc-l3" href="chapter-58.html" title="第9章 二次型（24题）"><span class="toc-num">9</span><span class="toc-name">二次型</span><span class="toc-qc">24</span></a></div></div><div class="toc-l2 closed" data-target="toc-p1-s2" role="button" tabindex="0"><span class="toc-caret">▾</span>概率论与数理统计<span class="toc-l1-count">9</span></div><div class="toc-group toc-sub" id="toc-p1-s2" style="--acc:#e67e22;--acc-12:rgba(230,126,34,.12);--acc-22:rgba(230,126,34,.22);--acc-35:rgba(230,126,34,.35)"><div class="toc-group-inner"><a class="toc-l3" href="chapter-59.html" title="第1章 随机事件和概率（5题）"><span class="toc-num">1</span><span class="toc-name">随机事件和概率</span><span class="toc-qc">5</span></a><a class="toc-l3" href="chapter-60.html" title="第2章 一维随机变量及其分布（4题）"><span class="toc-num">2</span><span class="toc-name">一维随机变量及其分布</span><span class="toc-qc">4</span></a><a class="toc-l3" href="chapter-61.html" title="第3章 一维随机变量函数的分布（4题）"><span class="toc-num">3</span><span class="toc-name">一维随机变量函数的分布</span><span class="toc-qc">4</span></a><a class="toc-l3" href="chapter-62.html" title="第4章 多维随机变量及其分布（6题）"><span class="toc-num">4</span><span class="toc-name">多维随机变量及其分布</span><span class="toc-qc">6</span></a><a class="toc-l3" href="chapter-63.html" title="第5章 多维随机变量函数的分布（11题）"><span class="toc-num">5</span><span class="toc-name">多维随机变量函数的分布</span><span class="toc-qc">11</span></a><a class="toc-l3" href="chapter-64.html" title="第6章 数字特征（22题）"><span class="toc-num">6</span><span class="toc-name">数字特征</span><span class="toc-qc">22</span></a><a class="toc-l3" href="chapter-65.html" title="第7章 大数定律与中心极限定理（3题）"><span class="toc-num">7</span><span class="toc-name">大数定律与中心极限定理</span><span class="toc-qc">3</span></a><a class="toc-l3" href="chapter-66.html" title="第8章 统计量及其分布（7题）"><span class="toc-num">8</span><span class="toc-name">统计量及其分布</span><span class="toc-qc">7</span></a><a class="toc-l3" href="chapter-67.html" title="第9章 参数估计与假设检验（28题）"><span class="toc-num">9</span><span class="toc-name">参数估计与假设检验</span><span class="toc-qc">28</span></a></div></div></div></div><div class="toc-l1 closed" data-target="toc-p2" style="--acc:#8e44ad;--acc-12:rgba(142,68,173,.12);--acc-22:rgba(142,68,173,.22);--acc-35:rgba(142,68,173,.35)" role="button" tabindex="0"><span class="toc-caret">▾</span><span class="toc-part-icon">🧩</span><span class="toc-l1-name">综合篇</span><span class="toc-l1-count">4</span></div><div class="toc-group" id="toc-p2" style="--acc:#8e44ad;--acc-12:rgba(142,68,173,.12);--acc-22:rgba(142,68,173,.22);--acc-35:rgba(142,68,173,.35)"><div class="toc-group-inner"><a class="toc-l3" href="chapter-68.html" title="测试卷一（22题）"><span class="toc-num">一</span><span class="toc-name">测试卷</span><span class="toc-qc">22</span></a><a class="toc-l3" href="chapter-69.html" title="测试卷二（22题）"><span class="toc-num">二</span><span class="toc-name">测试卷</span><span class="toc-qc">22</span></a><a class="toc-l3" href="chapter-70.html" title="测试卷三（22题）"><span class="toc-num">三</span><span class="toc-name">测试卷</span><span class="toc-qc">22</span></a><a class="toc-l3" href="chapter-71.html" title="测试卷四（22题）"><span class="toc-num">四</span><span class="toc-name">测试卷</span><span class="toc-qc">22</span></a></div></div></nav>
+  </aside>
+  <main class="content" id="content">
+
+<article class="question" id="q1" data-no="1">
+  <header class="q-head">
+    <span class="q-no">1</span>
+    <span class="q-kind">选择题</span>
+    <span class="star-group">
+      <button class="star-btn wrong-btn" data-cid="56" data-no="1" data-type="wrong" title="收录进错题库">✗</button>
+      <button class="star-btn good-btn" data-cid="56" data-no="1" data-type="good" title="收录进好题库">★</button>
+    </span>
+    <button class="done-btn" data-cid="56" data-no="1" title="标记本题已做">已做</button>
+  </header>
+  <div class="q-stem">设 $A$ 为 3 阶矩阵，$P$ 为 3 阶可逆矩阵，且 $P^{-1}AP = \begin{bmatrix} 1 &amp; 0 &amp; 0 \\ 0 &amp; 1 &amp; 0 \\ 0 &amp; 0 &amp; 2 \end{bmatrix}$. 若 $P = [\alpha_1, \alpha_2, \alpha_3]$，$Q = [\alpha_1 + \alpha_2, \alpha_2, \alpha_3]$，则 $Q^{-1}AQ = ($　　$)$.<div class="options"><span class="opt"><b class="opt-key">(A)</b><span class="opt-val">$\begin{bmatrix} 1 &amp; 0 &amp; 0 \\ 0 &amp; 2 &amp; 0 \\ 0 &amp; 0 &amp; 1 \end{bmatrix}$</span></span><span class="opt"><b class="opt-key">(B)</b><span class="opt-val">$\begin{bmatrix} 1 &amp; 0 &amp; 0 \\ 0 &amp; 1 &amp; 0 \\ 0 &amp; 0 &amp; 2 \end{bmatrix}$</span></span><span class="opt"><b class="opt-key">(C)</b><span class="opt-val">$\begin{bmatrix} 2 &amp; 0 &amp; 0 \\ 0 &amp; 1 &amp; 0 \\ 0 &amp; 0 &amp; 2 \end{bmatrix}$</span></span><span class="opt"><b class="opt-key">(D)</b><span class="opt-val">$\begin{bmatrix} 2 &amp; 0 &amp; 0 \\ 0 &amp; 2 &amp; 0 \\ 0 &amp; 0 &amp; 1 \end{bmatrix}$</span></span></div></div>
+  <div class="divider" aria-hidden="true"></div>
+  <section class="analysis" data-open="true">
+    <button class="fold-btn" aria-expanded="true">【解析】<span class="fold-text">收起解析</span></button>
+    <div class="analysis-wrap"><div class="analysis-inner"><div class="analysis-body">由 $P^{-1}AP=\begin{bmatrix}1&amp;0&amp;0\\0&amp;1&amp;0\\0&amp;0&amp;2\end{bmatrix}$，知矩阵 $A$ 可相似对角化，因而其相似变换矩阵 $P$ 的列向量 $\alpha_1$，$\alpha_2$，$\alpha_3$ 分别是 $A$ 的属于特征值 $\lambda_1=1$，$\lambda_2=1$，$\lambda_3=2$ 的特征向量. 由于 $\lambda_1=\lambda_2=1$ 是 $A$ 的二重特征值，因而 $\alpha_1+\alpha_2$ 仍是 $A$ 的属于特征值 1 的特征向量，即 $A(\alpha_1+\alpha_2)=\alpha_1+\alpha_2$，从而有
+$$Q^{-1}AQ=[\alpha_1+\alpha_2,\alpha_2,\alpha_3]^{-1}A[\alpha_1+\alpha_2,\alpha_2,\alpha_3]=\begin{bmatrix}1&amp;0&amp;0\\0&amp;1&amp;0\\0&amp;0&amp;2\end{bmatrix}.$$
+应选(B).</div><div class="answer-line"><span class="answer-label">最终答案</span><span class="answer-body">(B)</span></div></div></div>
+  </section>
+</article>
+<article class="question" id="q2" data-no="2">
+  <header class="q-head">
+    <span class="q-no">2</span>
+    <span class="q-kind">选择题</span>
+    <span class="star-group">
+      <button class="star-btn wrong-btn" data-cid="56" data-no="2" data-type="wrong" title="收录进错题库">✗</button>
+      <button class="star-btn good-btn" data-cid="56" data-no="2" data-type="good" title="收录进好题库">★</button>
+    </span>
+    <button class="done-btn" data-cid="56" data-no="2" title="标记本题已做">已做</button>
+  </header>
+  <div class="q-stem">设矩阵 $A = \begin{bmatrix} 1 &amp; -2 &amp; 2 \\ a &amp; 4 &amp; b \\ -3 &amp; -6 &amp; 8 \end{bmatrix}$ 有三个线性无关的特征向量，$\lambda = 2$ 是 $A$ 的二重特征值，则（　　）.<div class="options"><span class="opt"><b class="opt-key">(A)</b><span class="opt-val">$a = 1, b = -2$</span></span><span class="opt"><b class="opt-key">(B)</b><span class="opt-val">$a = -1, b = 2$</span></span><span class="opt"><b class="opt-key">(C)</b><span class="opt-val">$a = 2, b = -1$</span></span><span class="opt"><b class="opt-key">(D)</b><span class="opt-val">$a = -2, b = 1$</span></span></div></div>
+  <div class="divider" aria-hidden="true"></div>
+  <section class="analysis" data-open="true">
+    <button class="fold-btn" aria-expanded="true">【解析】<span class="fold-text">收起解析</span></button>
+    <div class="analysis-wrap"><div class="analysis-inner"><div class="analysis-body">因为 $A$ 有三个线性无关的特征向量，所以 $A$ 可相似于对角矩阵，对应于特征值 $\lambda=2$ 有两个线性无关的特征向量，因此 $r(2E-A)=3-2=1$. 利用初等行变换，得
+$$2E-A=\begin{bmatrix}1&amp;2&amp;-2\\-a&amp;-2&amp;-b\\3&amp;6&amp;-6\end{bmatrix}\to\begin{bmatrix}1&amp;2&amp;-2\\0&amp;2a-2&amp;-2a-b\\0&amp;0&amp;0\end{bmatrix},$$
+所以 $2a-2=0$ 且 $-2a-b=0$，解得 $a=1$，$b=-2$. 应选(A).</div><div class="answer-line"><span class="answer-label">最终答案</span><span class="answer-body">(A)</span></div></div></div>
+  </section>
+</article>
+<article class="question" id="q3" data-no="3">
+  <header class="q-head">
+    <span class="q-no">3</span>
+    <span class="q-kind">选择题</span>
+    <span class="star-group">
+      <button class="star-btn wrong-btn" data-cid="56" data-no="3" data-type="wrong" title="收录进错题库">✗</button>
+      <button class="star-btn good-btn" data-cid="56" data-no="3" data-type="good" title="收录进好题库">★</button>
+    </span>
+    <button class="done-btn" data-cid="56" data-no="3" title="标记本题已做">已做</button>
+  </header>
+  <div class="q-stem">设 $A$ 是 3 阶矩阵，有特征值 $\lambda_1 = 0, \lambda_2 = 1, \lambda_3 = -1$，对应的特征向量分别是 $\xi_1, \xi_2, \xi_3$，以下 $k, k_1, k_2$ 为任意常数，则非齐次线性方程组 $Ax = \xi_2 + \xi_3$ 的通解是（　　）.<div class="options"><span class="opt"><b class="opt-key">(A)</b><span class="opt-val">$k_1\xi_1 + k_2\xi_2 + \xi_3$</span></span><span class="opt"><b class="opt-key">(B)</b><span class="opt-val">$k_1\xi_1 + k_2\xi_3 + \xi_2$</span></span><span class="opt"><b class="opt-key">(C)</b><span class="opt-val">$k\xi_1 - \xi_2 + \xi_3$</span></span><span class="opt"><b class="opt-key">(D)</b><span class="opt-val">$k\xi_1 + \xi_2 - \xi_3$</span></span></div></div>
+  <div class="divider" aria-hidden="true"></div>
+  <section class="analysis" data-open="true">
+    <button class="fold-btn" aria-expanded="true">【解析】<span class="fold-text">收起解析</span></button>
+    <div class="analysis-wrap"><div class="analysis-inner"><div class="analysis-body">由题设条件知 $A\xi_1=0\xi_1=0$，$A\xi_2=\xi_2$，$A\xi_3=-\xi_3$，因为 $A$ 有三个不同的特征值，故
+$$A\sim\begin{bmatrix}0&amp;0&amp;0\\0&amp;1&amp;0\\0&amp;0&amp;-1\end{bmatrix},$$
+则 $r(A)=2$，方程组 $Ax=\xi_2+\xi_3$ 的通解结构形式为
+$$k\xi+\eta,$$
+其中 $\xi$ 是对应的齐次方程组的解，$\eta$ 是非齐次方程组的一个特解. 由题设条件，$Ax=0$ 有解 $\xi_1$，$Ax=\xi_2$ 有解 $\xi_2$，$Ax=-\xi_3$ 有解 $\xi_3$，故可取 $\xi=\xi_1$，$\eta=\xi_2-\xi_3$.
+故 $Ax=\xi_2+\xi_3$ 的通解为 $k\xi_1+\xi_2-\xi_3$，其中 $k$ 为任意常数. 应选(D).</div><div class="answer-line"><span class="answer-label">最终答案</span><span class="answer-body">(D)</span></div></div></div>
+  </section>
+</article>
+<article class="question" id="q4" data-no="4">
+  <header class="q-head">
+    <span class="q-no">4</span>
+    <span class="q-kind">选择题</span>
+    <span class="star-group">
+      <button class="star-btn wrong-btn" data-cid="56" data-no="4" data-type="wrong" title="收录进错题库">✗</button>
+      <button class="star-btn good-btn" data-cid="56" data-no="4" data-type="good" title="收录进好题库">★</button>
+    </span>
+    <button class="done-btn" data-cid="56" data-no="4" title="标记本题已做">已做</button>
+  </header>
+  <div class="q-stem">设 $A$ 是 3 阶矩阵，$Ax = 0$ 有通解 $k_1\xi_1 + k_2\xi_2$（$k_1, k_2$ 为任意常数），$A\xi_3 = \xi_3$，则存在可逆矩阵 $P$，使得 $P^{-1}AP = \begin{bmatrix} 0 &amp; 0 &amp; 0 \\ 0 &amp; 0 &amp; 0 \\ 0 &amp; 0 &amp; 1 \end{bmatrix}$，其中 $P$ 是（　　）.<div class="options"><span class="opt"><b class="opt-key">(A)</b><span class="opt-val">$[\xi_1, \xi_2, \xi_1 + \xi_3]$</span></span><span class="opt"><b class="opt-key">(B)</b><span class="opt-val">$[\xi_2, \xi_3, \xi_1]$</span></span><span class="opt"><b class="opt-key">(C)</b><span class="opt-val">$[\xi_1 + \xi_2, -\xi_2, 2\xi_3]$</span></span><span class="opt"><b class="opt-key">(D)</b><span class="opt-val">$[\xi_1 + \xi_2, \xi_2 - \xi_3, \xi_3]$</span></span></div></div>
+  <div class="divider" aria-hidden="true"></div>
+  <section class="analysis" data-open="true">
+    <button class="fold-btn" aria-expanded="true">【解析】<span class="fold-text">收起解析</span></button>
+    <div class="analysis-wrap"><div class="analysis-inner"><div class="analysis-body">$\xi_1$，$\xi_2$ 是 $A$ 的对应于 $\lambda_1=\lambda_2=0$ 的线性无关的特征向量，$\xi_3$ 是 $A$ 的对应于 $\lambda_3=1$ 的特征向量，且注意下列性质：
+① 对 $A$ 的同一个特征值对应的特征向量，如 $\xi_1$，$\xi_2$ 是 $\lambda=0$ 对应的特征向量，则 $k_1\xi_1+k_2\xi_2$ 为非零向量时，仍是 $\lambda=0$ 对应的特征向量. 若 $\xi_3$ 是 $\lambda=1$ 对应的特征向量，则 $k\xi_3$ 仍是 $\lambda=1$ 对应的特征向量，$k$ 为任意非零常数.
+② 对不同特征值 $\lambda_1\neq\lambda_2$，则当 $k_1\neq 0$，$k_2\neq 0$ 时，$k_1\xi_1+k_2\xi_2$（$k_1\xi_2+k_2\xi_3$）不再是 $A$ 的特征向量.
+③$P$ 中的特征向量排列次序应与对角矩阵中 $\lambda$ 的排列次序一致.
+由上述三条知应选(C)，因(C) 中 $\xi_1+\xi_2$，$-\xi_2$ 仍是 $\lambda=0$ 的特征向量，$2\xi_3$ 仍是 $\lambda=1$ 的特征向量，且与对角矩阵中特征值的排列次序一致.
+(A) 中 $\xi_1+\xi_3$ 不是 $A$ 的特征向量，(B) 中 $\xi_3$，$\xi_1$ 对应的特征值的排列次序与题中不一致，(D) 中 $\xi_2-\xi_3$ 不是 $A$ 的特征向量，故都是错误的.</div><div class="answer-line"><span class="answer-label">最终答案</span><span class="answer-body">(C)</span></div></div></div>
+  </section>
+</article>
+<article class="question" id="q5" data-no="5">
+  <header class="q-head">
+    <span class="q-no">5</span>
+    <span class="q-kind">填空题</span>
+    <span class="star-group">
+      <button class="star-btn wrong-btn" data-cid="56" data-no="5" data-type="wrong" title="收录进错题库">✗</button>
+      <button class="star-btn good-btn" data-cid="56" data-no="5" data-type="good" title="收录进好题库">★</button>
+    </span>
+    <button class="done-btn" data-cid="56" data-no="5" title="标记本题已做">已做</button>
+  </header>
+  <div class="q-stem">设 3 阶矩阵 $A$ 的某一行元素全是 1，且 $A$ 有 3 个特征向量 $\xi_1 = \begin{bmatrix} 1 \\ 0 \\ -1 \end{bmatrix}, \xi_2 = \begin{bmatrix} 1 \\ 0 \\ 1 \end{bmatrix}, \xi_3 = \begin{bmatrix} 1 \\ -1 \\ 1 \end{bmatrix}$，则 $A$ 的迹 $\mathrm{tr}(A) =$ ______.</div>
+  <div class="divider" aria-hidden="true"></div>
+  <section class="analysis" data-open="true">
+    <button class="fold-btn" aria-expanded="true">【解析】<span class="fold-text">收起解析</span></button>
+    <div class="analysis-wrap"><div class="analysis-inner"><div class="analysis-body">不妨设 $A=\begin{bmatrix}1&amp;1&amp;1\\a_{21}&amp;a_{22}&amp;a_{23}\\a_{31}&amp;a_{32}&amp;a_{33}\end{bmatrix}$，则 $A\xi_1=\begin{bmatrix}1&amp;1&amp;1\\a_{21}&amp;a_{22}&amp;a_{23}\\a_{31}&amp;a_{32}&amp;a_{33}\end{bmatrix}\begin{bmatrix}1\\0\\-1\end{bmatrix}=\lambda_1\begin{bmatrix}1\\0\\-1\end{bmatrix}$，解得 $\lambda_1=0$，\n$A\xi_2=\begin{bmatrix}1&amp;1&amp;1\\a_{21}&amp;a_{22}&amp;a_{23}\\a_{31}&amp;a_{32}&amp;a_{33}\end{bmatrix}\begin{bmatrix}1\\0\\1\end{bmatrix}=\lambda_2\begin{bmatrix}1\\0\\1\end{bmatrix}$，解得 $\lambda_2=2$，$A\xi_3=\begin{bmatrix}1&amp;1&amp;1\\a_{21}&amp;a_{22}&amp;a_{23}\\a_{31}&amp;a_{32}&amp;a_{33}\end{bmatrix}\begin{bmatrix}1\\-1\\1\end{bmatrix}=\lambda_3\begin{bmatrix}1\\-1\\1\end{bmatrix}$，解得 $\lambda_3=1$，故 $\mathrm{tr}(A)=0+2+1=3$.</div><div class="answer-line"><span class="answer-label">最终答案</span><span class="answer-body">3</span></div></div></div>
+  </section>
+</article>
+<article class="question" id="q6" data-no="6">
+  <header class="q-head">
+    <span class="q-no">6</span>
+    <span class="q-kind">解答题</span>
+    <span class="star-group">
+      <button class="star-btn wrong-btn" data-cid="56" data-no="6" data-type="wrong" title="收录进错题库">✗</button>
+      <button class="star-btn good-btn" data-cid="56" data-no="6" data-type="good" title="收录进好题库">★</button>
+    </span>
+    <button class="done-btn" data-cid="56" data-no="6" title="标记本题已做">已做</button>
+  </header>
+  <div class="q-stem">设 3 阶矩阵 $P = [\alpha_1, \alpha_2, \alpha_3]$，其中 $\alpha_1, \alpha_2$ 分别是 3 阶矩阵 $A$ 对应于特征值 $-1$ 与 $1$ 的特征向量，且 $(A - E)\alpha_3 - \alpha_2 = 0$.\n（1）证明 $P$ 可逆；\n（2）计算 $P^{-1}A^{*}P$.</div>
+  <div class="divider" aria-hidden="true"></div>
+  <section class="analysis" data-open="true">
+    <button class="fold-btn" aria-expanded="true">【解析】<span class="fold-text">收起解析</span></button>
+    <div class="analysis-wrap"><div class="analysis-inner"><div class="analysis-body">(1) 由 $(A-E)\alpha_3-\alpha_2=0$ 可知 $A\alpha_3=\alpha_3+\alpha_2$.
+设存在数 $k_1$，$k_2$，$k_3$，使得
+$$k_1\alpha_1+k_2\alpha_2+k_3\alpha_3=0, \qquad ①$$
+在 ① 式两端左边乘 $A$，得
+$$k_1A\alpha_1+k_2A\alpha_2+k_3A\alpha_3=0,$$
+即
+$$-k_1\alpha_1+k_2\alpha_2+k_3\alpha_2+k_3\alpha_3=0,$$
+整理得
+$$-k_1\alpha_1+(k_2+k_3)\alpha_2+k_3\alpha_3=0, \qquad ②$$
+① $-$ ②，得
+$$2k_1\alpha_1-k_3\alpha_2=0.$$
+由 $\alpha_1$，$\alpha_2$ 线性无关知，$k_1=k_3=0$，代入 ① 式，有 $k_2\alpha_2=0$，因为 $\alpha_2\neq 0$，故 $k_2=0$，于是 $\alpha_1$，$\alpha_2$，$\alpha_3$ 线性无关，即 $P$ 可逆.
+(2) $$\begin{aligned}AP=A[\alpha_1,\alpha_2,\alpha_3]&amp;=[-\alpha_1,\alpha_2,\alpha_2+\alpha_3]\\&amp;=[\alpha_1,\alpha_2,\alpha_3]\begin{bmatrix}-1&amp;0&amp;0\\0&amp;1&amp;1\\0&amp;0&amp;1\end{bmatrix}\overset{\text{记}}{=}PB,\end{aligned}$$
+故 $P^{-1}AP=B$，$|A|=|B|=-1$，则
+$$P^{-1}A^*P=P^{-1}|A|A^{-1}P=-P^{-1}A^{-1}P=-(P^{-1}AP)^{-1}=-B^{-1}=\begin{bmatrix}1&amp;0&amp;0\\0&amp;-1&amp;1\\0&amp;0&amp;-1\end{bmatrix}.$$</div></div></div>
+  </section>
+</article>
+<article class="question" id="q7" data-no="7">
+  <header class="q-head">
+    <span class="q-no">7</span>
+    <span class="q-kind">填空题</span>
+    <span class="star-group">
+      <button class="star-btn wrong-btn" data-cid="56" data-no="7" data-type="wrong" title="收录进错题库">✗</button>
+      <button class="star-btn good-btn" data-cid="56" data-no="7" data-type="good" title="收录进好题库">★</button>
+    </span>
+    <button class="done-btn" data-cid="56" data-no="7" title="标记本题已做">已做</button>
+  </header>
+  <div class="q-stem">设向量组 $\alpha, A\alpha, A^2\alpha$ 线性无关，其中 $A$ 为 3 阶矩阵，$\alpha$ 为 3 维非零列向量，且 $A^3\alpha = 3A\alpha - 2A^2\alpha$，则 $A$ 的特征值为 ______.</div>
+  <div class="divider" aria-hidden="true"></div>
+  <section class="analysis" data-open="true">
+    <button class="fold-btn" aria-expanded="true">【解析】<span class="fold-text">收起解析</span></button>
+    <div class="analysis-wrap"><div class="analysis-inner"><div class="analysis-body">令 $P=[\alpha,A\alpha,A^2\alpha]$，因为 $\alpha$，$A\alpha$，$A^2\alpha$ 线性无关，所以 $P$ 可逆，且
+$$AP=[A\alpha,A^2\alpha,A^3\alpha]=[A\alpha,A^2\alpha,3A\alpha-2A^2\alpha]=[\alpha,A\alpha,A^2\alpha]\begin{bmatrix}0&amp;0&amp;0\\1&amp;0&amp;3\\0&amp;1&amp;-2\end{bmatrix}=PB,$$
+其中 $B=\begin{bmatrix}0&amp;0&amp;0\\1&amp;0&amp;3\\0&amp;1&amp;-2\end{bmatrix}$，则 $A=PBP^{-1}$，即 $A$ 与 $B$ 相似，从而 $A$，$B$ 有相同的特征值. 又
+$$|\lambda E-B|=\begin{vmatrix}\lambda&amp;0&amp;0\\-1&amp;\lambda&amp;-3\\0&amp;-1&amp;\lambda+2\end{vmatrix}=\lambda(\lambda-1)(\lambda+3)=0,$$
+知 $B$ 的特征值为 0，1，$-3$，故 $A$ 的特征值为 0，1，$-3$.</div><div class="answer-line"><span class="answer-label">最终答案</span><span class="answer-body">0，1，$-3$</span></div></div></div>
+  </section>
+</article>
+<article class="question" id="q8" data-no="8">
+  <header class="q-head">
+    <span class="q-no">8</span>
+    <span class="q-kind">选择题</span>
+    <span class="star-group">
+      <button class="star-btn wrong-btn" data-cid="56" data-no="8" data-type="wrong" title="收录进错题库">✗</button>
+      <button class="star-btn good-btn" data-cid="56" data-no="8" data-type="good" title="收录进好题库">★</button>
+    </span>
+    <button class="done-btn" data-cid="56" data-no="8" title="标记本题已做">已做</button>
+  </header>
+  <div class="q-stem">设 $A, B$ 均为 $n$ 阶矩阵，$|B| \neq 0$，$\alpha$ 为 $n$ 维非零列向量，则“$\alpha$ 是 $AB$ 的特征向量”是“$B\alpha$ 是 $BA$ 的特征向量”的（　　）.<div class="options"><span class="opt"><b class="opt-key">(A)</b><span class="opt-val">充分必要条件</span></span><span class="opt"><b class="opt-key">(B)</b><span class="opt-val">充分非必要条件</span></span><span class="opt"><b class="opt-key">(C)</b><span class="opt-val">必要非充分条件</span></span><span class="opt"><b class="opt-key">(D)</b><span class="opt-val">既非充分又非必要条件</span></span></div></div>
+  <div class="divider" aria-hidden="true"></div>
+  <section class="analysis" data-open="true">
+    <button class="fold-btn" aria-expanded="true">【解析】<span class="fold-text">收起解析</span></button>
+    <div class="analysis-wrap"><div class="analysis-inner"><div class="analysis-body">充分性. 若 $AB\alpha=\lambda\alpha$，则 $BAB\alpha=B\lambda\alpha=\lambda B\alpha$.
+由 $\alpha\neq 0$，$B$ 可逆，故 $B\alpha\neq 0$. 故 $B\alpha$ 是 $BA$ 的特征向量.
+必要性. 若 $BAB\alpha=\lambda B\alpha=B\lambda\alpha$，由 $B$ 可逆，有 $AB\alpha=\lambda\alpha$，故 $\alpha$ 是 $AB$ 的特征向量.</div><div class="answer-line"><span class="answer-label">最终答案</span><span class="answer-body">(A)</span></div></div></div>
+  </section>
+</article>
+<article class="question" id="q9" data-no="9">
+  <header class="q-head">
+    <span class="q-no">9</span>
+    <span class="q-kind">解答题</span>
+    <span class="star-group">
+      <button class="star-btn wrong-btn" data-cid="56" data-no="9" data-type="wrong" title="收录进错题库">✗</button>
+      <button class="star-btn good-btn" data-cid="56" data-no="9" data-type="good" title="收录进好题库">★</button>
+    </span>
+    <button class="done-btn" data-cid="56" data-no="9" title="标记本题已做">已做</button>
+  </header>
+  <div class="q-stem">设 $\begin{bmatrix} x_n \\ y_n \end{bmatrix} = \begin{bmatrix} 1 &amp; 2 \\ 4 &amp; 3 \end{bmatrix} \begin{bmatrix} x_{n-1} \\ y_{n-1} \end{bmatrix}$.
+（1）当 $\begin{cases} x_0 = 1, \\ y_0 = 2 \end{cases}$ 时，求 $x_{100}, y_{100}$；
+（2）当 $\begin{cases} x_0 = 1, \\ y_0 = 1 \end{cases}$ 时，求 $x_{100}$.</div>
+  <div class="divider" aria-hidden="true"></div>
+  <section class="analysis" data-open="true">
+    <button class="fold-btn" aria-expanded="true">【解析】<span class="fold-text">收起解析</span></button>
+    <div class="analysis-wrap"><div class="analysis-inner"><div class="analysis-body">【分析】由递推关系得
+$$\begin{bmatrix}x_n\\y_n\end{bmatrix}=\begin{bmatrix}1&amp;2\\4&amp;3\end{bmatrix}\begin{bmatrix}x_{n-1}\\y_{n-1}\end{bmatrix}=\begin{bmatrix}1&amp;2\\4&amp;3\end{bmatrix}^2\begin{bmatrix}x_{n-2}\\y_{n-2}\end{bmatrix}=\cdots=\begin{bmatrix}1&amp;2\\4&amp;3\end{bmatrix}^n\begin{bmatrix}x_0\\y_0\end{bmatrix},$$
+即
+$$\begin{bmatrix}x_{100}\\y_{100}\end{bmatrix}=\begin{bmatrix}1&amp;2\\4&amp;3\end{bmatrix}^{100}\begin{bmatrix}x_0\\y_0\end{bmatrix}.$$
+【解析】设 $A=\begin{bmatrix}1&amp;2\\4&amp;3\end{bmatrix}$，则
+$$|\lambda E-A|=\begin{vmatrix}\lambda-1&amp;-2\\-4&amp;\lambda-3\end{vmatrix}=\lambda^2-4\lambda+3-8=(\lambda-5)(\lambda+1)=0,$$
+得 $\lambda_1=5$，$\lambda_2=-1$.
+当 $\lambda_1=5$ 时，由 $(\lambda_1E-A)x=\begin{bmatrix}4&amp;-2\\-4&amp;2\end{bmatrix}\begin{bmatrix}x_1\\x_2\end{bmatrix}=0$，得 $\xi_1=\begin{bmatrix}1\\2\end{bmatrix}$；
+当 $\lambda_2=-1$ 时，由 $(\lambda_2E-A)x=\begin{bmatrix}-2&amp;-2\\-4&amp;-4\end{bmatrix}\begin{bmatrix}x_1\\x_2\end{bmatrix}=0$，得 $\xi_2=\begin{bmatrix}1\\-1\end{bmatrix}$.
+(1) 当 $\begin{cases}x_0=1,\\y_0=2\end{cases}$ 时，记 $\eta_0=\begin{bmatrix}1\\2\end{bmatrix}$，且 $\eta_0=\xi_1$，则
+$$\eta_{100}=\begin{bmatrix}x_{100}\\y_{100}\end{bmatrix}=A^{100}\eta_0=A^{100}\xi_1=\lambda_1^{100}\xi_1=5^{100}\begin{bmatrix}1\\2\end{bmatrix},$$
+故 $x_{100}=5^{100}$，$y_{100}=2\times 5^{100}$.
+(2) 当 $\begin{cases}x_0=1,\\y_0=1\end{cases}$ 时，记 $\eta_0=\begin{bmatrix}1\\1\end{bmatrix}$，将 $\eta_0$ 用 $\xi_1$，$\xi_2$ 线性表示，得
+$$\begin{aligned}\eta_0=\begin{bmatrix}1\\1\end{bmatrix}&amp;=\frac{1}{3}\left(\begin{bmatrix}1\\-1\end{bmatrix}+2\begin{bmatrix}1\\2\end{bmatrix}\right)=\frac{1}{3}(\xi_2+2\xi_1),\\\eta_{100}=\begin{bmatrix}x_{100}\\y_{100}\end{bmatrix}&amp;=A^{100}\begin{bmatrix}x_0\\y_0\end{bmatrix}=A^{100}\frac{1}{3}(\xi_2+2\xi_1)\\&amp;=\frac{1}{3}(-1)^{100}\begin{bmatrix}1\\-1\end{bmatrix}+\frac{2}{3}\times 5^{100}\begin{bmatrix}1\\2\end{bmatrix}\\&amp;=\begin{bmatrix}\dfrac{1}{3}+\dfrac{2}{3}\times 5^{100}\\[2mm]-\dfrac{1}{3}+\dfrac{4}{3}\times 5^{100}\end{bmatrix}.\end{aligned}$$
+故
+$$x_{100}=\frac{1}{3}+\frac{2}{3}\times 5^{100}.$$
+【注】不必直接求出 $A^{100}$，利用 $A^n\xi=\lambda^n\xi$ 的关系可简化计算.</div></div></div>
+  </section>
+</article>
+    <div class="chapter-footer">
+      <a class="chapter-link" href="chapter-55.html">上一章：第6章 向量组</a>
+      <a class="chapter-link" href="chapter-57.html">下一章：第8章 相似理论</a>
+    </div>
+    <button id="to-top" title="回到顶部">↑</button>
+  </main>
+</div>
+<script>window.CHAPTER_META = {"cid": 56, "total": 9, "lazy": false};</script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script defer src="../assets/script.js?v6"></script>
+</body>
+</html>

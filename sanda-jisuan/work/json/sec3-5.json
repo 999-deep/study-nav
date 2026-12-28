@@ -1,0 +1,151 @@
+{
+  "section": "3.5",
+  "chapter": 3,
+  "title": "三角函数的积分",
+  "problems": [
+    {
+      "id": "3.5-基础-1",
+      "part": "基础篇",
+      "no": "1",
+      "stem": "$$\\int \\frac{dx}{3+\\sin^{2}x}$$",
+      "book_page": 165,
+      "scan_page": 171,
+      "solution": "$$\\int \\frac{dx}{3+\\sin^{2}x}=\\int \\frac{dx}{4\\sin^{2}x+3\\cos^{2}x}=\\frac{1}{2}\\int \\frac{d(2\\tan x)}{4\\tan^{2}x+3}=\\frac{1}{2\\sqrt{3}}\\arctan \\frac{2\\tan x}{\\sqrt{3}}+C.$$",
+      "answer": "$\\frac{1}{2\\sqrt{3}}\\arctan \\frac{2\\tan x}{\\sqrt{3}}+C$",
+      "image_region": null,
+      "flag": null
+    },
+    {
+      "id": "3.5-基础-2",
+      "part": "基础篇",
+      "no": "2",
+      "stem": "$$\\int \\frac{dx}{3+\\cos x}$$",
+      "book_page": 165,
+      "scan_page": 171,
+      "solution": "$$\\int \\frac{dx}{3+\\cos x}=\\int \\frac{dx}{2+2\\cos^{2}\\frac{x}{2}}=\\frac{1}{2}\\int \\frac{dx}{\\sin^{2}\\frac{x}{2}+2\\cos^{2}\\frac{x}{2}}=\\int \\frac{d\\tan \\frac{x}{2}}{\\tan^{2}\\frac{x}{2}+2}=\\frac{1}{\\sqrt{2}}\\arctan \\frac{\\tan \\frac{x}{2}}{\\sqrt{2}}+C.$$",
+      "answer": "$\\frac{1}{\\sqrt{2}}\\arctan \\frac{\\tan \\frac{x}{2}}{\\sqrt{2}}+C$",
+      "image_region": null,
+      "flag": null
+    },
+    {
+      "id": "3.5-基础-3",
+      "part": "基础篇",
+      "no": "3",
+      "stem": "$$\\int \\frac{dx}{1+\\sin x+\\cos x}$$",
+      "book_page": 165,
+      "scan_page": 171,
+      "solution": "$$\\int \\frac{dx}{1+\\sin x+\\cos x}\\xrightarrow{u=\\tan \\frac{x}{2}}\\int \\frac{\\frac{2}{1+u^{2}}du}{1+\\frac{2u}{1+u^{2}}+\\frac{1-u^{2}}{1+u^{2}}}=\\int \\frac{\\frac{2}{1+u^{2}}du}{\\frac{1+u^{2}+2u+1-u^{2}}{1+u^{2}}}=\\int \\frac{2}{2+2u}du=\\ln \\left| 1+\\tan \\frac{x}{2}\\right|+C.$$",
+      "answer": "$\\ln \\left| 1+\\tan \\frac{x}{2}\\right|+C$",
+      "image_region": null,
+      "flag": null
+    },
+    {
+      "id": "3.5-基础-4",
+      "part": "基础篇",
+      "no": "4",
+      "stem": "$$\\int \\sqrt{1-x^{2}}\\arcsin x\\,dx$$",
+      "book_page": 165,
+      "scan_page": 171,
+      "solution": "$$\\int \\sqrt{1-x^{2}}\\arcsin x\\,dx\\xrightarrow{x=\\sin t,\\ dx=\\cos t\\,dt}\\int \\cos t\\cdot t\\cdot \\cos t\\,dt=\\int t\\cos^{2}t\\,dt=\\frac{1}{2}\\int t(1+\\cos 2t)\\,dt$$ $$=\\frac{1}{2}\\left[ \\frac{1}{2}t^{2}+\\frac{1}{2}\\left( t\\sin 2t+\\frac{1}{2}\\cos 2t\\right) \\right]+C$$ $$=\\frac{1}{2}\\left\\{ \\frac{1}{2}\\arcsin^{2}x+\\frac{1}{2}\\left[ \\arcsin x\\cdot 2x\\cdot \\sqrt{1-x^{2}}+\\frac{1}{2}(1-2x^{2})\\right] \\right\\}+C$$ $$=\\frac{1}{4}\\arcsin^{2}x+\\frac{1}{4}\\left( 2x\\cdot \\arcsin x\\cdot \\sqrt{1-x^{2}}+\\frac{1}{2}-x^{2}\\right)+C.$$",
+      "answer": "$\\frac{1}{4}\\arcsin^{2}x+\\frac{1}{4}\\left( 2x\\cdot \\arcsin x\\cdot \\sqrt{1-x^{2}}+\\frac{1}{2}-x^{2}\\right)+C$",
+      "image_region": null,
+      "flag": null
+    },
+    {
+      "id": "3.5-基础-5",
+      "part": "基础篇",
+      "no": "5",
+      "stem": "$$\\int \\frac{\\arccos x}{\\sqrt{(1-x^{2})^{3}}}\\,dx$$",
+      "book_page": 165,
+      "scan_page": 171,
+      "solution": "$$\\int \\frac{\\arccos x}{\\sqrt{(1-x^{2})^{3}}}\\,dx\\xrightarrow{x=\\cos t,\\ dx=-\\sin t\\,dt}\\int \\frac{t}{\\sin^{3}t}(-\\sin t)\\,dt=-\\int t\\csc^{2}t\\,dt=\\int t\\,d(\\cot t)$$ $$=t\\cot t-\\int \\cot t\\,dt=t\\cot t-\\ln \\left| \\sin t\\right|+C=\\arccos x\\cdot \\frac{x}{\\sqrt{1-x^{2}}}-\\ln \\sqrt{1-x^{2}}+C.$$",
+      "answer": "$\\arccos x\\cdot \\frac{x}{\\sqrt{1-x^{2}}}-\\ln \\sqrt{1-x^{2}}+C$",
+      "image_region": null,
+      "flag": null
+    },
+    {
+      "id": "3.5-基础-6",
+      "part": "基础篇",
+      "no": "6",
+      "stem": "$$\\int \\frac{x\\arccos x}{\\sqrt{1-x^{2}}}\\,dx$$",
+      "book_page": 165,
+      "scan_page": 171,
+      "solution": "$$\\int \\frac{x\\arccos x}{\\sqrt{1-x^{2}}}\\,dx\\xrightarrow{x=\\cos t,\\ dx=-\\sin t\\,dt}\\int \\frac{\\cos t\\cdot t}{\\sin t}(-\\sin t)\\,dt=-\\int t\\cos t\\,dt=-t\\sin t-\\cos t+C=-\\arccos x\\cdot \\sqrt{1-x^{2}}-x+C.$$",
+      "answer": "$-\\arccos x\\cdot \\sqrt{1-x^{2}}-x+C$",
+      "image_region": null,
+      "flag": null
+    },
+    {
+      "id": "3.5-基础-7",
+      "part": "基础篇",
+      "no": "7",
+      "stem": "$$\\int \\frac{\\arcsin x}{x^{2}}\\cdot \\frac{1+x^{2}}{\\sqrt{1-x^{2}}}\\,dx$$",
+      "book_page": 165,
+      "scan_page": 171,
+      "solution": "$$\\int \\frac{\\arcsin x}{x^{2}}\\cdot \\frac{1+x^{2}}{\\sqrt{1-x^{2}}}\\,dx=\\int \\left( \\frac{\\arcsin x}{x^{2}\\sqrt{1-x^{2}}}+\\frac{\\arcsin x}{\\sqrt{1-x^{2}}}\\right) dx=\\int \\frac{\\arcsin x}{x^{2}\\sqrt{1-x^{2}}}\\,dx+\\frac{1}{2}(\\arcsin x)^{2}.$$ 下面单独计算 $\\int \\frac{\\arcsin x}{x^{2}\\sqrt{1-x^{2}}}\\,dx$： $$\\int \\frac{\\arcsin x}{x^{2}\\sqrt{1-x^{2}}}\\,dx\\xrightarrow{x=\\sin t,\\ dx=\\cos t\\,dt}\\int \\frac{t}{\\sin^{2}t\\cdot \\cos t}\\cdot \\cos t\\,dt=-\\int t\\,d(\\cot t)=-t\\cot t+\\int \\cot t\\,dt$$ $$=-t\\cot t+\\ln \\left| \\sin t\\right|+C=-\\arcsin x\\cdot \\frac{\\sqrt{1-x^{2}}}{x}+\\ln \\left| x\\right|+C.$$ 故原积分 $$=-\\arcsin x\\cdot \\frac{\\sqrt{1-x^{2}}}{x}+\\ln \\left| x\\right|+\\frac{1}{2}(\\arcsin x)^{2}+C.$$",
+      "answer": "$-\\arcsin x\\cdot \\frac{\\sqrt{1-x^{2}}}{x}+\\ln \\left| x\\right|+\\frac{1}{2}(\\arcsin x)^{2}+C$",
+      "image_region": null,
+      "flag": null
+    },
+    {
+      "id": "3.5-基础-8",
+      "part": "基础篇",
+      "no": "8",
+      "stem": "$$\\int \\frac{x^{3}\\arccos x}{\\sqrt{1-x^{2}}}\\,dx$$",
+      "book_page": 165,
+      "scan_page": 171,
+      "solution": "$$\\int \\frac{x^{3}\\arccos x}{\\sqrt{1-x^{2}}}\\,dx\\xrightarrow{x=\\cos t,\\ dx=-\\sin t\\,dt}\\int \\frac{\\cos^{3}t\\cdot t}{\\sin t}(-\\sin t)\\,dt=-\\int t\\cos^{3}t\\,dt=-\\int t\\,d\\left( \\sin t-\\frac{1}{3}\\sin^{3}t\\right)$$ $$=-t\\left( \\sin t-\\frac{1}{3}\\sin^{3}t\\right)+\\int \\left( \\sin t-\\frac{1}{3}\\sin^{3}t\\right) dt$$ $$=-t\\left( \\sin t-\\frac{1}{3}\\sin^{3}t\\right)-\\cos t+\\frac{1}{3}\\left( \\cos t-\\frac{1}{3}\\cos^{3}t\\right)+C$$ $$=-\\arccos x\\left[ \\sqrt{1-x^{2}}-\\frac{1}{3}\\sqrt{(1-x^{2})^{3}}\\right]-x+\\frac{1}{3}\\left( x-\\frac{1}{3}x^{3}\\right)+C$$ $$=\\arccos x\\left[ \\frac{1}{3}\\sqrt{(1-x^{2})^{3}}-\\sqrt{1-x^{2}}\\right]-\\frac{2}{3}x-\\frac{1}{9}x^{3}+C.$$",
+      "answer": "$\\arccos x\\left[ \\frac{1}{3}\\sqrt{(1-x^{2})^{3}}-\\sqrt{1-x^{2}}\\right]-\\frac{2}{3}x-\\frac{1}{9}x^{3}+C$",
+      "image_region": null,
+      "flag": null
+    },
+    {
+      "id": "3.5-真题-1987",
+      "part": "真题自测",
+      "no": "1987",
+      "stem": "$$\\int \\frac{1}{a^{2}\\sin^{2}x+b^{2}\\cos^{2}x}\\,dx\\quad (a,b\\neq 0)$$",
+      "book_page": 166,
+      "scan_page": 172,
+      "solution": "$$\\int \\frac{1}{a^{2}\\sin^{2}x+b^{2}\\cos^{2}x}\\,dx=\\frac{1}{a}\\int \\frac{d(a\\tan x)}{a^{2}\\tan^{2}x+b^{2}}=\\frac{1}{ab}\\arctan \\frac{a\\tan x}{b}+C.$$",
+      "answer": "$\\frac{1}{ab}\\arctan \\frac{a\\tan x}{b}+C$",
+      "image_region": null,
+      "flag": null
+    },
+    {
+      "id": "3.5-真题-1993",
+      "part": "真题自测",
+      "no": "1993",
+      "stem": "$$\\int \\frac{\\tan x}{\\sqrt{\\cos x}}\\,dx$$",
+      "book_page": 166,
+      "scan_page": 172,
+      "solution": "$$\\int \\frac{\\tan x}{\\sqrt{\\cos x}}\\,dx=\\int \\frac{\\sin x}{\\cos^{\\frac{3}{2}}x}\\,dx=-\\int \\frac{d\\cos x}{\\cos^{\\frac{3}{2}}x}=\\frac{2}{\\sqrt{\\cos x}}+C.$$",
+      "answer": "$\\frac{2}{\\sqrt{\\cos x}}+C$",
+      "image_region": null,
+      "flag": null
+    },
+    {
+      "id": "3.5-真题-1994",
+      "part": "真题自测",
+      "no": "1994",
+      "stem": "$$\\int \\frac{dx}{\\sin 2x+2\\sin x}$$",
+      "book_page": 166,
+      "scan_page": 172,
+      "solution": "$$\\int \\frac{dx}{\\sin 2x+2\\sin x}=\\int \\frac{dx}{2\\sin x\\cos x+2\\sin x}=\\frac{1}{2}\\int \\frac{dx}{\\sin x(\\cos x+1)}=\\frac{1}{2}\\int \\frac{dx}{2\\sin \\frac{x}{2}\\cos \\frac{x}{2}\\cdot 2\\cos^{2}\\frac{x}{2}}=\\frac{1}{8}\\int \\frac{dx}{\\sin \\frac{x}{2}\\cos^{3}\\frac{x}{2}}$$ $$=\\frac{1}{8}\\left( \\int \\frac{\\sin \\frac{x}{2}}{\\cos^{3}\\frac{x}{2}}\\,dx+\\int \\frac{dx}{\\sin \\frac{x}{2}\\cos \\frac{x}{2}}\\right)$$ $$=\\frac{1}{8}\\left( -2\\int \\frac{d\\cos \\frac{x}{2}}{\\cos^{3}\\frac{x}{2}}+2\\int \\frac{1}{\\sin x}\\,dx\\right)$$ $$=\\frac{1}{8}\\left( \\frac{1}{\\cos^{2}\\frac{x}{2}}+2\\ln \\left| \\csc x-\\cot x\\right| \\right)+C.$$",
+      "answer": "$\\frac{1}{8}\\left( \\frac{1}{\\cos^{2}\\frac{x}{2}}+2\\ln \\left| \\csc x-\\cot x\\right| \\right)+C$",
+      "image_region": null,
+      "flag": null
+    },
+    {
+      "id": "3.5-真题-1998",
+      "part": "真题自测",
+      "no": "1998",
+      "stem": "$$\\int \\frac{\\ln \\sin x}{\\sin^{2}x}\\,dx$$",
+      "book_page": 166,
+      "scan_page": 172,
+      "solution": "$$\\int \\frac{\\ln \\sin x}{\\sin^{2}x}\\,dx=-\\int \\ln \\sin x\\,d(\\cot x)=-\\ln \\sin x\\cdot \\cot x+\\int \\cot^{2}x\\,dx=-\\ln \\sin x\\cdot \\cot x-\\cot x-x+C.$$",
+      "answer": "$-\\ln \\sin x\\cdot \\cot x-\\cot x-x+C$",
+      "image_region": null,
+      "flag": null
+    }
+  ]
+}

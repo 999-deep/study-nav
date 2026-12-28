@@ -1,0 +1,79 @@
+{
+  "section": "3.6",
+  "chapter": 3,
+  "title": "与递推有关的一组积分",
+  "problems": [
+    {
+      "id": "3.6-1",
+      "part": null,
+      "no": "1",
+      "stem": "$I_{n}=\\int \\sin^{n}x\\,dx$.",
+      "book_page": 167,
+      "scan_page": 173,
+      "solution": "$I_{n}=\\int \\sin^{n}x\\,dx=-\\int \\sin^{n-1}x\\,\\mathrm{d}\\cos x=-\\sin^{n-1}x\\cdot\\cos x+(n-1)\\int \\cos^{2}x\\sin^{n-2}x\\,dx=-\\sin^{n-1}x\\cdot\\cos x+(n-1)\\int(1-\\sin^{2}x)\\sin^{n-2}x\\,dx=-\\sin^{n-1}x\\cdot\\cos x+(n-1)\\left(\\int \\sin^{n-2}x\\,dx-I_{n}\\right)$，故 $I_{n}=-\\frac{1}{n}\\sin^{n-1}x\\cdot\\cos x+\\frac{n-1}{n}I_{n-2}$.",
+      "answer": "$I_{n}=-\\frac{1}{n}\\sin^{n-1}x\\cdot\\cos x+\\frac{n-1}{n}I_{n-2}$",
+      "image_region": null,
+      "flag": null
+    },
+    {
+      "id": "3.6-2",
+      "part": null,
+      "no": "2",
+      "stem": "$I_{n}=\\int \\cos^{n}x\\,dx$.",
+      "book_page": 167,
+      "scan_page": 173,
+      "solution": "$I_{n}=\\int \\cos^{n}x\\,dx=\\int \\cos^{n-1}x\\,\\mathrm{d}\\sin x=\\sin x\\cdot\\cos^{n-1}x+(n-1)\\int \\sin^{2}x\\cos^{n-2}x\\,dx=\\sin x\\cdot\\cos^{n-1}x+(n-1)\\int(1-\\cos^{2}x)\\cos^{n-2}x\\,dx$，故 $I_{n}=\\frac{1}{n}\\sin x\\cdot\\cos^{n-1}x+\\frac{n-1}{n}I_{n-2}$.",
+      "answer": "$I_{n}=\\frac{1}{n}\\sin x\\cdot\\cos^{n-1}x+\\frac{n-1}{n}I_{n-2}$",
+      "image_region": null,
+      "flag": null
+    },
+    {
+      "id": "3.6-3",
+      "part": null,
+      "no": "3",
+      "stem": "$I_{n}=\\int \\tan^{n}x\\,dx$.",
+      "book_page": 167,
+      "scan_page": 173,
+      "solution": "$I_{n}=\\int \\tan^{n}x\\,dx=\\int(\\sec^{2}x-1)\\tan^{n-2}x\\,dx=\\frac{1}{n-1}\\tan^{n-1}x-I_{n-2}$.",
+      "answer": "$I_{n}=\\frac{1}{n-1}\\tan^{n-1}x-I_{n-2}$",
+      "image_region": null,
+      "flag": null
+    },
+    {
+      "id": "3.6-4",
+      "part": null,
+      "no": "4",
+      "stem": "$I_{n}=\\int \\csc^{n}x\\,dx$.",
+      "book_page": 167,
+      "scan_page": 173,
+      "solution": "$I_{n}=\\int \\csc^{n}x\\,dx=-\\int \\csc^{n-2}x\\,\\mathrm{d}\\cot x=-\\csc^{n-2}x\\cot x-(n-2)\\int \\cot^{2}x\\csc^{n-2}x\\,dx=-\\csc^{n-2}x\\cot x-(n-2)\\int(\\csc^{2}x-1)\\csc^{n-2}x\\,dx$，故 $I_{n}=-\\frac{1}{n-1}\\csc^{n-2}x\\cot x+\\frac{n-2}{n-1}I_{n-2}$.",
+      "answer": "$I_{n}=-\\frac{1}{n-1}\\csc^{n-2}x\\cot x+\\frac{n-2}{n-1}I_{n-2}$",
+      "image_region": null,
+      "flag": null
+    },
+    {
+      "id": "3.6-5",
+      "part": null,
+      "no": "5",
+      "stem": "$I_{n}=\\int \\sec^{n}x\\,dx$.",
+      "book_page": 167,
+      "scan_page": 173,
+      "solution": "$I_{n}=\\int \\sec^{n}x\\,dx=\\int \\sec^{n-2}x\\,\\mathrm{d}\\tan x=\\tan x\\cdot\\sec^{n-2}x-(n-2)\\int \\tan^{2}x\\sec^{n-2}x\\,dx=\\tan x\\cdot\\sec^{n-2}x-(n-2)\\int(\\sec^{2}x-1)\\sec^{n-2}x\\,dx$，故 $I_{n}=\\frac{1}{n-1}\\tan x\\cdot\\sec^{n-2}x+\\frac{n-2}{n-1}I_{n-2}$.",
+      "answer": "$I_{n}=\\frac{1}{n-1}\\tan x\\cdot\\sec^{n-2}x+\\frac{n-2}{n-1}I_{n-2}$",
+      "image_region": null,
+      "flag": null
+    },
+    {
+      "id": "3.6-6",
+      "part": null,
+      "no": "6",
+      "stem": "$I_{n}=\\int \\frac{1}{x^{n}\\sqrt{1+x^{2}}}\\,dx$.",
+      "book_page": 167,
+      "scan_page": 173,
+      "solution": "$I_{n}=\\int \\frac{1}{x^{n}\\sqrt{1+x^{2}}}\\,dx=\\int \\frac{x}{x^{n+1}\\sqrt{1+x^{2}}}\\,dx=\\int \\frac{1}{x^{n+1}}\\,\\mathrm{d}\\sqrt{1+x^{2}}=\\frac{\\sqrt{1+x^{2}}}{x^{n+1}}+(n+1)\\int \\frac{\\sqrt{1+x^{2}}}{x^{n+2}}\\,dx=\\frac{\\sqrt{1+x^{2}}}{x^{n+1}}+(n+1)\\int \\frac{1+x^{2}}{x^{n+2}\\sqrt{1+x^{2}}}\\,dx=\\frac{\\sqrt{1+x^{2}}}{x^{n+1}}+(n+1)\\left(\\int \\frac{1}{x^{n+2}\\sqrt{1+x^{2}}}\\,dx+\\int \\frac{1}{x^{n}\\sqrt{1+x^{2}}}\\,dx\\right)=\\frac{\\sqrt{1+x^{2}}}{x^{n+1}}+(n+1)(I_{n+2}+I_{n})$，故 $I_{n}=-\\frac{1}{n}\\cdot\\frac{\\sqrt{1+x^{2}}}{x^{n+1}}-\\frac{n+1}{n}I_{n+2}$. 进一步整理：$I_{n+2}=-\\frac{1}{n+1}\\cdot\\frac{\\sqrt{1+x^{2}}}{x^{n+1}}-\\frac{n}{n+1}I_{n}$，即 $I_{n}=-\\frac{1}{n-1}\\cdot\\frac{\\sqrt{1+x^{2}}}{x^{n-1}}-\\frac{n-2}{n-1}I_{n-2}$.",
+      "answer": "$I_{n}=-\\frac{1}{n}\\cdot\\frac{\\sqrt{1+x^{2}}}{x^{n+1}}-\\frac{n+1}{n}I_{n+2}$；进一步整理：$I_{n}=-\\frac{1}{n-1}\\cdot\\frac{\\sqrt{1+x^{2}}}{x^{n-1}}-\\frac{n-2}{n-1}I_{n-2}$",
+      "image_region": null,
+      "flag": null
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>单词查询 · 考研英语长难句</title>
+<meta name="description" content="全站 166 句生词速查，支持中英文模糊搜索，可跳转到词语出现的每个句子。">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<div class="container">
+<p class="crumb"><a href="index.html">首页</a> / <b>单词查询</b></p>
+<header class="site-head">
+<h1><span class="badge badge-tool">单词查询</span></h1>
+<p class="sub">汇总两本书全部生词 · 支持英文与中文释义模糊搜索</p>
+</header>
+<div class="search-wrap">
+  <input id="q" type="search" autocomplete="off" autocapitalize="off" spellcheck="false"
+         placeholder="输入单词或中文释义，如 decrease / 衰退 / inexorable">
+  <button type="button" id="clear" class="btn btn-sm" aria-label="清空">清空</button>
+</div>
+<p class="search-meta" id="meta"></p>
+<div class="results" id="results"></div>
+<script src="assets/words-index.js"></script>
+<script src="assets/words.js"></script>
+<footer class="site-foot">
+<p>句子内容整理自公开讲义，仅供个人学习交流使用 · 学习进度保存在本机浏览器 localStorage</p>
+</footer>
+</div>
+<script src="assets/app.js"></script>
+</body>
+</html>

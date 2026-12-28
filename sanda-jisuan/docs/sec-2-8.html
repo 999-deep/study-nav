@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>§2.8 高阶导数 · 考研数学三大计算 · 自学站</title>
+<link rel="stylesheet" href="assets/katex/katex.min.css">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="data:,">
+</head>
+<body>
+<header class="top"><div class="wrap"><h1>考研数学三大计算 · 自学站</h1><p>杨超《考研数学三大计算》题目 / 过程解析 / 答案 三段式自学</p></div></header>
+<nav class="crumbs wrap"><a href="index.html">← 目录</a></nav>
+<div class="wrap">
+<h2 class="ch">第2章 · 求导数 §2.8 高阶导数</h2>
+<p class="meta">共 12 题 · 先自做，再展开解析与答案 · 勾选"完成"记录进度</p>
+<div class="btns"><button id="btn-expand">全部展开</button><button id="btn-collapse">全部收起</button></div>
+<div class="part-h" data-sec="2.8" data-total="6"><h3>基础篇</h3><span class="cnt done-label"></span><div class="bar"><i style="width:0%"></i></div><span class="cnt">共 6 题</span></div><article class="problem" id="q0" data-id="2.8-基础-1" data-sec="2.8">
+<div class="p-head">
+<span class="p-no">基础篇 第 1 题</span>
+<div class="stem">设函数 $y = \frac{1}{2x+3}$，则 $y^{(n)}(0) =$ ________.</div>
+<label class="done-wrap"><input type="checkbox" class="done-cb">完成</label>
+</div>
+
+<details><summary>查看过程解析</summary><div class="sol">方法一：归纳法. $y = (2x+3)^{-1}$，$y' = -1 \cdot (2x+3)^{-2} \cdot 2$，$y'' = -1 \cdot (-2)(2x+3)^{-3} \cdot 2^2$，……，$y^{(n)} = (-1)^n \cdot n! \cdot (2x+3)^{-(n+1)} \cdot 2^n$，所以 $y^{(n)}(0) = \frac{1}{3}(-1)^n n!\left(\frac{2}{3}\right)^n$. 方法二：由 $\left(\frac{1}{ax+b}\right)^{(n)} = \frac{(-1)^n a^n n!}{(ax+b)^{n+1}}$，得 $y^{(n)}(0) = \frac{1}{3}(-1)^n n!\left(\frac{2}{3}\right)^n$.</div></details>
+<details><summary>查看答案</summary><div class="sol">$y^{(n)}(0) = \frac{1}{3}(-1)^n n!\left(\frac{2}{3}\right)^n$</div></details>
+</article><article class="problem" id="q1" data-id="2.8-基础-2" data-sec="2.8">
+<div class="p-head">
+<span class="p-no">基础篇 第 2 题</span>
+<div class="stem">设 $y = \frac{x}{1-x^2}$，求 $y^{(n)}$.</div>
+<label class="done-wrap"><input type="checkbox" class="done-cb">完成</label>
+</div>
+
+<details><summary>查看过程解析</summary><div class="sol">$y = \frac{1}{2}\left(\frac{1}{1-x} - \frac{1}{1+x}\right)$，所以 $y^{(n)} = \frac{1}{2}\left[\frac{n!}{(1-x)^{n+1}} - \frac{(-1)^n n!}{(1+x)^{n+1}}\right]$.</div></details>
+<details><summary>查看答案</summary><div class="sol">$y^{(n)} = \frac{1}{2}\left[\frac{n!}{(1-x)^{n+1}} - \frac{(-1)^n n!}{(1+x)^{n+1}}\right]$</div></details>
+</article><article class="problem" id="q2" data-id="2.8-基础-3" data-sec="2.8">
+<div class="p-head">
+<span class="p-no">基础篇 第 3 题</span>
+<div class="stem">设 $y = \frac{4x^2-1}{x^2-1}$，求 $y^{(n)}$.</div>
+<label class="done-wrap"><input type="checkbox" class="done-cb">完成</label>
+</div>
+
+<details><summary>查看过程解析</summary><div class="sol">$y = 4 + \frac{3}{2}\left(\frac{1}{x-1} - \frac{1}{x+1}\right)$，所以 $y^{(n)} = \frac{3}{2} \cdot (-1)^n n!\left[\frac{1}{(x-1)^{n+1}} - \frac{1}{(x+1)^{n+1}}\right]$.</div></details>
+<details><summary>查看答案</summary><div class="sol">$y^{(n)} = \frac{3}{2} \cdot (-1)^n n!\left[\frac{1}{(x-1)^{n+1}} - \frac{1}{(x+1)^{n+1}}\right]$</div></details>
+</article><article class="problem" id="q3" data-id="2.8-基础-4" data-sec="2.8">
+<div class="p-head">
+<span class="p-no">基础篇 第 4 题</span>
+<div class="stem">设 $f(x) = \sin^4 x + \cos^4 x$，求 $f^{(n)}(x)$.</div>
+<label class="done-wrap"><input type="checkbox" class="done-cb">完成</label>
+</div>
+
+<details><summary>查看过程解析</summary><div class="sol">$f'(x) = 4\sin^3 x \cdot \cos x - 4\cos^3 x \cdot \sin x = 4\sin x \cos x(\sin^2 x - \cos^2 x) = 2\sin 2x(-\cos 2x) = -\sin 4x$. 由公式得 $f^{(n)}(x) = 4^{n-1} \cdot \cos\left(4x + \frac{n\pi}{2}\right)$.</div></details>
+<details><summary>查看答案</summary><div class="sol">$f^{(n)}(x) = 4^{n-1} \cdot \cos\left(4x + \frac{n\pi}{2}\right)$</div></details>
+</article><article class="problem" id="q4" data-id="2.8-基础-5" data-sec="2.8">
+<div class="p-head">
+<span class="p-no">基础篇 第 5 题</span>
+<div class="stem">设 $y = x^3 \sin x$，求 $y^{(10)}(0)$.</div>
+<label class="done-wrap"><input type="checkbox" class="done-cb">完成</label>
+</div>
+
+<details><summary>查看过程解析</summary><div class="sol">方法一：应用莱布尼茨公式，并注意到幂函数 $x^n$ 在 $x = 0$ 处为 0，于是 $y^{(10)}(0) = \mathrm{C}_{10}^3 (x^3)''' (\sin x)^7 \Big|_{x=0} = \frac{10 \times 9 \times 8}{3!} \times 3! \sin\left(x + \frac{7\pi}{2}\right) \Big|_{x=0} = -720$. 方法二：泰勒公式. 当 $x = 0$ 时，$y = x^3 \sin x = x^3\left[x - \frac{1}{3!}x^3 + \frac{1}{5!}x^5 - \frac{1}{7!}x^7 + o(x^8)\right] = x^4 - \frac{1}{3!}x^6 + \frac{1}{5!}x^8 - \frac{1}{7!}x^{10} + o(x^{11})$ ①. 又由于当 $x = 0$ 时，$f(x)$ 的麦克劳林公式为 $f(x) = f(0) + f'(0)x + \frac{f''(0)}{2!}x^2 + \cdots + \frac{f^{(10)}(0)}{10!}x^{10} + \cdots$ ②. 由 ① $=$ ② 知 $\frac{y^{(10)}(0)}{10!} = -\frac{1}{7!}$，故 $y^{(10)}(0) = -720$. 补充：考生可用该方法求 $y^{(8)}(0)$，$y^{(7)}(0)$.</div></details>
+<details><summary>查看答案</summary><div class="sol">$y^{(10)}(0) = -720$</div></details>
+</article><article class="problem" id="q5" data-id="2.8-基础-6" data-sec="2.8">
+<div class="p-head">
+<span class="p-no">基础篇 第 6 题</span>
+<div class="stem">若 $y = \arctan x$，求 $y^{(n)}(0)$.</div>
+<label class="done-wrap"><input type="checkbox" class="done-cb">完成</label>
+</div>
+
+<details><summary>查看过程解析</summary><div class="sol">当 $x = 0$ 时，$y = \arctan x = x - \frac{1}{3}x^3 + \frac{1}{5}x^5 + \cdots = \sum_{k=0}^{\infty} \frac{(-1)^k x^{2k+1}}{2k+1}$ ①. 又由于 $f(x) = f(0) + f'(0)x + \cdots + \frac{f^{(n)}(0)}{n!}x^n + \cdots$ ②. 由 ① $=$ ② 知 $y^{(n)}(0) = \begin{cases} (-1)^k (2k)!, &amp; n = 2k+1, \\ 0, &amp; n = 2k \end{cases} \ (k = 0, 1, \cdots)$.</div></details>
+<details><summary>查看答案</summary><div class="sol">$y^{(n)}(0) = \begin{cases} (-1)^k (2k)!, &amp; n = 2k+1, \\ 0, &amp; n = 2k \end{cases} \ (k = 0, 1, \cdots)$</div></details>
+</article><div class="part-h" data-sec="2.8" data-total="6"><h3>强化篇</h3><span class="cnt done-label"></span><div class="bar"><i style="width:0%"></i></div><span class="cnt">共 6 题</span></div><article class="problem" id="q0" data-id="2.8-强化-1" data-sec="2.8">
+<div class="p-head">
+<span class="p-no">强化篇 第 1 题</span>
+<div class="stem">$y = e^x \cos x$，求 $y^{(n)}$.</div>
+<label class="done-wrap"><input type="checkbox" class="done-cb">完成</label>
+</div>
+
+<details><summary>查看过程解析</summary><div class="sol">$y' = e^x \cos x + e^x \cos\left(x + \frac{\pi}{2}\right) = e^x\left[\cos x + \cos\left(x + \frac{\pi}{2}\right)\right] = \sqrt{2}\, e^x \cos\left(x + \frac{\pi}{4}\right)$，$y'' = \sqrt{2}\, e^x\left[\cos\left(x + \frac{\pi}{4}\right) + \cos\left(x + \frac{2}{4}\pi\right)\right] = (\sqrt{2})^2 e^x \cos\left(x + \frac{2}{4}\pi\right)$，……，$y^{(n)} = 2^{\frac{n}{2}} e^x \cos\left(x + \frac{n}{4}\pi\right)$.</div></details>
+<details><summary>查看答案</summary><div class="sol">$y^{(n)} = 2^{\frac{n}{2}} e^x \cos\left(x + \frac{n}{4}\pi\right)$</div></details>
+</article><article class="problem" id="q1" data-id="2.8-强化-2" data-sec="2.8">
+<div class="p-head">
+<span class="p-no">强化篇 第 2 题</span>
+<div class="stem">设 $y = \frac{x^3-1}{x^2-2x-3}$，求 $y^{(n)}$.</div>
+<label class="done-wrap"><input type="checkbox" class="done-cb">完成</label>
+</div>
+
+<details><summary>查看过程解析</summary><div class="sol">$y = \frac{x^3-1}{x^2-2x-3} = \frac{(x^3+1)-2}{(x-3)(x+1)} = \frac{(x+1)(x^2-x+1)}{(x-3)(x+1)} - \frac{2}{(x-3)(x+1)} = \frac{x(x-3)+2x+1}{x-3} - \frac{1}{2}\left(\frac{1}{x-3} - \frac{1}{x+1}\right) = x + 2 + \frac{7}{x-3} - \frac{1}{2}\left(\frac{1}{x-3} - \frac{1}{x+1}\right)$，故 $y^{(n)} = \frac{1}{2} \cdot (-1)^n \cdot n!\left[\frac{13}{(x-3)^{n+1}} + \frac{1}{(x+1)^{n+1}}\right]$.</div></details>
+<details><summary>查看答案</summary><div class="sol">$y^{(n)} = \frac{1}{2} \cdot (-1)^n \cdot n!\left[\frac{13}{(x-3)^{n+1}} + \frac{1}{(x+1)^{n+1}}\right]$</div></details>
+</article><article class="problem" id="q2" data-id="2.8-强化-3" data-sec="2.8">
+<div class="p-head">
+<span class="p-no">强化篇 第 3 题</span>
+<div class="stem">设 $y = \frac{x^4}{1+x^3}$，求 $y^{(n)}(0)$.</div>
+<label class="done-wrap"><input type="checkbox" class="done-cb">完成</label>
+</div>
+
+<details><summary>查看过程解析</summary><div class="sol">利用泰勒公式，有 $f(x) = \frac{x^4}{1+x^3} = f(0) + f'(0)x + \cdots + \frac{f^{(n)}(0)}{n!}x^n + \cdots = x^4 \sum_{n=0}^{\infty} (-1)^n (x^3)^n = x^4 \sum_{n=0}^{\infty} (-1)^n x^{3n} = \sum_{n=0}^{\infty} (-1)^n x^{3n+4}$，故 $y^{(3n+4)}(0) = (3n+4)! \cdot (-1)^n$.</div></details>
+<details><summary>查看答案</summary><div class="sol">$y^{(3n+4)}(0) = (3n+4)! \cdot (-1)^n$</div></details>
+</article><article class="problem" id="q3" data-id="2.8-强化-4" data-sec="2.8">
+<div class="p-head">
+<span class="p-no">强化篇 第 4 题</span>
+<div class="stem">设 $y = \begin{cases} \frac{\sin x}{x}, &amp; x \neq 0, \\ 1, &amp; x = 0, \end{cases}$ 求 $y^{(n)}(0)$.</div>
+<label class="done-wrap"><input type="checkbox" class="done-cb">完成</label>
+</div>
+
+<details><summary>查看过程解析</summary><div class="sol">由泰勒公式知 $f(x) = \frac{\sin x}{x} = \frac{1}{x}\left[x - \frac{x^3}{3!} + \cdots + \frac{(-1)^n x^{2n+1}}{(2n+1)!} + \cdots\right] = 1 - \frac{x^2}{3!} + \cdots + \frac{(-1)^n x^{2n}}{(2n+1)!} + \cdots$ ①. 又 $f(x) = f(0) + f'(0)x + \cdots + \frac{f^{(n)}(0)}{n!}x^n + \cdots$ ②. 由 ① $=$ ② 得 $f^{(n)}(0) = \begin{cases} 0, &amp; n = 2k-1, \\ \frac{(-1)^k}{2k+1}, &amp; n = 2k. \end{cases}$</div></details>
+<details><summary>查看答案</summary><div class="sol">$f^{(n)}(0) = \begin{cases} 0, &amp; n = 2k-1, \\ \frac{(-1)^k}{2k+1}, &amp; n = 2k \end{cases}$</div></details>
+</article><article class="problem" id="q4" data-id="2.8-强化-5" data-sec="2.8">
+<div class="p-head">
+<span class="p-no">强化篇 第 5 题</span>
+<div class="stem">设 $y = x^2 \ln(1+x)$，求 $y^{(n)}(0)$.</div>
+<label class="done-wrap"><input type="checkbox" class="done-cb">完成</label>
+</div>
+
+<details><summary>查看过程解析</summary><div class="sol">由泰勒公式知 $f(x) = x^2 \ln(1+x) = x^2\left[x - \frac{x^2}{2} + \frac{x^3}{3} + \cdots + (-1)^{n-1} \frac{x^{n-2}}{n-2} + o(x^{n-2})\right] = x^3 - \frac{x^4}{2} + \frac{x^5}{3} + \cdots + (-1)^{n-1} \frac{x^n}{n-2} + o(x^n)$ ①. 又 $f(x) = f(0) + f'(0)x + \cdots + \frac{f^{(n)}(0)}{n!}x^n + \cdots$ ②. 由 ① $=$ ② 得 $f^{(n)}(0) = \frac{(-1)^{n-1} \cdot n!}{n-2}$.</div></details>
+<details><summary>查看答案</summary><div class="sol">$f^{(n)}(0) = \frac{(-1)^{n-1} \cdot n!}{n-2}$</div></details>
+</article><article class="problem" id="q5" data-id="2.8-强化-6" data-sec="2.8">
+<div class="p-head">
+<span class="p-no">强化篇 第 6 题</span>
+<div class="stem">设函数 $f(x) = \arctan x - \frac{x}{1+ax^2}$，且 $f'''(0) = 1$，则 $a =$ ________.</div>
+<label class="done-wrap"><input type="checkbox" class="done-cb">完成</label>
+</div>
+
+<details><summary>查看过程解析</summary><div class="sol">$f(x) = \arctan x - \frac{x}{1+ax^2} = \left(x - \frac{x^3}{3} + \cdots\right) - x(1 - ax^2 + \cdots) = \left(a - \frac{1}{3}\right)x^3 + \cdots$ ①. 又 $f(x) = f(0) + f'(0)x + \cdots + \frac{f'''(0)}{3!}x^3 + \cdots$ ②. 由 ① $=$ ② 得 $a - \frac{1}{3} = \frac{f'''(0)}{3!} = \frac{1}{6}$，故 $a = \frac{1}{2}$.</div></details>
+<details><summary>查看答案</summary><div class="sol">$a = \frac{1}{2}$</div></details>
+</article>
+<div class="pager"><a href="sec-2-7.html">← 上一节 §2.7</a><a href="sec-3-1.html">下一节 §3.1 →</a></div>
+<p class="tiny" style="margin-top:18px">内容转录自杨超《考研数学三大计算》及配套参考答案，仅供个人学习使用。</p>
+</div>
+<script defer src="assets/katex/katex.min.js"></script>
+<script defer src="assets/katex/auto-render.min.js"></script>
+<script defer src="app.js"></script>
+<script defer src="math.js"></script>
+</body>
+</html>

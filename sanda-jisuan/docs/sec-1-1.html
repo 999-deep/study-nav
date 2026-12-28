@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>§1.1 求极限的入门 · 考研数学三大计算 · 自学站</title>
+<link rel="stylesheet" href="assets/katex/katex.min.css">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="data:,">
+</head>
+<body>
+<header class="top"><div class="wrap"><h1>考研数学三大计算 · 自学站</h1><p>杨超《考研数学三大计算》题目 / 过程解析 / 答案 三段式自学</p></div></header>
+<nav class="crumbs wrap"><a href="index.html">← 目录</a></nav>
+<div class="wrap">
+<h2 class="ch">第1章 · 求极限 §1.1 求极限的入门</h2>
+<p class="meta">共 41 题 · 先自做，再展开解析与答案 · 勾选"完成"记录进度</p>
+<div class="btns"><button id="btn-expand">全部展开</button><button id="btn-collapse">全部收起</button></div>
+<div class="part-h" data-sec="1.1" data-total="21"><h3>基础篇</h3><span class="cnt done-label"></span><div class="bar"><i style="width:0%"></i></div><span class="cnt">共 21 题</span></div><article class="problem" id="q0" data-id="1.1-基础-1" data-sec="1.1">
+<div class="p-head">
+<span class="p-no">基础篇 第 1 题</span>
+<div class="stem">$$\lim_{x \to 0} \frac{x^2-1}{2x^2-x-1}.$$</div>
+<label class="done-wrap"><input type="checkbox" class="done-cb">完成</label>
+</div>
+
+<details><summary>查看过程解析</summary><div class="sol">$$\lim_{x \to 0} \frac{x^2-1}{2x^2-x-1} = \lim_{x \to 0} \frac{(x+1)(x-1)}{(2x+1)(x-1)} = \lim_{x \to 0} \frac{x+1}{2x+1} = 1.$$</div></details>
+<details><summary>查看答案</summary><div class="sol">$1$</div></details>
+</article><article class="problem" id="q1" data-id="1.1-基础-2" data-sec="1.1">
+<div class="p-head">
+<span class="p-no">基础篇 第 2 题</span>
+<div class="stem">$$\lim_{x \to \infty} \frac{1}{2^x}.$$</div>
+<label class="done-wrap"><input type="checkbox" class="done-cb">完成</label>
+</div>
+
+<details><summary>查看过程解析</summary><div class="sol">$$\lim_{x \to +\infty} \frac{1}{2^x} = 0, \quad \lim_{x \to -\infty} \frac{1}{2^x} = +\infty,$$故原极限不存在。</div></details>
+<details><summary>查看答案</summary><div class="sol">不存在</div></details>
+</article><article class="problem" id="q2" data-id="1.1-基础-3" data-sec="1.1">
+<div class="p-head">
+<span class="p-no">基础篇 第 3 题</span>
+<div class="stem">$$\lim_{n \to \infty} (-1)^n \frac{1}{n}.$$</div>
+<label class="done-wrap"><input type="checkbox" class="done-cb">完成</label>
+</div>
+<div class="flag"><b>转录备注</b>：补全</div>
+<details><summary>查看过程解析</summary><div class="sol">【补全】$\left|(-1)^n \frac{1}{n}\right| = \frac{1}{n} \to 0$（无穷小 $\frac{1}{n}$ 乘有界量 $(-1)^n$ 仍为无穷小），故 $$\lim_{n \to \infty} (-1)^n \frac{1}{n} = 0.$$ 原书注：本书中 $n$ 指自然数，以下不一一指出。</div></details>
+<details><summary>查看答案</summary><div class="sol">$0$</div></details>
+</article><article class="problem" id="q3" data-id="1.1-基础-4" data-sec="1.1">
+<div class="p-head">
+<span class="p-no">基础篇 第 4 题</span>
+<div class="stem">$$\lim_{n \to \infty} \frac{3n+7}{2n+1}.$$</div>
+<label class="done-wrap"><input type="checkbox" class="done-cb">完成</label>
+</div>
+<div class="flag"><b>转录备注</b>：补全</div>
+<details><summary>查看过程解析</summary><div class="sol">【补全】分子分母同除以 $n$：$$\lim_{n \to \infty} \frac{3n+7}{2n+1} = \lim_{n \to \infty} \frac{3+\frac{7}{n}}{2+\frac{1}{n}} = \frac{3}{2}.$$</div></details>
+<details><summary>查看答案</summary><div class="sol">$\frac{3}{2}$</div></details>
+</article><article class="problem" id="q4" data-id="1.1-基础-5" data-sec="1.1">
+<div class="p-head">
+<span class="p-no">基础篇 第 5 题</span>
+<div class="stem">$$\lim_{x \to 0^+} \frac{|x|}{x}.$$</div>
+<label class="done-wrap"><input type="checkbox" class="done-cb">完成</label>
+</div>
+
+<details><summary>查看过程解析</summary><div class="sol">$$\lim_{x \to 0^+} \frac{|x|}{x} = \lim_{x \to 0^+} \frac{x}{x} = 1.$$</div></details>
+<details><summary>查看答案</summary><div class="sol">$1$</div></details>
+</article><article class="problem" id="q5" data-id="1.1-基础-6" data-sec="1.1">
+<div class="p-head">
+<span class="p-no">基础篇 第 6 题</span>
+<div class="stem">$$\lim_{x \to \infty} e^{\left(\frac{1}{x}\right)^2}.$$</div>
+<label class="done-wrap"><input type="checkbox" class="done-cb">完成</label>
+</div>
+<div class="flag"><b>转录备注</b>：补全</div>
+<details><summary>查看过程解析</summary><div class="sol">【补全】当 $x \to \infty$ 时，$\left(\frac{1}{x}\right)^2 \to 0$，由 $e^u$ 在 $u=0$ 处连续，得 $$\lim_{x \to \infty} e^{\left(\frac{1}{x}\right)^2} = e^0 = 1.$$</div></details>
+<details><summary>查看答案</summary><div class="sol">$1$</div></details>
+</article><article class="problem" id="q6" data-id="1.1-基础-7" data-sec="1.1">
+<div class="p-head">
+<span class="p-no">基础篇 第 7 题</span>
+<div class="stem">$$\lim_{x \to \infty} \frac{\sin x}{x}.$$</div>
+<label class="done-wrap"><input type="checkbox" class="done-cb">完成</label>
+</div>
+
+<details><summary>查看过程解析</summary><div class="sol">$$\lim_{x \to \infty} \frac{\sin x}{x} = \lim_{x \to \infty} \frac{1}{x} \cdot \sin x = 0$$（无穷小乘有界量仍为无穷小）。</div></details>
+<details><summary>查看答案</summary><div class="sol">$0$</div></details>
+</article><article class="problem" id="q7" data-id="1.1-基础-8" data-sec="1.1">
+<div class="p-head">
+<span class="p-no">基础篇 第 8 题</span>
+<div class="stem">$$\lim_{x \to \infty} \frac{x}{2x+1}.$$</div>
+<label class="done-wrap"><input type="checkbox" class="done-cb">完成</label>
+</div>
+
+<details><summary>查看过程解析</summary><div class="sol">$$\lim_{x \to \infty} \frac{x}{2x+1} = \lim_{x \to \infty} \frac{1}{2+\frac{1}{x}} = \frac{1}{2}.$$</div></details>
+<details><summary>查看答案</summary><div class="sol">$\frac{1}{2}$</div></details>
+</article><article class="problem" id="q8" data-id="1.1-基础-9" data-sec="1.1">
+<div class="p-head">
+<span class="p-no">基础篇 第 9 题</span>
+<div class="stem">$$\lim_{x \to +\infty} \frac{\sin x}{\sqrt{x}}.$$</div>
+<label class="done-wrap"><input type="checkbox" class="done-cb">完成</label>
+</div>
+
+<details><summary>查看过程解析</summary><div class="sol">$$\lim_{x \to +\infty} \frac{\sin x}{\sqrt{x}} = \lim_{x \to +\infty} \frac{1}{\sqrt{x}} \sin x = 0.$$</div></details>
+<details><summary>查看答案</summary><div class="sol">$0$</div></details>
+</article><article class="problem" id="q9" data-id="1.1-基础-10" data-sec="1.1">
+<div class="p-head">
+<span class="p-no">基础篇 第 10 题</span>
+<div class="stem">$$\lim_{x \to 1} \left( \sin \frac{x}{2}\pi + \cos x\pi \right).$$</div>
+<label class="done-wrap"><input type="checkbox" class="done-cb">完成</label>
+</div>
+
+<details><summary>查看过程解析</summary><div class="sol">$$\lim_{x \to 1} \left( \sin \frac{x}{2}\pi + \cos x\pi \right) = \sin \frac{\pi}{2} + \cos \pi = 1 - 1 = 0.$$</div></details>
+<details><summary>查看答案</summary><div class="sol">$0$</div></details>
+</article><article class="problem" id="q10" data-id="1.1-基础-11" data-sec="1.1">
+<div class="p-head">
+<span class="p-no">基础篇 第 11 题</span>
+<div class="stem">$$\lim_{x \to -1} \frac{x^3+1}{x+1}.$$</div>
+<label class="done-wrap"><input type="checkbox" class="done-cb">完成</label>
+</div>
+
+<details><summary>查看过程解析</summary><div class="sol">$$\lim_{x \to -1} \frac{x^3+1}{x+1} = \lim_{x \to -1} \frac{(x+1)(x^2-x+1)}{x+1} = 3.$$</div></details>
+<details><summary>查看答案</summary><div class="sol">$3$</div></details>
+</article><article class="problem" id="q11" data-id="1.1-基础-12" data-sec="1.1">
+<div class="p-head">
+<span class="p-no">基础篇 第 12 题</span>
+<div class="stem">$$\lim_{x \to -1} \frac{x-\sqrt{3+2x}}{x^2+1}.$$</div>
+<label class="done-wrap"><input type="checkbox" class="done-cb">完成</label>
+</div>
+
+<details><summary>查看过程解析</summary><div class="sol">$$\lim_{x \to -1} \frac{x-\sqrt{3+2x}}{x^2+1} = \frac{-1-1}{(-1)^2+1} = -1.$$</div></details>
+<details><summary>查看答案</summary><div class="sol">$-1$</div></details>
+</article><article class="problem" id="q12" data-id="1.1-基础-13" data-sec="1.1">
+<div class="p-head">
+<span class="p-no">基础篇 第 13 题</span>
+<div class="stem">$$\lim_{x \to +\infty} \frac{\sqrt{x}+1}{2x+3}.$$</div>
+<label class="done-wrap"><input type="checkbox" class="done-cb">完成</label>
+</div>
+<div class="flag"><b>转录备注</b>：不一致:答案册题干为 x→∞（教材为 x→+∞）；补全:答案册未给中间步骤</div>
+<details><summary>查看过程解析</summary><div class="sol">【补全】分子分母同除以 $x$：$$\lim_{x \to +\infty} \frac{\sqrt{x}+1}{2x+3} = \lim_{x \to +\infty} \frac{\frac{1}{\sqrt{x}}+\frac{1}{x}}{2+\frac{3}{x}} = 0.$$</div></details>
+<details><summary>查看答案</summary><div class="sol">$0$</div></details>
+</article><article class="problem" id="q13" data-id="1.1-基础-14" data-sec="1.1">
+<div class="p-head">
+<span class="p-no">基础篇 第 14 题</span>
+<div class="stem">$$\lim_{x \to \infty} \frac{1+2x}{(x-3)^2}.$$</div>
+<label class="done-wrap"><input type="checkbox" class="done-cb">完成</label>
+</div>
+<div class="flag"><b>转录备注</b>：补全</div>
+<details><summary>查看过程解析</summary><div class="sol">【补全】分子分母同除以 $x^2$：$$\lim_{x \to \infty} \frac{1+2x}{(x-3)^2} = \lim_{x \to \infty} \frac{\frac{1}{x^2}+\frac{2}{x}}{1-\frac{6}{x}+\frac{9}{x^2}} = 0.$$</div></details>
+<details><summary>查看答案</summary><div class="sol">$0$</div></details>
+</article><article class="problem" id="q14" data-id="1.1-基础-15" data-sec="1.1">
+<div class="p-head">
+<span class="p-no">基础篇 第 15 题</span>
+<div class="stem">$$\lim_{x \to \pi} \frac{\sqrt{1+\sin x}+\cos \frac{x}{2}}{x+1}.$$</div>
+<label class="done-wrap"><input type="checkbox" class="done-cb">完成</label>
+</div>
+
+<details><summary>查看过程解析</summary><div class="sol">$$\lim_{x \to \pi} \frac{\sqrt{1+\sin x}+\cos \frac{x}{2}}{x+1} = \frac{1+0}{\pi+1} = \frac{1}{\pi+1}.$$</div></details>
+<details><summary>查看答案</summary><div class="sol">$\frac{1}{\pi+1}$</div></details>
+</article><article class="problem" id="q15" data-id="1.1-基础-16" data-sec="1.1">
+<div class="p-head">
+<span class="p-no">基础篇 第 16 题</span>
+<div class="stem">$$\lim_{x \to 0} \frac{4x^3-2x^2+x}{3x^2+2x}.$$</div>
+<label class="done-wrap"><input type="checkbox" class="done-cb">完成</label>
+</div>
+<div class="flag"><b>转录备注</b>：补全</div>
+<details><summary>查看过程解析</summary><div class="sol">【补全】分子分母同提出 $x$：$$\lim_{x \to 0} \frac{4x^3-2x^2+x}{3x^2+2x} = \lim_{x \to 0} \frac{x(4x^2-2x+1)}{x(3x+2)} = \lim_{x \to 0} \frac{4x^2-2x+1}{3x+2} = \frac{1}{2}.$$</div></details>
+<details><summary>查看答案</summary><div class="sol">$\frac{1}{2}$</div></details>
+</article><article class="problem" id="q16" data-id="1.1-基础-17" data-sec="1.1">
+<div class="p-head">
+<span class="p-no">基础篇 第 17 题</span>
+<div class="stem">$$\lim_{x \to \sqrt{2}} \frac{x^2-3}{x^2+x+1}.$$</div>
+<label class="done-wrap"><input type="checkbox" class="done-cb">完成</label>
+</div>
+
+<details><summary>查看过程解析</summary><div class="sol">$$\lim_{x \to \sqrt{2}} \frac{x^2-3}{x^2+x+1} = \frac{-1}{3+\sqrt{2}} = \frac{\sqrt{2}-3}{7}.$$</div></details>
+<details><summary>查看答案</summary><div class="sol">$\frac{\sqrt{2}-3}{7}$</div></details>
+</article><article class="problem" id="q17" data-id="1.1-基础-18" data-sec="1.1">
+<div class="p-head">
+<span class="p-no">基础篇 第 18 题</span>
+<div class="stem">$$\lim_{x \to 2} \frac{x^2+4}{x-3}.$$</div>
+<label class="done-wrap"><input type="checkbox" class="done-cb">完成</label>
+</div>
+
+<details><summary>查看过程解析</summary><div class="sol">$$\lim_{x \to 2} \frac{x^2+4}{x-3} = \frac{8}{-1} = -8.$$</div></details>
+<details><summary>查看答案</summary><div class="sol">$-8$</div></details>
+</article><article class="problem" id="q18" data-id="1.1-基础-19" data-sec="1.1">
+<div class="p-head">
+<span class="p-no">基础篇 第 19 题</span>
+<div class="stem">$$\lim_{x \to 4} \frac{x^2-6x+8}{x^2-5x+4}.$$</div>
+<label class="done-wrap"><input type="checkbox" class="done-cb">完成</label>
+</div>
+
+<details><summary>查看过程解析</summary><div class="sol">$$\lim_{x \to 4} \frac{x^2-6x+8}{x^2-5x+4} = \lim_{x \to 4} \frac{x-2}{x-1} = \frac{2}{3}.$$</div></details>
+<details><summary>查看答案</summary><div class="sol">$\frac{2}{3}$</div></details>
+</article><article class="problem" id="q19" data-id="1.1-基础-20" data-sec="1.1">
+<div class="p-head">
+<span class="p-no">基础篇 第 20 题</span>
+<div class="stem">$$\lim_{x \to \infty} \frac{1}{x}\left(2x-\frac{1}{x^2}\right).$$</div>
+<label class="done-wrap"><input type="checkbox" class="done-cb">完成</label>
+</div>
+<div class="flag"><b>转录备注</b>：补全</div>
+<details><summary>查看过程解析</summary><div class="sol">【补全】$$\lim_{x \to \infty} \frac{1}{x}\left(2x-\frac{1}{x^2}\right) = \lim_{x \to \infty} \left(2-\frac{1}{x^3}\right) = 2.$$</div></details>
+<details><summary>查看答案</summary><div class="sol">$2$</div></details>
+</article><article class="problem" id="q20" data-id="1.1-基础-21" data-sec="1.1">
+<div class="p-head">
+<span class="p-no">基础篇 第 21 题</span>
+<div class="stem">$$\lim_{x \to 2} \left( \frac{4}{x^2-4} - \frac{1}{x-2} \right).$$</div>
+<label class="done-wrap"><input type="checkbox" class="done-cb">完成</label>
+</div>
+
+<details><summary>查看过程解析</summary><div class="sol">$$\lim_{x \to 2} \left( \frac{4}{x^2-4} - \frac{1}{x-2} \right) = \lim_{x \to 2} \left( \frac{4}{x^2-4} - \frac{x+2}{x^2-4} \right) = \lim_{x \to 2} \frac{2-x}{x^2-4}$$ $$= -\lim_{x \to 2} \frac{x-2}{(x-2)(x+2)} = -\frac{1}{4}.$$</div></details>
+<details><summary>查看答案</summary><div class="sol">$-\frac{1}{4}$</div></details>
+</article><div class="part-h" data-sec="1.1" data-total="18"><h3>强化篇</h3><span class="cnt done-label"></span><div class="bar"><i style="width:0%"></i></div><span class="cnt">共 18 题</span></div><article class="problem" id="q0" data-id="1.1-强化-1" data-sec="1.1">
+<div class="p-head">
+<span class="p-no">强化篇 第 1 题</span>
+<div class="stem">$$\lim_{x \to 1} \frac{x^2-1}{2x^2-x-1}.$$</div>
+<label class="done-wrap"><input type="checkbox" class="done-cb">完成</label>
+</div>
+
+<details><summary>查看过程解析</summary><div class="sol">$$\lim_{x \to 1} \frac{x^2-1}{2x^2-x-1} = \lim_{x \to 1} \frac{(x+1)(x-1)}{(2x+1)(x-1)} = \lim_{x \to 1} \frac{x+1}{2x+1} = \frac{2}{3}.$$</div></details>
+<details><summary>查看答案</summary><div class="sol">$\frac{2}{3}$</div></details>
+</article><article class="problem" id="q1" data-id="1.1-强化-2" data-sec="1.1">
+<div class="p-head">
+<span class="p-no">强化篇 第 2 题</span>
+<div class="stem">$$\lim_{x \to \infty} \frac{x^2-1}{2x^2-x-1}.$$</div>
+<label class="done-wrap"><input type="checkbox" class="done-cb">完成</label>
+</div>
+
+<details><summary>查看过程解析</summary><div class="sol">$$\lim_{x \to \infty} \frac{x^2-1}{2x^2-x-1} = \lim_{x \to \infty} \frac{1-\frac{1}{x^2}}{2-\frac{1}{x}-\frac{1}{x^2}} = \frac{1}{2}.$$</div></details>
+<details><summary>查看答案</summary><div class="sol">$\frac{1}{2}$</div></details>
+</article><article class="problem" id="q2" data-id="1.1-强化-3" data-sec="1.1">
+<div class="p-head">
+<span class="p-no">强化篇 第 3 题</span>
+<div class="stem">$$\lim_{x \to \infty} \frac{(x-1)(x-2)(x-3)(x-4)(x-5)}{(5x-1)^5}.$$</div>
+<label class="done-wrap"><input type="checkbox" class="done-cb">完成</label>
+</div>
+
+<details><summary>查看过程解析</summary><div class="sol">$$\lim_{x \to \infty} \frac{(x-1)(x-2)(x-3)(x-4)(x-5)}{(5x-1)^5} = \lim_{x \to \infty} \frac{\left(1-\frac{1}{x}\right)\left(1-\frac{2}{x}\right)\left(1-\frac{3}{x}\right)\left(1-\frac{4}{x}\right)\left(1-\frac{5}{x}\right)}{\left(5-\frac{1}{x}\right)^5}$$ $$= \frac{1}{5^5} = \frac{1}{3125}.$$</div></details>
+<details><summary>查看答案</summary><div class="sol">$\frac{1}{3125}$</div></details>
+</article><article class="problem" id="q3" data-id="1.1-强化-4" data-sec="1.1">
+<div class="p-head">
+<span class="p-no">强化篇 第 4 题</span>
+<div class="stem">$$\lim_{x \to \infty} \frac{(2x-3)^{20}(3x+2)^{30}}{(2x+1)^{50}}.$$</div>
+<label class="done-wrap"><input type="checkbox" class="done-cb">完成</label>
+</div>
+
+<details><summary>查看过程解析</summary><div class="sol">$$\lim_{x \to \infty} \frac{(2x-3)^{20}(3x+2)^{30}}{(2x+1)^{50}} = \lim_{x \to \infty} \frac{\left(2-\frac{3}{x}\right)^{20}\left(3+\frac{2}{x}\right)^{30}}{\left(2+\frac{1}{x}\right)^{50}}$$ $$= \frac{2^{20} \times 3^{30}}{2^{50}} = \frac{3^{30}}{2^{30}} = \left(\frac{3}{2}\right)^{30}.$$</div></details>
+<details><summary>查看答案</summary><div class="sol">$\left(\frac{3}{2}\right)^{30}$</div></details>
+</article><article class="problem" id="q4" data-id="1.1-强化-5" data-sec="1.1">
+<div class="p-head">
+<span class="p-no">强化篇 第 5 题</span>
+<div class="stem">$$\lim_{x \to 2} \frac{x^2-4x+4}{x^2-4}.$$</div>
+<label class="done-wrap"><input type="checkbox" class="done-cb">完成</label>
+</div>
+
+<details><summary>查看过程解析</summary><div class="sol">$$\lim_{x \to 2} \frac{x^2-4x+4}{x^2-4} = \lim_{x \to 2} \frac{(x-2)^2}{(x+2)(x-2)} = \frac{0}{4} = 0.$$</div></details>
+<details><summary>查看答案</summary><div class="sol">$0$</div></details>
+</article><article class="problem" id="q5" data-id="1.1-强化-6" data-sec="1.1">
+<div class="p-head">
+<span class="p-no">强化篇 第 6 题</span>
+<div class="stem">$$\lim_{x \to +\infty} \frac{\sqrt{6x+\sqrt{x+1}}}{\sqrt{3x+2}}.$$</div>
+<label class="done-wrap"><input type="checkbox" class="done-cb">完成</label>
+</div>
+
+<details><summary>查看过程解析</summary><div class="sol">$$\lim_{x \to +\infty} \frac{\sqrt{6x+\sqrt{x+1}}}{\sqrt{3x+2}} = \frac{\sqrt{6}}{\sqrt{3}} = \sqrt{2}.$$</div></details>
+<details><summary>查看答案</summary><div class="sol">$\sqrt{2}$</div></details>
+</article><article class="problem" id="q6" data-id="1.1-强化-7" data-sec="1.1">
+<div class="p-head">
+<span class="p-no">强化篇 第 7 题</span>
+<div class="stem">$$\lim_{x \to +\infty} \frac{\sqrt{x}+\sqrt[3]{x}+\sqrt[4]{x}}{\sqrt{2x+1}}.$$</div>
+<label class="done-wrap"><input type="checkbox" class="done-cb">完成</label>
+</div>
+
+<details><summary>查看过程解析</summary><div class="sol">$$\lim_{x \to +\infty} \frac{\sqrt{x}+\sqrt[3]{x}+\sqrt[4]{x}}{\sqrt{2x+1}} = \lim_{x \to +\infty} \frac{1+\frac{\sqrt[3]{x}+\sqrt[4]{x}}{\sqrt{x}}}{\sqrt{2+\frac{1}{x}}} = \frac{\sqrt{2}}{2}.$$</div></details>
+<details><summary>查看答案</summary><div class="sol">$\frac{\sqrt{2}}{2}$</div></details>
+</article><article class="problem" id="q7" data-id="1.1-强化-8" data-sec="1.1">
+<div class="p-head">
+<span class="p-no">强化篇 第 8 题</span>
+<div class="stem">$$\lim_{x \to \infty} \frac{x+\sin x}{x-\sin x}.$$</div>
+<label class="done-wrap"><input type="checkbox" class="done-cb">完成</label>
+</div>
+
+<details><summary>查看过程解析</summary><div class="sol">$$\lim_{x \to \infty} \frac{x+\sin x}{x-\sin x} = \lim_{x \to \infty} \frac{1+\frac{\sin x}{x}}{1-\frac{\sin x}{x}} = \frac{1+0}{1-0} = 1.$$</div></details>
+<details><summary>查看答案</summary><div class="sol">$1$</div></details>
+</article><article class="problem" id="q8" data-id="1.1-强化-9" data-sec="1.1">
+<div class="p-head">
+<span class="p-no">强化篇 第 9 题</span>
+<div class="stem">$$\lim_{x \to 1} \left( \frac{1}{1-x} - \frac{3}{1-x^3} \right).$$</div>
+<label class="done-wrap"><input type="checkbox" class="done-cb">完成</label>
+</div>
+
+<details><summary>查看过程解析</summary><div class="sol">$$\lim_{x \to 1} \left( \frac{1}{1-x} - \frac{3}{1-x^3} \right) = \lim_{x \to 1} \left[ \frac{1+x+x^2}{(1-x)(1+x+x^2)} - \frac{3}{1-x^3} \right]$$ $$= \lim_{x \to 1} \left( \frac{1+x+x^2}{1-x^3} - \frac{3}{1-x^3} \right) = \lim_{x \to 1} \frac{x^2+x-2}{1-x^3} = \lim_{x \to 1} \frac{(x-1)(x+2)}{(1-x)(1+x+x^2)}$$ $$= -\lim_{x \to 1} \frac{x+2}{1+x+x^2} = -1.$$</div></details>
+<details><summary>查看答案</summary><div class="sol">$-1$</div></details>
+</article><article class="problem" id="q9" data-id="1.1-强化-10" data-sec="1.1">
+<div class="p-head">
+<span class="p-no">强化篇 第 10 题</span>
+<div class="stem">$$\lim_{n \to \infty} \frac{(n+2)(2n+3)(3n+4)}{n^3}.$$</div>
+<label class="done-wrap"><input type="checkbox" class="done-cb">完成</label>
+</div>
+
+<details><summary>查看过程解析</summary><div class="sol">$$\lim_{n \to \infty} \frac{(n+2)(2n+3)(3n+4)}{n^3} = \lim_{n \to \infty} \left(1+\frac{2}{n}\right)\left(2+\frac{3}{n}\right)\left(3+\frac{4}{n}\right) = 6.$$</div></details>
+<details><summary>查看答案</summary><div class="sol">$6$</div></details>
+</article><article class="problem" id="q10" data-id="1.1-强化-11" data-sec="1.1">
+<div class="p-head">
+<span class="p-no">强化篇 第 11 题</span>
+<div class="stem">$$\lim_{x \to +\infty} \arccos \left( \sqrt{x^2+x} - x \right).$$</div>
+<label class="done-wrap"><input type="checkbox" class="done-cb">完成</label>
+</div>
+
+<details><summary>查看过程解析</summary><div class="sol">$$\lim_{x \to +\infty} \arccos \left( \sqrt{x^2+x} - x \right) = \lim_{x \to +\infty} \arccos \frac{x}{\sqrt{x^2+x}+x} = \arccos \frac{1}{2} = \frac{\pi}{3}.$$</div></details>
+<details><summary>查看答案</summary><div class="sol">$\frac{\pi}{3}$</div></details>
+</article><article class="problem" id="q11" data-id="1.1-强化-12" data-sec="1.1">
+<div class="p-head">
+<span class="p-no">强化篇 第 12 题</span>
+<div class="stem">$$\lim_{x \to 0} \frac{e^{-\frac{1}{x^2}}}{x^{100}}.$$</div>
+<label class="done-wrap"><input type="checkbox" class="done-cb">完成</label>
+</div>
+
+<details><summary>查看过程解析</summary><div class="sol">$$\lim_{x \to 0} \frac{e^{-\frac{1}{x^2}}}{x^{100}} \xlongequal{\ t=\frac{1}{x^2},\ \ x^{100}=\frac{1}{t^{50}}\ } \lim_{t \to +\infty} \frac{e^{-t}}{\frac{1}{t^{50}}} = \lim_{t \to +\infty} \frac{t^{50}}{e^t} = 0.$$</div></details>
+<details><summary>查看答案</summary><div class="sol">$0$</div></details>
+</article><article class="problem" id="q12" data-id="1.1-强化-13" data-sec="1.1">
+<div class="p-head">
+<span class="p-no">强化篇 第 13 题</span>
+<div class="stem">$$\lim_{x \to -\infty} \left( \sqrt{x^2+x} - x \right).$$</div>
+<label class="done-wrap"><input type="checkbox" class="done-cb">完成</label>
+</div>
+
+<details><summary>查看过程解析</summary><div class="sol">$$\lim_{x \to -\infty} \left( \sqrt{x^2+x} - x \right) = \lim_{x \to -\infty} \frac{x}{\sqrt{x^2+x}+x} = \lim_{x \to -\infty} \frac{x}{\sqrt{x^2\left(1+\frac{1}{x}\right)}+x} = \lim_{x \to -\infty} \frac{x}{-x\sqrt{1+\frac{1}{x}}+x}$$ $$= \lim_{x \to -\infty} \frac{1}{-\sqrt{1+\frac{1}{x}}+1} = \frac{1}{-1+1} = \infty.$$</div></details>
+<details><summary>查看答案</summary><div class="sol">$\infty$</div></details>
+</article><article class="problem" id="q13" data-id="1.1-强化-14" data-sec="1.1">
+<div class="p-head">
+<span class="p-no">强化篇 第 14 题</span>
+<div class="stem">$$\lim_{x \to +\infty} \left( \sqrt{x^2+x} - x \right).$$</div>
+<label class="done-wrap"><input type="checkbox" class="done-cb">完成</label>
+</div>
+
+<details><summary>查看过程解析</summary><div class="sol">$$\lim_{x \to +\infty} \left( \sqrt{x^2+x} - x \right) = \lim_{x \to +\infty} \frac{x}{\sqrt{x^2+x}+x} = \frac{1}{2}.$$ 注：在求极限中遇见偶次方根要特别注意。</div></details>
+<details><summary>查看答案</summary><div class="sol">$\frac{1}{2}$</div></details>
+</article><article class="problem" id="q14" data-id="1.1-强化-15" data-sec="1.1">
+<div class="p-head">
+<span class="p-no">强化篇 第 15 题</span>
+<div class="stem">$$\lim_{x \to 1^-} \arctan \frac{1}{1-x}.$$</div>
+<label class="done-wrap"><input type="checkbox" class="done-cb">完成</label>
+</div>
+
+<details><summary>查看过程解析</summary><div class="sol">$$\lim_{x \to 1^-} \arctan \frac{1}{1-x} = \arctan(+\infty) = \frac{\pi}{2}.$$</div></details>
+<details><summary>查看答案</summary><div class="sol">$\frac{\pi}{2}$</div></details>
+</article><article class="problem" id="q15" data-id="1.1-强化-16" data-sec="1.1">
+<div class="p-head">
+<span class="p-no">强化篇 第 16 题</span>
+<div class="stem">$$\lim_{x \to 1^+} \arctan \frac{1}{1-x}.$$</div>
+<label class="done-wrap"><input type="checkbox" class="done-cb">完成</label>
+</div>
+
+<details><summary>查看过程解析</summary><div class="sol">$$\lim_{x \to 1^+} \arctan \frac{1}{1-x} = \arctan(-\infty) = -\frac{\pi}{2}.$$</div></details>
+<details><summary>查看答案</summary><div class="sol">$-\frac{\pi}{2}$</div></details>
+</article><article class="problem" id="q16" data-id="1.1-强化-17" data-sec="1.1">
+<div class="p-head">
+<span class="p-no">强化篇 第 17 题</span>
+<div class="stem">$$\lim_{x \to 0^-} \frac{1}{1+e^{\frac{1}{x}}}.$$</div>
+<label class="done-wrap"><input type="checkbox" class="done-cb">完成</label>
+</div>
+
+<details><summary>查看过程解析</summary><div class="sol">$$\lim_{x \to 0^-} \frac{1}{1+e^{\frac{1}{x}}} = \frac{1}{1+0} = 1.$$</div></details>
+<details><summary>查看答案</summary><div class="sol">$1$</div></details>
+</article><article class="problem" id="q17" data-id="1.1-强化-18" data-sec="1.1">
+<div class="p-head">
+<span class="p-no">强化篇 第 18 题</span>
+<div class="stem">$$\lim_{x \to 0^+} \frac{1}{1+e^{\frac{1}{x}}}.$$</div>
+<label class="done-wrap"><input type="checkbox" class="done-cb">完成</label>
+</div>
+
+<details><summary>查看过程解析</summary><div class="sol">$$\lim_{x \to 0^+} \frac{1}{1+e^{\frac{1}{x}}} = \frac{1}{1+\infty} = 0.$$</div></details>
+<details><summary>查看答案</summary><div class="sol">$0$</div></details>
+</article><div class="part-h" data-sec="1.1" data-total="2"><h3>真题自测</h3><span class="cnt done-label"></span><div class="bar"><i style="width:0%"></i></div><span class="cnt">共 2 题</span></div><article class="problem" id="q0" data-id="1.1-真题-1992" data-sec="1.1">
+<div class="p-head">
+<span class="p-no">真题自测 第 1992 题</span>
+<div class="stem">（1992）当 $x \to 1$ 时，函数 $\frac{x^2-1}{x-1} e^{\frac{1}{x-1}}$ 的极限（　　）.
+(A) 等于 $2$　　(B) 等于 $0$　　(C) 为 $\infty$　　(D) 不存在但不为 $\infty$</div>
+<label class="done-wrap"><input type="checkbox" class="done-cb">完成</label>
+</div>
+
+<details><summary>查看过程解析</summary><div class="sol">当 $x \to 1$ 时，出现 $e^{\frac{1}{x-1}}$ 因子，讨论左右极限：$$\lim_{x \to 1^+} \frac{x^2-1}{x-1} e^{\frac{1}{x-1}} = +\infty,$$ $$\lim_{x \to 1^-} \frac{x^2-1}{x-1} e^{\frac{1}{x-1}} = 0,$$ 故当 $x \to 1$ 时，函数 $\frac{x^2-1}{x-1} e^{\frac{1}{x-1}}$ 极限不存在但不为 $\infty$。</div></details>
+<details><summary>查看答案</summary><div class="sol">极限不存在但不为 $\infty$</div></details>
+</article><article class="problem" id="q1" data-id="1.1-真题-2000" data-sec="1.1">
+<div class="p-head">
+<span class="p-no">真题自测 第 2000 题</span>
+<div class="stem">（2000）求 $$\lim_{x \to 0} \left( \frac{2+e^{\frac{1}{x}}}{1+e^{\frac{4}{x}}} + \frac{\sin x}{|x|} \right).$$</div>
+<label class="done-wrap"><input type="checkbox" class="done-cb">完成</label>
+</div>
+
+<details><summary>查看过程解析</summary><div class="sol">当 $x \to 0$ 时，出现 $e^{\frac{1}{x}}$、$|x|$ 因子，考虑左右极限：$$\lim_{x \to 0^+} \left( \frac{2+e^{\frac{1}{x}}}{1+e^{\frac{4}{x}}} + \frac{\sin x}{|x|} \right) = \lim_{x \to 0^+} \left( \frac{2+e^{\frac{1}{x}}}{1+e^{\frac{4}{x}}} + \frac{\sin x}{x} \right) = 0+1 = 1,$$ $$\lim_{x \to 0^-} \left( \frac{2+e^{\frac{1}{x}}}{1+e^{\frac{4}{x}}} + \frac{\sin x}{|x|} \right) = \lim_{x \to 0^-} \left( \frac{2+e^{\frac{1}{x}}}{1+e^{\frac{4}{x}}} - \frac{\sin x}{x} \right) = 2-1 = 1.$$ 原极限 $= 1$。</div></details>
+<details><summary>查看答案</summary><div class="sol">$1$</div></details>
+</article>
+<div class="pager"><span></span><a href="sec-1-2.html">下一节 §1.2 →</a></div>
+<p class="tiny" style="margin-top:18px">内容转录自杨超《考研数学三大计算》及配套参考答案，仅供个人学习使用。</p>
+</div>
+<script defer src="assets/katex/katex.min.js"></script>
+<script defer src="assets/katex/auto-render.min.js"></script>
+<script defer src="app.js"></script>
+<script defer src="math.js"></script>
+</body>
+</html>

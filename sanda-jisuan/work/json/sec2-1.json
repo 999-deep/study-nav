@@ -1,0 +1,151 @@
+{
+  "section": "2.1",
+  "chapter": 2,
+  "title": "利用导数定义求导",
+  "problems": [
+    {
+      "id": "2.1-基础-1",
+      "part": "基础篇",
+      "no": "1",
+      "stem": "设 $f(x)=(x-1)(x-2)^2(x-3)^3$，求 $f'(1)$，$f'(2)$，$f'(3)$。",
+      "book_page": 70,
+      "scan_page": 76,
+      "solution": "$$f'(1)=\\lim_{x\\to 1}\\frac{f(x)-f(1)}{x-1}=\\lim_{x\\to 1}\\frac{(x-1)(x-2)^2(x-3)^3}{x-1}=\\lim_{x\\to 1}(x-2)^2(x-3)^3=(-2)^3=-8.$$\n$$f'(2)=\\lim_{x\\to 2}\\frac{f(x)-f(2)}{x-2}=\\lim_{x\\to 2}\\frac{(x-1)(x-2)^2(x-3)^3}{x-2}=\\lim_{x\\to 2}(x-1)(x-2)(x-3)^3=0.$$\n$$f'(3)=\\lim_{x\\to 3}\\frac{f(x)-f(3)}{x-3}=\\lim_{x\\to 3}\\frac{(x-1)(x-2)^2(x-3)^3}{x-3}=\\lim_{x\\to 3}(x-1)(x-2)^2(x-3)^2=0.$$",
+      "answer": "f'(1)=-8，f'(2)=0，f'(3)=0",
+      "image_region": null,
+      "flag": null
+    },
+    {
+      "id": "2.1-基础-2",
+      "part": "基础篇",
+      "no": "2",
+      "stem": "设 $f(x)=x^2\\sin(x-2)$，求 $f'(2)$。",
+      "book_page": 70,
+      "scan_page": 76,
+      "solution": "由导数定义，$$f'(2)=\\lim_{x\\to 2}\\frac{f(x)-f(2)}{x-2}=\\lim_{x\\to 2}\\frac{x^2\\sin(x-2)}{x-2}=4.$$",
+      "answer": "f'(2)=4",
+      "image_region": null,
+      "flag": null
+    },
+    {
+      "id": "2.1-基础-3",
+      "part": "基础篇",
+      "no": "3",
+      "stem": "设 $f(x)=x+(x-1)\\arcsin\\sqrt{\\frac{x}{x+1}}$，求 $f'(1)$。",
+      "book_page": 70,
+      "scan_page": 76,
+      "solution": "由导数定义，$$f'(1)=\\lim_{x\\to 1}\\frac{x+(x-1)\\arcsin\\sqrt{\\frac{x}{x+1}}-1}{x-1}=\\lim_{x\\to 1}\\frac{x-1}{x-1}+\\lim_{x\\to 1}\\frac{(x-1)\\arcsin\\sqrt{\\frac{x}{x+1}}}{x-1}=1+\\frac{\\pi}{4}.$$",
+      "answer": "f'(1)=1+\\frac{\\pi}{4}",
+      "image_region": null,
+      "flag": null
+    },
+    {
+      "id": "2.1-基础-4",
+      "part": "基础篇",
+      "no": "4",
+      "stem": "设 $f(x)=(e^x-1)\\sqrt[3]{\\frac{1-x^2+x^3}{1+x-x^3}}$，求 $f'(0)$。",
+      "book_page": 70,
+      "scan_page": 76,
+      "solution": "$$f'(0)=\\lim_{x\\to 0}\\frac{f(x)-f(0)}{x-0}=\\lim_{x\\to 0}\\frac{(e^x-1)\\sqrt[3]{\\frac{1-x^2+x^3}{1+x-x^3}}-0}{x-0}=\\lim_{x\\to 0}\\sqrt[3]{\\frac{1-x^2+x^3}{1+x-x^3}}=1.$$",
+      "answer": "f'(0)=1",
+      "image_region": null,
+      "flag": null
+    },
+    {
+      "id": "2.1-基础-5",
+      "part": "基础篇",
+      "no": "5",
+      "stem": "若 $f(x)=\\left(\\tan\\frac{\\pi x}{4}-1\\right)\\left(\\tan\\frac{\\pi x^2}{4}-2\\right)\\cdots\\left(\\tan\\frac{\\pi x^{100}}{4}-100\\right)$，求 $f'(1)$。",
+      "book_page": 71,
+      "scan_page": 77,
+      "solution": "$$f'(1)=\\lim_{x\\to 1}\\frac{f(x)-f(1)}{x-1}=\\lim_{x\\to 1}\\frac{\\left(\\tan\\frac{\\pi x}{4}-1\\right)\\left(\\tan\\frac{\\pi x^2}{4}-2\\right)\\cdots\\left(\\tan\\frac{\\pi x^{100}}{4}-100\\right)}{x-1}$$\n$$=\\lim_{x\\to 1}\\frac{\\tan\\frac{\\pi x}{4}-1}{x-1}\\cdot\\lim_{x\\to 1}\\frac{\\left(\\tan\\frac{\\pi x^2}{4}-2\\right)\\cdots\\left(\\tan\\frac{\\pi x^{100}}{4}-100\\right)}{1}\\xlongequal{L'}\\lim_{x\\to 1}\\frac{\\frac{\\pi}{4}\\sec^2\\frac{\\pi x}{4}}{1}\\times(-1)\\times(-2)\\times\\cdots\\times(-99)$$\n$$=\\frac{\\pi}{4}\\times 2\\times(-1)^{99}99!=-\\frac{99!}{2}\\pi.$$",
+      "answer": "f'(1)=-\\frac{99!}{2}\\pi",
+      "image_region": null,
+      "flag": null
+    },
+    {
+      "id": "2.1-真题自测-1989",
+      "part": "真题自测",
+      "no": "1989",
+      "stem": "设 $f(x)=x(x+1)(x+2)\\cdots(x+n)$，则 $f'(0)=$ ______。",
+      "book_page": 72,
+      "scan_page": 78,
+      "solution": "$$f'(0)=\\lim_{x\\to 0}\\frac{f(x)-f(0)}{x-0}=\\lim_{x\\to 0}\\frac{x(x+1)(x+2)\\cdots(x+n)}{x}=\\lim_{x\\to 0}(x+1)(x+2)\\cdots(x+n)=n!.$$",
+      "answer": "n!",
+      "image_region": null,
+      "flag": null
+    },
+    {
+      "id": "2.1-真题自测-1995-1",
+      "part": "真题自测",
+      "no": "1995",
+      "stem": "设 $f(x)=\\begin{cases}x\\arctan\\frac{1}{x^2}, & x\\neq 0,\\\\ 0, & x=0,\\end{cases}$ 试讨论 $f'(x)$ 在 $x=0$ 处的连续性。",
+      "book_page": 72,
+      "scan_page": 78,
+      "solution": "先求分段函数的导数，再讨论其连续性。\n当 $x\\neq 0$ 时，$$f'(x)=\\arctan\\frac{1}{x^2}+x\\cdot\\frac{1}{1+\\frac{1}{x^4}}\\cdot\\frac{-2}{x^3}=\\arctan\\frac{1}{x^2}-\\frac{2x^2}{x^4+1}.$$\n当 $x=0$ 时，对分段点使用导数定义：$$f'(0)=\\lim_{x\\to 0}\\frac{f(x)-f(0)}{x-0}=\\lim_{x\\to 0}\\frac{x\\arctan\\frac{1}{x^2}}{x}=\\frac{\\pi}{2}.$$\n故 $f'(x)=\\begin{cases}\\arctan\\frac{1}{x^2}-\\frac{2x^2}{x^4+1}, & x\\neq 0,\\\\ \\frac{\\pi}{2}, & x=0.\\end{cases}$\n由 $\\lim_{x\\to 0}f'(x)=\\lim_{x\\to 0}\\left(\\arctan\\frac{1}{x^2}-\\frac{2x^2}{x^4+1}\\right)=\\frac{\\pi}{2}=f'(0)$，故 $f'(x)$ 在 $x=0$ 处连续。",
+      "answer": "$f'(x)=\\begin{cases}\\arctan\\frac{1}{x^2}-\\frac{2x^2}{x^4+1}, & x\\neq 0\\\\ \\frac{\\pi}{2}, & x=0\\end{cases}$，且 $f'(x)$ 在 $x=0$ 处连续",
+      "image_region": null,
+      "flag": null
+    },
+    {
+      "id": "2.1-真题自测-1990",
+      "part": "真题自测",
+      "no": "1990",
+      "stem": "设函数 $f(x)$ 对任意的 $x$ 均满足等式 $f(1+x)=af(x)$，且有 $f'(0)=b$，其中 $a,b$ 为非零常数，则（　）。\n(A) $f(x)$ 在 $x=1$ 处不可导\n(B) $f(x)$ 在 $x=1$ 处可导，且 $f'(1)=a$\n(C) $f(x)$ 在 $x=1$ 处可导，且 $f'(1)=b$\n(D) $f(x)$ 在 $x=1$ 处可导，且 $f'(1)=ab$",
+      "book_page": 72,
+      "scan_page": 78,
+      "solution": "由 $f'(0)=b$，则 $$f'(0)=\\lim_{x\\to 0}\\frac{f(x)-f(0)}{x-0}=\\lim_{x\\to 0}\\frac{\\frac{1}{a}f(1+x)-f(0)}{x-0}=\\lim_{x\\to 0}\\frac{\\frac{1}{a}f(x+1)-\\frac{1}{a}f(1)}{x}=\\frac{1}{a}\\lim_{x\\to 0}\\frac{f(x+1)-f(1)}{x}=\\frac{1}{a}f'(1)=b,$$\n故 $f'(1)=ab$。选 (D)。",
+      "answer": "f'(1)=ab，选 (D)",
+      "image_region": null,
+      "flag": null
+    },
+    {
+      "id": "2.1-真题自测-1993",
+      "part": "真题自测",
+      "no": "1993",
+      "stem": "设函数 $f(x)=\\begin{cases}\\sqrt{|x|}\\sin\\frac{1}{x^2}, & x\\neq 0,\\\\ 0, & x=0,\\end{cases}$ 则 $f(x)$ 在 $x=0$ 处（　）。\n(A) 极限不存在\n(B) 极限存在但不连续\n(C) 连续但不可导\n(D) 可导",
+      "book_page": 73,
+      "scan_page": 79,
+      "solution": "连续性：$$\\lim_{x\\to 0}f(x)=\\lim_{x\\to 0}\\sqrt{|x|}\\sin\\frac{1}{x^2}=0=f(0).$$\n可导性：$$\\lim_{x\\to 0}\\frac{f(x)-f(0)}{x-0}=\\lim_{x\\to 0}\\frac{\\sqrt{|x|}\\sin\\frac{1}{x^2}}{x},\\ \\text{不存在.}$$\n故 $f(x)$ 在 $x=0$ 处连续但不可导。选 (C)。",
+      "answer": "选 (C)（连续但不可导）",
+      "image_region": null,
+      "flag": null
+    },
+    {
+      "id": "2.1-真题自测-1995-2",
+      "part": "真题自测",
+      "no": "1995",
+      "stem": "设 $f(x)=\\begin{cases}\\frac{2}{x^2}(1-\\cos x), & x<0,\\\\ 1, & x=0,\\\\ \\frac{1}{x}\\int_0^x\\cos t^2\\,dt, & x>0,\\end{cases}$ 讨论 $f(x)$ 在 $x=0$ 的连续性与可导性。",
+      "book_page": 73,
+      "scan_page": 79,
+      "solution": "$f(x)$ 在 $x=0$ 处的连续性：\n$$\\lim_{x\\to 0^-}f(x)=\\lim_{x\\to 0^-}\\frac{2(1-\\cos x)}{x^2}=1=f(0),\\ \\text{左连续};$$\n$$\\lim_{x\\to 0^+}f(x)=\\lim_{x\\to 0^+}\\frac{\\int_0^x\\cos t^2\\,dt}{x}\\xlongequal{L'}1=f(0),\\ \\text{右连续}.$$\n故 $f(x)$ 在 $x=0$ 处连续。\n$f(x)$ 在 $x=0$ 处的可导性：\n右导数 $$f'_+(0)=\\lim_{x\\to 0^+}\\frac{f(x)-f(0)}{x-0}=\\lim_{x\\to 0^+}\\frac{\\frac{1}{x}\\int_0^x\\cos t^2\\,dt-1}{x}=\\lim_{x\\to 0^+}\\frac{\\int_0^x\\cos t^2\\,dt-x}{x^2}\\xlongequal{L'}\\lim_{x\\to 0^+}\\frac{\\cos x^2-1}{2x}=0;$$\n左导数 $$f'_-(0)=\\lim_{x\\to 0^-}\\frac{f(x)-f(0)}{x-0}=\\lim_{x\\to 0^-}\\frac{\\frac{2}{x^2}(1-\\cos x)-1}{x}=\\lim_{x\\to 0^-}\\frac{2(1-\\cos x)-x^2}{x^3}\\xlongequal{L'}\\lim_{x\\to 0^-}\\frac{2\\sin x-2x}{3x^2}=\\frac{2}{3}\\times 0=0.$$\n故 $f'(0)=0$，$f(x)$ 在 $x=0$ 处可导。",
+      "answer": "$f(x)$ 在 $x=0$ 处连续且可导，$f'(0)=0$",
+      "image_region": null,
+      "flag": null
+    },
+    {
+      "id": "2.1-真题自测-1996",
+      "part": "真题自测",
+      "no": "1996",
+      "stem": "设 $f(x)=\\begin{cases}\\frac{g(x)-e^{-x}}{x}, & x\\neq 0,\\\\ 0, & x=0,\\end{cases}$ 其中 $g(x)$ 具有二阶连续导数，且 $g(0)=1$，$g'(0)=-1$。\n(1) 求 $f'(x)$；\n(2) 讨论 $f'(x)$ 在 $(-\\infty,+\\infty)$ 上的连续性。",
+      "book_page": 73,
+      "scan_page": 79,
+      "solution": "(1) 当 $x\\neq 0$ 时，$$f'(x)=\\frac{[g'(x)+e^{-x}]x-[g(x)-e^{-x}]}{x^2};$$\n当 $x=0$ 时，$$f'(0)=\\lim_{x\\to 0}\\frac{f(x)-f(0)}{x-0}=\\lim_{x\\to 0}\\frac{\\frac{g(x)-e^{-x}}{x}-0}{x-0}=\\lim_{x\\to 0}\\frac{g(x)-e^{-x}}{x^2}\\xlongequal{L'}\\lim_{x\\to 0}\\frac{g'(x)+e^{-x}}{2x}\\xlongequal{L'}\\lim_{x\\to 0}\\frac{g''(x)-e^{-x}}{2}=\\frac{1}{2}[g''(0)-1].$$\n故 $f'(x)=\\begin{cases}\\frac{[g'(x)+e^{-x}]x-g(x)+e^{-x}}{x^2}, & x\\neq 0,\\\\ \\frac{1}{2}[g''(0)-1], & x=0.\\end{cases}$\n(2) $$\\lim_{x\\to 0}f'(x)=\\lim_{x\\to 0}\\frac{[g'(x)+e^{-x}]x-[g(x)-e^{-x}]}{x^2}=\\lim_{x\\to 0}\\frac{g'(x)+e^{-x}}{x}-\\lim_{x\\to 0}\\frac{g(x)-e^{-x}}{x^2}$$\n$$\\xlongequal{L'}\\lim_{x\\to 0}[g''(x)-e^{-x}]-\\lim_{x\\to 0}\\frac{g'(x)+e^{-x}}{2x}=g''(0)-1-\\frac{1}{2}[g''(0)-1]=\\frac{1}{2}[g''(0)-1]=f'(0),$$\n故 $f'(x)$ 在 $(-\\infty,+\\infty)$ 上连续。",
+      "answer": "(1) $f'(x)=\\begin{cases}\\frac{[g'(x)+e^{-x}]x-[g(x)-e^{-x}]}{x^2}, & x\\neq 0\\\\ \\frac{1}{2}[g''(0)-1], & x=0\\end{cases}$；(2) $f'(x)$ 在 $(-\\infty,+\\infty)$ 上连续",
+      "image_region": null,
+      "flag": null
+    },
+    {
+      "id": "2.1-真题自测-2012",
+      "part": "真题自测",
+      "no": "2012",
+      "stem": "设函数 $f(x)=(e^x-1)(e^{2x}-2)\\cdots(e^{nx}-n)$，其中 $n$ 为正整数，则 $f'(0)=$（　）。\n(A) $(-1)^{n-1}(n-1)!$\n(B) $(-1)^n(n-1)!$\n(C) $(-1)^{n-1}n!$\n(D) $(-1)^n n!$",
+      "book_page": 73,
+      "scan_page": 79,
+      "solution": "$$f'(0)=\\lim_{x\\to 0}\\frac{f(x)-f(0)}{x-0}=\\lim_{x\\to 0}\\frac{(e^x-1)(e^{2x}-2)\\cdots(e^{nx}-n)-0}{x}=\\lim_{x\\to 0}\\frac{e^x-1}{x}\\cdot\\lim_{x\\to 0}[(e^{2x}-2)\\cdots(e^{nx}-n)]=(-1)^{n-1}(n-1)!.$$\n选 (A)。",
+      "answer": "(-1)^{n-1}(n-1)!，选 (A)",
+      "image_region": null,
+      "flag": null
+    }
+  ]
+}

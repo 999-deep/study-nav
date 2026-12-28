@@ -1,0 +1,91 @@
+{
+  "section": "1.6",
+  "chapter": 1,
+  "title": "极限的应用之一：连续与间断点",
+  "problems": [
+    {
+      "id": "1.6-基础-1",
+      "part": "基础篇",
+      "no": "1",
+      "stem": "找出下列函数的间断点，并说明间断点属于哪种类型.\n(1) $y=\\dfrac{x^{2}-1}{x^{2}-3x+2}$；\n(2) $y=\\dfrac{x}{\\tan x}$；\n(3) $y=\\cos^{2}\\dfrac{1}{x}$；\n(4) $y=\\begin{cases} x-1, & x\\leqslant 1, \\\\ 3-x, & x>1. \\end{cases}$\n(5) $y=\\dfrac{2^{\\frac{1}{x}}-1}{2^{\\frac{1}{x}}+1}$；\n(6) $y=\\begin{cases} \\cos\\dfrac{\\pi}{2}x, & |x|\\leqslant 1, \\\\ |x-1|, & |x|>1. \\end{cases}$",
+      "book_page": 60,
+      "scan_page": 66,
+      "solution": "(1) $x^{2}-3x+2=0\\Rightarrow(x-2)(x-1)=0\\Rightarrow x=1$，$x=2$.\n$$\\lim_{x\\to 1}y=\\lim_{x\\to 1}\\frac{(x+1)(x-1)}{(x-2)(x-1)}=-2，x=1 \\text{ 为可去间断点}.$$\n$$\\lim_{x\\to 2}y=\\lim_{x\\to 2}\\frac{(x+1)(x-1)}{(x-2)(x-1)}=\\infty，x=2 \\text{ 为无穷间断点}.$$\n(2) $x=k\\pi\\ (k\\neq 0，k\\in\\mathbf{Z})$；$x=0$；$x=\\dfrac{\\pi}{2}+k\\pi\\ (k\\in\\mathbf{Z})$.\n$$\\lim_{x\\to 0}\\frac{x}{\\tan x}=1，x=0 \\text{ 为可去间断点}.$$\n$$\\lim_{x\\to k\\pi}\\frac{x}{\\tan x}=\\infty，x=k\\pi\\ (k\\neq 0，k\\in\\mathbf{Z}) \\text{ 为无穷间断点}.$$\n$$\\lim_{x\\to\\frac{\\pi}{2}+k\\pi}\\frac{x}{\\tan x}=0，x=\\frac{\\pi}{2}+k\\pi\\ (k\\in\\mathbf{Z}) \\text{ 为可去间断点}.$$\n(3) $y=\\dfrac{1}{2}\\left(1+\\cos\\dfrac{2}{x}\\right)$，$x=0$.\n$$\\lim_{x\\to 0}y=\\lim_{x\\to 0}\\frac{1}{2}\\left(1+\\cos\\frac{2}{x}\\right) \\text{ 极限不存在}.$$\n$x=0$ 为振荡间断点.\n(4) $\\lim\\limits_{x\\to 1^{-}}(x-1)=0$，$\\lim\\limits_{x\\to 1^{+}}(3-x)=2$，$x=1$ 为跳跃间断点.\n(5) $x=0$.\n$$\\lim_{x\\to 0^{+}}y=\\lim_{x\\to 0^{+}}\\frac{1-2^{-\\frac{1}{x}}}{1+2^{-\\frac{1}{x}}}=\\frac{1-0}{1+0}=1，$$\n$$\\lim_{x\\to 0^{-}}y=\\lim_{x\\to 0^{-}}\\frac{2^{\\frac{1}{x}}-1}{2^{\\frac{1}{x}}+1}=\\frac{0-1}{0+1}=-1，$$\n$x=0$ 为跳跃间断点.\n(6) $$y=\\begin{cases} \\cos\\dfrac{\\pi}{2}x, & -1\\leqslant x\\leqslant 1, \\\\ x-1, & x>1, \\\\ 1-x, & x<-1. \\end{cases}$$\n$\\lim\\limits_{x\\to(-1)^{-}}y=\\lim\\limits_{x\\to(-1)^{-}}(1-x)=2$，$\\lim\\limits_{x\\to(-1)^{+}}y=\\cos\\dfrac{\\pi}{2}=0$，$x=-1$ 为跳跃间断点.\n$\\lim\\limits_{x\\to 1^{+}}y=\\lim\\limits_{x\\to 1^{+}}(x-1)=0$，$\\lim\\limits_{x\\to 1^{-}}y=\\cos\\dfrac{\\pi}{2}=0$.\n$\\lim\\limits_{x\\to 1^{+}}y=\\lim\\limits_{x\\to 1^{-}}y=y(1)=0$，$x=1$ 为连续点.",
+      "answer": "(1) $x=1$ 为可去间断点，$x=2$ 为无穷间断点；(2) $x=0$ 与 $x=\\frac{\\pi}{2}+k\\pi\\ (k\\in\\mathbf{Z})$ 为可去间断点，$x=k\\pi\\ (k\\neq 0,\\ k\\in\\mathbf{Z})$ 为无穷间断点；(3) $x=0$ 为振荡间断点；(4) $x=1$ 为跳跃间断点；(5) $x=0$ 为跳跃间断点；(6) $x=-1$ 为跳跃间断点，$x=1$ 为连续点.",
+      "image_region": null,
+      "flag": null
+    },
+    {
+      "id": "1.6-基础-2",
+      "part": "基础篇",
+      "no": "2",
+      "stem": "函数 $f(x)=\\dfrac{(e^{x}+e)\\tan x}{x\\left(e^{\\frac{1}{x}}-e\\right)}$ 在 $[-\\pi,\\pi]$ 上的第一间断点是 $x=$ ______.",
+      "book_page": 60,
+      "scan_page": 66,
+      "solution": "$x=0$，$x=1$，$x=\\pm\\dfrac{\\pi}{2}$.\n$$\\lim_{x\\to 0^{+}}f(x)=\\lim_{x\\to 0^{+}}\\frac{e^{x}+e}{e^{\\frac{1}{x}}-e}=0，\\quad \\lim_{x\\to 0^{-}}f(x)=\\lim_{x\\to 0^{-}}\\frac{e^{x}+e}{e^{\\frac{1}{x}}-e}=-\\frac{1+e}{e}，$$\n$x=0$ 为跳跃间断点（第一类）.\n$$\\lim_{x\\to\\pm\\frac{\\pi}{2}}f(x)=\\lim_{x\\to\\pm\\frac{\\pi}{2}}\\left(\\frac{e^{x}+e}{e^{\\frac{1}{x}}-e}\\cdot\\frac{\\tan x}{x}\\right)=\\infty，$$\n$$\\lim_{x\\to 1}f(x)=\\infty，$$\n$x=\\pm\\dfrac{\\pi}{2}$，$x=1$ 为第二类间断点.",
+      "answer": "$x=0$（跳跃间断点，第一类）",
+      "image_region": null,
+      "flag": "待核对：教材手写题干为“第一间断点”，疑指“第一类间断点”；答案册解得全部间断点为 $x=0$、$x=1$、$x=\\pm\\frac{\\pi}{2}$，其中仅 $x=0$ 为第一类（跳跃）间断点"
+    },
+    {
+      "id": "1.6-基础-3",
+      "part": "基础篇",
+      "no": "3",
+      "stem": "设 $f(x)=\\lim\\limits_{n\\to\\infty}\\dfrac{(n-1)x}{nx^{2}+1}$，则 $f(x)$ 的间断点 $x=$ ______.",
+      "book_page": 60,
+      "scan_page": 66,
+      "solution": "$f(x)=\\lim\\limits_{n\\to\\infty}\\dfrac{(n-1)x}{nx^{2}+1}=\\dfrac{x}{x^{2}}=\\dfrac{1}{x}$，$x=0$.\n$$\\lim_{x\\to 0}f(x)=\\infty，x=0 \\text{ 为无穷间断点}.$$",
+      "answer": "$x=0$（无穷间断点）",
+      "image_region": null,
+      "flag": null
+    },
+    {
+      "id": "1.6-强化-1",
+      "part": "强化篇",
+      "no": "1",
+      "stem": "函数 $f(x)=\\dfrac{(x^{2}+x)(\\ln|x|)\\sin\\frac{1}{x}}{x^{2}-1}$ 的可去间断点的个数为（　）.\n(A) $0$　　(B) $1$　　(C) $2$　　(D) $3$",
+      "book_page": 61,
+      "scan_page": 67,
+      "solution": "$f(x)$ 有三个间断点，$x=0$，$x=\\pm 1$.\n在 $x=0$ 处，$\\lim\\limits_{x\\to 0}f(x)=-\\lim\\limits_{x\\to 0}x\\ln|x|\\sin\\dfrac{1}{x}\\left(\\lim\\limits_{x\\to 0}\\dfrac{x+1}{x^{2}-1}=-1\\right)$.\n$$\\lim_{x\\to 0}x\\ln|x|=\\lim_{x\\to 0}\\frac{\\ln|x|}{\\frac{1}{x}}=\\lim_{x\\to 0}\\frac{\\frac{1}{x}}{-\\frac{1}{x^{2}}}=0\\ (\\text{无穷小量}).$$\n$\\sin\\dfrac{1}{x}$ 是有界变量，则 $\\lim\\limits_{x\\to 0}f(x)=0$，$x=0$ 为可去间断点.\n在 $x=-1$ 处，$\\lim\\limits_{x\\to -1}f(x)=\\lim\\limits_{x\\to -1}\\dfrac{x\\ln|x|\\sin\\frac{1}{x}}{x-1}=0$，则 $x=-1$ 为可去间断点.\n在 $x=1$ 处，\n$$\\lim_{x\\to 1}f(x)=\\lim_{x\\to 1}\\frac{x\\ln|x|\\sin\\frac{1}{x}}{x-1}=\\sin 1\\lim_{x\\to 1}\\frac{\\ln x}{x-1}\\ (x>0)=\\sin 1\\lim_{x\\to 1}\\frac{\\ln[1+(x-1)]}{x-1}=\\sin 1\\lim_{x\\to 1}\\frac{x-1}{x-1}=\\sin 1,$$\n则 $x=1$ 为可去间断点.\n故选 (D).",
+      "answer": "(D)",
+      "image_region": null,
+      "flag": null
+    },
+    {
+      "id": "1.6-强化-2",
+      "part": "强化篇",
+      "no": "2",
+      "stem": "函数 $f(x)=\\dfrac{|x|^{x}-1}{x(1+x)\\ln|x|}$ 的可去间断点的个数为（　）.\n(A) $0$　　(B) $1$　　(C) $2$　　(D) $3$",
+      "book_page": 61,
+      "scan_page": 67,
+      "solution": "$f(x)=\\dfrac{|x|^{x}-1}{x(x+1)\\ln|x|}$ 在 $x=-1$，$0$，$1$ 处没定义.\n$$\\lim_{x\\to -1}f(x)=\\lim_{x\\to -1}\\frac{e^{x\\ln|x|}-1}{x(x+1)\\ln|x|}=\\lim_{x\\to -1}\\frac{x\\ln|x|}{x(x+1)\\ln|x|}=\\lim_{x\\to -1}\\frac{1}{x+1}=\\infty,$$\n$$\\lim_{x\\to 0}f(x)=\\lim_{x\\to 0}\\frac{e^{x\\ln|x|}-1}{x(x+1)\\ln|x|}=\\lim_{x\\to 0}\\frac{x\\ln|x|}{x(x+1)\\ln|x|}=\\lim_{x\\to 0}\\frac{1}{x+1}=1,$$\n$$\\lim_{x\\to 1}f(x)=\\lim_{x\\to 1}\\frac{e^{x\\ln|x|}-1}{x(x+1)\\ln|x|}=\\lim_{x\\to 1}\\frac{x\\ln|x|}{x(x+1)\\ln|x|}=\\lim_{x\\to 1}\\frac{1}{x+1}=\\frac{1}{2},$$\n则 $x=0$ 和 $x=1$ 为可去间断点，故应选 (C).",
+      "answer": "(C)",
+      "image_region": null,
+      "flag": null
+    },
+    {
+      "id": "1.6-真题-2009",
+      "part": "真题自测",
+      "no": "2009",
+      "stem": "函数 $f(x)=\\dfrac{x-x^{3}}{\\sin\\pi x}$ 的可去间断点的个数为（　）.\n(A) $1$　　(B) $2$　　(C) $3$　　(D) 无穷多个",
+      "book_page": 62,
+      "scan_page": 68,
+      "solution": "$x=0$，$\\pm 1$，$\\pm 2$，$\\cdots$.\n$$\\lim_{x\\to 0}f(x)=\\lim_{x\\to 0}\\frac{x}{\\pi x}=\\frac{1}{\\pi}，x=0 \\text{ 为可去间断点}.$$\n$$\\lim_{x\\to 1}f(x)=\\lim_{x\\to 1}\\frac{x(1-x)(1+x)}{\\sin \\pi x}=2\\lim_{x\\to 1}\\frac{1-x}{\\sin \\pi x}\\stackrel{L'}{=}2\\lim_{x\\to 1}\\frac{-1}{\\pi\\cos \\pi x}=\\frac{2}{\\pi}，$$\n$$\\lim_{x\\to -1}f(x)=\\lim_{x\\to -1}\\frac{x(1-x)(1+x)}{\\sin \\pi x}=-2\\lim_{x\\to -1}\\frac{1+x}{\\sin \\pi x}\\stackrel{L'}{=}-2\\lim_{x\\to -1}\\frac{1}{\\pi\\cos \\pi x}=\\frac{2}{\\pi}，$$\n$x=\\pm 1$ 为可去间断点.\n$x=k\\ (k=\\pm 2，\\pm 3，\\cdots)$，$\\lim\\limits_{x\\to k}f(x)=\\infty$.\n故选 (C).",
+      "answer": "(C)",
+      "image_region": null,
+      "flag": null
+    },
+    {
+      "id": "1.6-真题-1998",
+      "part": "真题自测",
+      "no": "1998",
+      "stem": "求函数 $f(x)=(1+x)^{\\frac{x}{\\tan\\left(x-\\frac{\\pi}{4}\\right)}}$ 在区间 $(0,2\\pi)$ 内的间断点，并判断其类型.",
+      "book_page": 62,
+      "scan_page": 68,
+      "solution": "$x=\\dfrac{\\pi}{4}$，$\\dfrac{3}{4}\\pi$，$\\dfrac{5}{4}\\pi$，$\\dfrac{7}{4}\\pi$.\n$$\\lim_{x\\to\\frac{\\pi}{4}^{+}}f(x)=+\\infty，x=\\frac{\\pi}{4} \\text{ 为无穷间断点}.$$\n$$\\lim_{x\\to\\frac{3}{4}\\pi}f(x)=\\left(1+\\frac{3}{4}\\pi\\right)^{0}=1，x=\\frac{3}{4}\\pi \\text{ 为可去间断点}.$$\n$$\\lim_{x\\to\\frac{5}{4}\\pi^{+}}f(x)=+\\infty，x=\\frac{5}{4}\\pi \\text{ 为无穷间断点}.$$\n$$\\lim_{x\\to\\frac{7}{4}\\pi}f(x)=\\left(1+\\frac{7}{4}\\pi\\right)^{0}=1，x=\\frac{7}{4}\\pi \\text{ 为可去间断点}.$$",
+      "answer": "$x=\\frac{\\pi}{4}$ 与 $x=\\frac{5}{4}\\pi$ 为无穷间断点（第二类）；$x=\\frac{3}{4}\\pi$ 与 $x=\\frac{7}{4}\\pi$ 为可去间断点（第一类）",
+      "image_region": null,
+      "flag": null
+    }
+  ]
+}

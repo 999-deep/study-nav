@@ -1,0 +1,7 @@
+# 原始素材不入库（版权与体积考虑）
+*.pdf
+work/pages/
+work/katex.tgz
+work/survey.json
+work/inspect_*.py
+__pycache__/

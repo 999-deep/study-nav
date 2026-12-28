@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>第17章 多元函数积分学的预备知识 · 2026张宇考研数学1000题 刷题版</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<link rel="stylesheet" href="../assets/style.css?v6">
+</head>
+<body data-page="chapter">
+<header class="topbar">
+  <button id="menu-toggle" class="menu-btn" title="打开目录">☰ 目录</button>
+  <a class="back-home" href="../index.html">← 总目录</a>
+  <div class="top-title">强化篇 · 第17章 多元函数积分学的预备知识<span class="top-count">（15题）</span></div>
+  <a class="lib-link" href="../collections.html">📚 收藏库</a>
+  <button id="theme-toggle" class="theme-btn" title="切换夜间模式">🌙</button>
+</header>
+<div class="layout">
+  <aside class="sidebar" id="sidebar">
+    <div class="side-brand">
+      <a class="side-brand-name" href="../index.html">张宇1000题</a>
+      <span class="side-brand-sub">数学一 · 1307题 · 71章</span>
+    </div>
+    <nav class="toc-nav"><div class="toc-l1 closed" data-target="toc-p0" style="--acc:#1a6fb8;--acc-12:rgba(26,111,184,.12);--acc-22:rgba(26,111,184,.22);--acc-35:rgba(26,111,184,.35)" role="button" tabindex="0"><span class="toc-caret">▾</span><span class="toc-part-icon">📘</span><span class="toc-l1-name">基础篇</span><span class="toc-l1-count">31</span></div><div class="toc-group" id="toc-p0" style="--acc:#1a6fb8;--acc-12:rgba(26,111,184,.12);--acc-22:rgba(26,111,184,.22);--acc-35:rgba(26,111,184,.35)"><div class="toc-group-inner"><div class="toc-l2 closed" data-target="toc-p0-s0" role="button" tabindex="0"><span class="toc-caret">▾</span>高等数学<span class="toc-l1-count">19</span></div><div class="toc-group toc-sub" id="toc-p0-s0" style="--acc:#1a6fb8;--acc-12:rgba(26,111,184,.12);--acc-22:rgba(26,111,184,.22);--acc-35:rgba(26,111,184,.35)"><div class="toc-group-inner"><a class="toc-l3" href="chapter-01.html" title="零基础（16题）"><span class="toc-num">0</span><span class="toc-name">零基础</span><span class="toc-qc">16</span></a><a class="toc-l3" href="chapter-02.html" title="第1章 函数极限与连续（23题）"><span class="toc-num">1</span><span class="toc-name">函数极限与连续</span><span class="toc-qc">23</span></a><a class="toc-l3" href="chapter-03.html" title="第2章 数列极限（12题）"><span class="toc-num">2</span><span class="toc-name">数列极限</span><span class="toc-qc">12</span></a><a class="toc-l3" href="chapter-04.html" title="第3章 一元函数微分学的概念（16题）"><span class="toc-num">3</span><span class="toc-name">一元函数微分学的概念</span><span class="toc-qc">16</span></a><a class="toc-l3" href="chapter-05.html" title="第4章 一元函数微分学的计算（16题）"><span class="toc-num">4</span><span class="toc-name">一元函数微分学的计算</span><span class="toc-qc">16</span></a><a class="toc-l3" href="chapter-06.html" title="第5章 一元函数微分学的应用(一)——几何应用（23题）"><span class="toc-num">5</span><span class="toc-name">一元函数微分学的应用(一)——几何应用</span><span class="toc-qc">23</span></a><a class="toc-l3" href="chapter-07.html" title="第6章 一元函数微分学的应用(二)——中值定理、微分等式与微分不等式（22题）"><span class="toc-num">6</span><span class="toc-name">一元函数微分学的应用(二)——中值定理、微分等式与微分不等式</span><span class="toc-qc">22</span></a><a class="toc-l3" href="chapter-08.html" title="第7章 一元函数微分学的应用(三)——物理应用（5题）"><span class="toc-num">7</span><span class="toc-name">一元函数微分学的应用(三)——物理应用</span><span class="toc-qc">5</span></a><a class="toc-l3" href="chapter-09.html" title="第8章 一元函数积分学的概念与性质（25题）"><span class="toc-num">8</span><span class="toc-name">一元函数积分学的概念与性质</span><span class="toc-qc">25</span></a><a class="toc-l3" href="chapter-10.html" title="第9章 一元函数积分学的计算（36题）"><span class="toc-num">9</span><span class="toc-name">一元函数积分学的计算</span><span class="toc-qc">36</span></a><a class="toc-l3" href="chapter-11.html" title="第10章 一元函数积分学的应用(一)——几何应用（20题）"><span class="toc-num">10</span><span class="toc-name">一元函数积分学的应用(一)——几何应用</span><span class="toc-qc">20</span></a><a class="toc-l3" href="chapter-12.html" title="第11章 一元函数积分学的应用(二)——积分等式与积分不等式（11题）"><span class="toc-num">11</span><span class="toc-name">一元函数积分学的应用(二)——积分等式与积分不等式</span><span class="toc-qc">11</span></a><a class="toc-l3" href="chapter-13.html" title="第12章 一元函数积分学的应用(三)——物理应用（8题）"><span class="toc-num">12</span><span class="toc-name">一元函数积分学的应用(三)——物理应用</span><span class="toc-qc">8</span></a><a class="toc-l3" href="chapter-14.html" title="第13章 多元函数微分学（27题）"><span class="toc-num">13</span><span class="toc-name">多元函数微分学</span><span class="toc-qc">27</span></a><a class="toc-l3" href="chapter-15.html" title="第14章 二重积分（24题）"><span class="toc-num">14</span><span class="toc-name">二重积分</span><span class="toc-qc">24</span></a><a class="toc-l3" href="chapter-16.html" title="第15章 微分方程（21题）"><span class="toc-num">15</span><span class="toc-name">微分方程</span><span class="toc-qc">21</span></a><a class="toc-l3" href="chapter-17.html" title="第16章 无穷级数（17题）"><span class="toc-num">16</span><span class="toc-name">无穷级数</span><span class="toc-qc">17</span></a><a class="toc-l3" href="chapter-18.html" title="第17章 多元函数积分学的预备知识（14题）"><span class="toc-num">17</span><span class="toc-name">多元函数积分学的预备知识</span><span class="toc-qc">14</span></a><a class="toc-l3" href="chapter-19.html" title="第18章 多元函数积分学（15题）"><span class="toc-num">18</span><span class="toc-name">多元函数积分学</span><span class="toc-qc">15</span></a></div></div><div class="toc-l2 closed" data-target="toc-p0-s1" role="button" tabindex="0"><span class="toc-caret">▾</span>线性代数<span class="toc-l1-count">6</span></div><div class="toc-group toc-sub" id="toc-p0-s1" style="--acc:#1a6fb8;--acc-12:rgba(26,111,184,.12);--acc-22:rgba(26,111,184,.22);--acc-35:rgba(26,111,184,.35)"><div class="toc-group-inner"><a class="toc-l3" href="chapter-20.html" title="第1章 行列式（10题）"><span class="toc-num">1</span><span class="toc-name">行列式</span><span class="toc-qc">10</span></a><a class="toc-l3" href="chapter-21.html" title="第2章 矩阵（17题）"><span class="toc-num">2</span><span class="toc-name">矩阵</span><span class="toc-qc">17</span></a><a class="toc-l3" href="chapter-22.html" title="第3章 向量组（11题）"><span class="toc-num">3</span><span class="toc-name">向量组</span><span class="toc-qc">11</span></a><a class="toc-l3" href="chapter-23.html" title="第4章 线性方程组（14题）"><span class="toc-num">4</span><span class="toc-name">线性方程组</span><span class="toc-qc">14</span></a><a class="toc-l3" href="chapter-24.html" title="第5章 特征值与特征向量（22题）"><span class="toc-num">5</span><span class="toc-name">特征值与特征向量</span><span class="toc-qc">22</span></a><a class="toc-l3" href="chapter-25.html" title="第6章 二次型（24题）"><span class="toc-num">6</span><span class="toc-name">二次型</span><span class="toc-qc">24</span></a></div></div><div class="toc-l2 closed" data-target="toc-p0-s2" role="button" tabindex="0"><span class="toc-caret">▾</span>概率论与数理统计<span class="toc-l1-count">6</span></div><div class="toc-group toc-sub" id="toc-p0-s2" style="--acc:#1a6fb8;--acc-12:rgba(26,111,184,.12);--acc-22:rgba(26,111,184,.22);--acc-35:rgba(26,111,184,.35)"><div class="toc-group-inner"><a class="toc-l3" href="chapter-26.html" title="第1章 随机事件与概率（13题）"><span class="toc-num">1</span><span class="toc-name">随机事件与概率</span><span class="toc-qc">13</span></a><a class="toc-l3" href="chapter-27.html" title="第2章 一维随机变量及其分布（11题）"><span class="toc-num">2</span><span class="toc-name">一维随机变量及其分布</span><span class="toc-qc">11</span></a><a class="toc-l3" href="chapter-28.html" title="第3章 多维随机变量及其分布（14题）"><span class="toc-num">3</span><span class="toc-name">多维随机变量及其分布</span><span class="toc-qc">14</span></a><a class="toc-l3" href="chapter-29.html" title="第4章 随机变量的数字特征（19题）"><span class="toc-num">4</span><span class="toc-name">随机变量的数字特征</span><span class="toc-qc">19</span></a><a class="toc-l3" href="chapter-30.html" title="第5章 大数定律与中心极限定理（6题）"><span class="toc-num">5</span><span class="toc-name">大数定律与中心极限定理</span><span class="toc-qc">6</span></a><a class="toc-l3" href="chapter-31.html" title="第6章 数理统计（24题）"><span class="toc-num">6</span><span class="toc-name">数理统计</span><span class="toc-qc">24</span></a></div></div></div></div><div class="toc-l1 has-cur" data-target="toc-p1" style="--acc:#e67e22;--acc-12:rgba(230,126,34,.12);--acc-22:rgba(230,126,34,.22);--acc-35:rgba(230,126,34,.35)" role="button" tabindex="0"><span class="toc-caret">▾</span><span class="toc-part-icon">🔥</span><span class="toc-l1-name">强化篇</span><span class="toc-l1-count">36</span></div><div class="toc-group open" id="toc-p1" style="--acc:#e67e22;--acc-12:rgba(230,126,34,.12);--acc-22:rgba(230,126,34,.22);--acc-35:rgba(230,126,34,.35)"><div class="toc-group-inner"><div class="toc-l2 has-cur" data-target="toc-p1-s0" role="button" tabindex="0"><span class="toc-caret">▾</span>高等数学<span class="toc-l1-count">18</span></div><div class="toc-group toc-sub open" id="toc-p1-s0" style="--acc:#e67e22;--acc-12:rgba(230,126,34,.12);--acc-22:rgba(230,126,34,.22);--acc-35:rgba(230,126,34,.35)"><div class="toc-group-inner"><a class="toc-l3" href="chapter-32.html" title="第1章 函数极限与连续（42题）"><span class="toc-num">1</span><span class="toc-name">函数极限与连续</span><span class="toc-qc">42</span></a><a class="toc-l3" href="chapter-33.html" title="第2章 数列极限（15题）"><span class="toc-num">2</span><span class="toc-name">数列极限</span><span class="toc-qc">15</span></a><a class="toc-l3" href="chapter-34.html" title="第3章 一元函数微分学的概念（25题）"><span class="toc-num">3</span><span class="toc-name">一元函数微分学的概念</span><span class="toc-qc">25</span></a><a class="toc-l3" href="chapter-35.html" title="第4章 一元函数微分学的计算（17题）"><span class="toc-num">4</span><span class="toc-name">一元函数微分学的计算</span><span class="toc-qc">17</span></a><a class="toc-l3" href="chapter-36.html" title="第5章 一元函数微分学的应用(一)——几何应用（43题）"><span class="toc-num">5</span><span class="toc-name">一元函数微分学的应用(一)——几何应用</span><span class="toc-qc">43</span></a><a class="toc-l3" href="chapter-37.html" title="第6章 一元函数微分学的应用(二)——中值定理、微分等式与微分不等式（28题）"><span class="toc-num">6</span><span class="toc-name">一元函数微分学的应用(二)——中值定理、微分等式与微分不等式</span><span class="toc-qc">28</span></a><a class="toc-l3" href="chapter-38.html" title="第7章 一元函数微分学的应用(三)——物理应用（2题）"><span class="toc-num">7</span><span class="toc-name">一元函数微分学的应用(三)——物理应用</span><span class="toc-qc">2</span></a><a class="toc-l3" href="chapter-39.html" title="第8章 一元函数积分学的概念与性质（19题）"><span class="toc-num">8</span><span class="toc-name">一元函数积分学的概念与性质</span><span class="toc-qc">19</span></a><a class="toc-l3" href="chapter-40.html" title="第9章 一元函数积分学的计算（28题）"><span class="toc-num">9</span><span class="toc-name">一元函数积分学的计算</span><span class="toc-qc">28</span></a><a class="toc-l3" href="chapter-41.html" title="第10章 一元函数积分学的应用(一)——几何应用（26题）"><span class="toc-num">10</span><span class="toc-name">一元函数积分学的应用(一)——几何应用</span><span class="toc-qc">26</span></a><a class="toc-l3" href="chapter-42.html" title="第11章 一元函数积分学的应用(二)——积分等式与积分不等式（9题）"><span class="toc-num">11</span><span class="toc-name">一元函数积分学的应用(二)——积分等式与积分不等式</span><span class="toc-qc">9</span></a><a class="toc-l3" href="chapter-43.html" title="第12章 一元函数积分学的应用(三)——物理应用（5题）"><span class="toc-num">12</span><span class="toc-name">一元函数积分学的应用(三)——物理应用</span><span class="toc-qc">5</span></a><a class="toc-l3" href="chapter-44.html" title="第13章 多元函数微分学（52题）"><span class="toc-num">13</span><span class="toc-name">多元函数微分学</span><span class="toc-qc">52</span></a><a class="toc-l3" href="chapter-45.html" title="第14章 二重积分（41题）"><span class="toc-num">14</span><span class="toc-name">二重积分</span><span class="toc-qc">41</span></a><a class="toc-l3" href="chapter-46.html" title="第15章 微分方程（52题）"><span class="toc-num">15</span><span class="toc-name">微分方程</span><span class="toc-qc">52</span></a><a class="toc-l3" href="chapter-47.html" title="第16章 无穷级数（43题）"><span class="toc-num">16</span><span class="toc-name">无穷级数</span><span class="toc-qc">43</span></a><a class="toc-l3 cur" href="chapter-48.html" aria-current="page" title="第17章 多元函数积分学的预备知识（15题）"><span class="toc-num">17</span><span class="toc-name">多元函数积分学的预备知识</span><span class="toc-qc">15</span></a><div class="toc-qs"><span class="toc-qs-label">本章题目</span><div class="toc-qs-grid"><a class="nav-no" href="#q1">1</a><a class="nav-no" href="#q2">2</a><a class="nav-no" href="#q3">3</a><a class="nav-no" href="#q4">4</a><a class="nav-no" href="#q5">5</a><a class="nav-no" href="#q6">6</a><a class="nav-no" href="#q7">7</a><a class="nav-no" href="#q8">8</a><a class="nav-no" href="#q9">9</a><a class="nav-no" href="#q10">10</a><a class="nav-no" href="#q11">11</a><a class="nav-no" href="#q12">12</a><a class="nav-no" href="#q13">13</a><a class="nav-no" href="#q14">14</a><a class="nav-no" href="#q15">15</a></div></div><a class="toc-l3" href="chapter-49.html" title="第18章 多元函数积分学（29题）"><span class="toc-num">18</span><span class="toc-name">多元函数积分学</span><span class="toc-qc">29</span></a></div></div><div class="toc-l2 closed" data-target="toc-p1-s1" role="button" tabindex="0"><span class="toc-caret">▾</span>线性代数<span class="toc-l1-count">9</span></div><div class="toc-group toc-sub" id="toc-p1-s1" style="--acc:#e67e22;--acc-12:rgba(230,126,34,.12);--acc-22:rgba(230,126,34,.22);--acc-35:rgba(230,126,34,.35)"><div class="toc-group-inner"><a class="toc-l3" href="chapter-50.html" title="第1章 行列式（8题）"><span class="toc-num">1</span><span class="toc-name">行列式</span><span class="toc-qc">8</span></a><a class="toc-l3" href="chapter-51.html" title="第2章 余子式和代数余子式的计算（3题）"><span class="toc-num">2</span><span class="toc-name">余子式和代数余子式的计算</span><span class="toc-qc">3</span></a><a class="toc-l3" href="chapter-52.html" title="第3章 矩阵运算（12题）"><span class="toc-num">3</span><span class="toc-name">矩阵运算</span><span class="toc-qc">12</span></a><a class="toc-l3" href="chapter-53.html" title="第4章 矩阵的秩（5题）"><span class="toc-num">4</span><span class="toc-name">矩阵的秩</span><span class="toc-qc">5</span></a><a class="toc-l3" href="chapter-54.html" title="第5章 线性方程组（10题）"><span class="toc-num">5</span><span class="toc-name">线性方程组</span><span class="toc-qc">10</span></a><a class="toc-l3" href="chapter-55.html" title="第6章 向量组（9题）"><span class="toc-num">6</span><span class="toc-name">向量组</span><span class="toc-qc">9</span></a><a class="toc-l3" href="chapter-56.html" title="第7章 特征值与特征向量（9题）"><span class="toc-num">7</span><span class="toc-name">特征值与特征向量</span><span class="toc-qc">9</span></a><a class="toc-l3" href="chapter-57.html" title="第8章 相似理论（22题）"><span class="toc-num">8</span><span class="toc-name">相似理论</span><span class="toc-qc">22</span></a><a class="toc-l3" href="chapter-58.html" title="第9章 二次型（24题）"><span class="toc-num">9</span><span class="toc-name">二次型</span><span class="toc-qc">24</span></a></div></div><div class="toc-l2 closed" data-target="toc-p1-s2" role="button" tabindex="0"><span class="toc-caret">▾</span>概率论与数理统计<span class="toc-l1-count">9</span></div><div class="toc-group toc-sub" id="toc-p1-s2" style="--acc:#e67e22;--acc-12:rgba(230,126,34,.12);--acc-22:rgba(230,126,34,.22);--acc-35:rgba(230,126,34,.35)"><div class="toc-group-inner"><a class="toc-l3" href="chapter-59.html" title="第1章 随机事件和概率（5题）"><span class="toc-num">1</span><span class="toc-name">随机事件和概率</span><span class="toc-qc">5</span></a><a class="toc-l3" href="chapter-60.html" title="第2章 一维随机变量及其分布（4题）"><span class="toc-num">2</span><span class="toc-name">一维随机变量及其分布</span><span class="toc-qc">4</span></a><a class="toc-l3" href="chapter-61.html" title="第3章 一维随机变量函数的分布（4题）"><span class="toc-num">3</span><span class="toc-name">一维随机变量函数的分布</span><span class="toc-qc">4</span></a><a class="toc-l3" href="chapter-62.html" title="第4章 多维随机变量及其分布（6题）"><span class="toc-num">4</span><span class="toc-name">多维随机变量及其分布</span><span class="toc-qc">6</span></a><a class="toc-l3" href="chapter-63.html" title="第5章 多维随机变量函数的分布（11题）"><span class="toc-num">5</span><span class="toc-name">多维随机变量函数的分布</span><span class="toc-qc">11</span></a><a class="toc-l3" href="chapter-64.html" title="第6章 数字特征（22题）"><span class="toc-num">6</span><span class="toc-name">数字特征</span><span class="toc-qc">22</span></a><a class="toc-l3" href="chapter-65.html" title="第7章 大数定律与中心极限定理（3题）"><span class="toc-num">7</span><span class="toc-name">大数定律与中心极限定理</span><span class="toc-qc">3</span></a><a class="toc-l3" href="chapter-66.html" title="第8章 统计量及其分布（7题）"><span class="toc-num">8</span><span class="toc-name">统计量及其分布</span><span class="toc-qc">7</span></a><a class="toc-l3" href="chapter-67.html" title="第9章 参数估计与假设检验（28题）"><span class="toc-num">9</span><span class="toc-name">参数估计与假设检验</span><span class="toc-qc">28</span></a></div></div></div></div><div class="toc-l1 closed" data-target="toc-p2" style="--acc:#8e44ad;--acc-12:rgba(142,68,173,.12);--acc-22:rgba(142,68,173,.22);--acc-35:rgba(142,68,173,.35)" role="button" tabindex="0"><span class="toc-caret">▾</span><span class="toc-part-icon">🧩</span><span class="toc-l1-name">综合篇</span><span class="toc-l1-count">4</span></div><div class="toc-group" id="toc-p2" style="--acc:#8e44ad;--acc-12:rgba(142,68,173,.12);--acc-22:rgba(142,68,173,.22);--acc-35:rgba(142,68,173,.35)"><div class="toc-group-inner"><a class="toc-l3" href="chapter-68.html" title="测试卷一（22题）"><span class="toc-num">一</span><span class="toc-name">测试卷</span><span class="toc-qc">22</span></a><a class="toc-l3" href="chapter-69.html" title="测试卷二（22题）"><span class="toc-num">二</span><span class="toc-name">测试卷</span><span class="toc-qc">22</span></a><a class="toc-l3" href="chapter-70.html" title="测试卷三（22题）"><span class="toc-num">三</span><span class="toc-name">测试卷</span><span class="toc-qc">22</span></a><a class="toc-l3" href="chapter-71.html" title="测试卷四（22题）"><span class="toc-num">四</span><span class="toc-name">测试卷</span><span class="toc-qc">22</span></a></div></div></nav>
+  </aside>
+  <main class="content" id="content">
+
+<article class="question" id="q1" data-no="1">
+  <header class="q-head">
+    <span class="q-no">1</span>
+    <span class="q-kind">选择题</span>
+    <span class="star-group">
+      <button class="star-btn wrong-btn" data-cid="48" data-no="1" data-type="wrong" title="收录进错题库">✗</button>
+      <button class="star-btn good-btn" data-cid="48" data-no="1" data-type="good" title="收录进好题库">★</button>
+    </span>
+    <button class="done-btn" data-cid="48" data-no="1" title="标记本题已做">已做</button>
+  </header>
+  <div class="q-stem">设 $f(x,y)=\mathrm{e}^{-(x^2+y^2)}$，曲线 $y=y(x)$ 上任一点 $P$ 的切线方向始终指向 $f(x,y)$ 变化率最大的方向，且 $y(1)=2$，则 $y(x)=$（　）.<div class="options"><span class="opt"><b class="opt-key">(A)</b><span class="opt-val">$2x^2$</span></span><span class="opt"><b class="opt-key">(B)</b><span class="opt-val">$x^2+x$</span></span><span class="opt"><b class="opt-key">(C)</b><span class="opt-val">$\mathrm{e}^{-x^2+1}+x$</span></span><span class="opt"><b class="opt-key">(D)</b><span class="opt-val">$2\mathrm{e}^{-x^2+1}$</span></span></div></div>
+  <div class="divider" aria-hidden="true"></div>
+  <section class="analysis" data-open="true">
+    <button class="fold-btn" aria-expanded="true">【解析】<span class="fold-text">收起解析</span></button>
+    <div class="analysis-wrap"><div class="analysis-inner"><div class="analysis-body">曲线 $y=y(x)$ 上任一点 $P(x,y)$ 处的切线方向为 $(\mathrm{d}x,\mathrm{d}y)$，且 $f(x,y)$ 变化率最大的方向为
+$$\mathbf{grad}\ f=\frac{\partial f}{\partial x}\boldsymbol{i}+\frac{\partial f}{\partial y}\boldsymbol{j}=\mathrm{e}^{-(x^2+2y^2)}\cdot(-2x\boldsymbol{i}-4y\boldsymbol{j}).$$
+由题意得，$\frac{\mathrm{d}x}{-2x}=\frac{\mathrm{d}y}{-4y}$，则 $\ln|y|=\ln C_1+\ln x^2$，解得 $y=Cx^2$. 又 $y(1)=2$，即 $C=2$，于是 $y=2x^2$.</div><div class="answer-line"><span class="answer-label">最终答案</span><span class="answer-body">(A)</span></div></div></div>
+  </section>
+</article>
+<article class="question" id="q2" data-no="2">
+  <header class="q-head">
+    <span class="q-no">2</span>
+    <span class="q-kind">解答题</span>
+    <span class="star-group">
+      <button class="star-btn wrong-btn" data-cid="48" data-no="2" data-type="wrong" title="收录进错题库">✗</button>
+      <button class="star-btn good-btn" data-cid="48" data-no="2" data-type="good" title="收录进好题库">★</button>
+    </span>
+    <button class="done-btn" data-cid="48" data-no="2" title="标记本题已做">已做</button>
+  </header>
+  <div class="q-stem">求曲面 $4z=3x^2-2xy+3y^2$ 上的点到平面 $x+y-4z=1$ 的最短距离.</div>
+  <div class="divider" aria-hidden="true"></div>
+  <section class="analysis" data-open="true">
+    <button class="fold-btn" aria-expanded="true">【解析】<span class="fold-text">收起解析</span></button>
+    <div class="analysis-wrap"><div class="analysis-inner"><div class="analysis-body">曲面上的点设为 $(x,y,z)$，它到平面 $x+y-4z-1=0$ 的距离为
+$$d=\frac{\big|x+y-4z-1\big|}{\sqrt{1^2+1^2+(-4)^2}}.$$
+在约束条件 $3x^2-2xy+3y^2-4z=0$ 上求 $d$ 的最小值等价于求 $S=(x+y-4z-1)^2$ 在上述约束条件下的最小值.
+构造辅助函数
+$$F(x,y,z,\lambda)=(x+y-4z-1)^2+\lambda(3x^2-2xy+3y^2-4z),$$
+令
+$$\begin{cases}\frac{\partial F}{\partial x}=2(x+y-4z-1)+6\lambda x-2\lambda y=0,\\\frac{\partial F}{\partial y}=2(x+y-4z-1)-2\lambda x+6\lambda y=0,\\\frac{\partial F}{\partial z}=-8(x+y-4z-1)-4\lambda=0,\\\frac{\partial F}{\partial \lambda}=3x^2-2xy+3y^2-4z=0,\end{cases}$$
+解得 $x=\frac{1}{4}$，$y=\frac{1}{4}$，$z=\frac{1}{16}$.
+根据几何意义，此点到平面 $x+y-4z-1=0$ 的距离最小，即
+$$d_{\min}=\frac{\Big|\frac{1}{4}+\frac{1}{4}-\frac{1}{4}-1\Big|}{\sqrt{1^2+1^2+(-4)^2}}=\frac{\frac{3}{4}}{3\sqrt{2}}=\frac{1}{4\sqrt{2}}.$$</div></div></div>
+  </section>
+</article>
+<article class="question" id="q3" data-no="3">
+  <header class="q-head">
+    <span class="q-no">3</span>
+    <span class="q-kind">填空题</span>
+    <span class="star-group">
+      <button class="star-btn wrong-btn" data-cid="48" data-no="3" data-type="wrong" title="收录进错题库">✗</button>
+      <button class="star-btn good-btn" data-cid="48" data-no="3" data-type="good" title="收录进好题库">★</button>
+    </span>
+    <button class="done-btn" data-cid="48" data-no="3" title="标记本题已做">已做</button>
+  </header>
+  <div class="q-stem">空间曲线 $L:\begin{cases}y^2=z,\\x=2(y-1)\end{cases}$ 在 $y=1$ 处的切线方程为 ______.</div>
+  <div class="divider" aria-hidden="true"></div>
+  <section class="analysis" data-open="true">
+    <button class="fold-btn" aria-expanded="true">【解析】<span class="fold-text">收起解析</span></button>
+    <div class="analysis-wrap"><div class="analysis-inner"><div class="analysis-body">将 $L$ 写成以 $z$ 为参数的方程，则 $L:\begin{cases}x=2(\sqrt{z}-1),\\y=\sqrt{z},\\z=z,\end{cases}$ 于是 $\begin{cases}x'_z=\frac{1}{\sqrt{z}},\\y'_z=\frac{1}{2\sqrt{z}},\\z'_z=1,\end{cases}$ 当 $y=1$ 时，$x=0$，$z=1$，于是该点处切线的方向向量为 $\left(1,\frac{1}{2},1\right)$，故切线方程为 $\frac{x-0}{1}=\frac{y-1}{\frac{1}{2}}=\frac{z-1}{1}$.</div><div class="answer-line"><span class="answer-label">最终答案</span><span class="answer-body">$\frac{x-0}{1}=\frac{y-1}{\frac{1}{2}}=\frac{z-1}{1}$</span></div></div></div>
+  </section>
+</article>
+<article class="question" id="q4" data-no="4">
+  <header class="q-head">
+    <span class="q-no">4</span>
+    <span class="q-kind">填空题</span>
+    <span class="star-group">
+      <button class="star-btn wrong-btn" data-cid="48" data-no="4" data-type="wrong" title="收录进错题库">✗</button>
+      <button class="star-btn good-btn" data-cid="48" data-no="4" data-type="good" title="收录进好题库">★</button>
+    </span>
+    <button class="done-btn" data-cid="48" data-no="4" title="标记本题已做">已做</button>
+  </header>
+  <div class="q-stem">曲线 $\begin{cases}x^2+2y^2+3z^2=6,\\x+y+z=3\end{cases}$ 在点 $(1,1,1)$ 处的切线方程为 ______.</div>
+  <div class="divider" aria-hidden="true"></div>
+  <section class="analysis" data-open="true">
+    <button class="fold-btn" aria-expanded="true">【解析】<span class="fold-text">收起解析</span></button>
+    <div class="analysis-wrap"><div class="analysis-inner"><div class="analysis-body">方程 $\begin{cases}x^2+2y^2+3z^2=6,\\x+y+z=3\end{cases}$ 两边对 $x$ 求导得
+$$\begin{cases}2x+4y\dfrac{\mathrm{d}y}{\mathrm{d}x}+6z\dfrac{\mathrm{d}z}{\mathrm{d}x}=0,\\[2mm]1+\dfrac{\mathrm{d}y}{\mathrm{d}x}+\dfrac{\mathrm{d}z}{\mathrm{d}x}=0,\end{cases}$$ 则 $\begin{cases}4\dfrac{\mathrm{d}y}{\mathrm{d}x}\Big|_{(1,1,1)}+6\dfrac{\mathrm{d}z}{\mathrm{d}x}\Big|_{(1,1,1)}=-2,\\[2mm]\dfrac{\mathrm{d}y}{\mathrm{d}x}\Big|_{(1,1,1)}+\dfrac{\mathrm{d}z}{\mathrm{d}x}\Big|_{(1,1,1)}=-1,\end{cases}$
+解得 $\dfrac{\mathrm{d}y}{\mathrm{d}x}\Big|_{(1,1,1)}=-2$，$\dfrac{\mathrm{d}z}{\mathrm{d}x}\Big|_{(1,1,1)}=1$. 故曲线在点 $(1,1,1)$ 处的切向量为
+$$\boldsymbol{l}=\left(1,\frac{\mathrm{d}y}{\mathrm{d}x}\Big|_{(1,1,1)},\frac{\mathrm{d}z}{\mathrm{d}x}\Big|_{(1,1,1)}\right)=(1,-2,1).$$
+于是，曲线在点 $(1,1,1)$ 处的切线方程为 $\frac{x-1}{1}=\frac{y-1}{-2}=\frac{z-1}{1}$.</div><div class="answer-line"><span class="answer-label">最终答案</span><span class="answer-body">$\frac{x-1}{1}=\frac{y-1}{-2}=\frac{z-1}{1}$</span></div></div></div>
+  </section>
+</article>
+<article class="question" id="q5" data-no="5">
+  <header class="q-head">
+    <span class="q-no">5</span>
+    <span class="q-kind">解答题</span>
+    <span class="star-group">
+      <button class="star-btn wrong-btn" data-cid="48" data-no="5" data-type="wrong" title="收录进错题库">✗</button>
+      <button class="star-btn good-btn" data-cid="48" data-no="5" data-type="good" title="收录进好题库">★</button>
+    </span>
+    <button class="done-btn" data-cid="48" data-no="5" title="标记本题已做">已做</button>
+  </header>
+  <div class="q-stem">求抛物面 $\Sigma:z=x^2+y^2$ 上的点到空间图形 $\Omega:x^2+y^2\leqslant z\leqslant 1$ 的形心的最短距离.</div>
+  <div class="divider" aria-hidden="true"></div>
+  <section class="analysis" data-open="true">
+    <button class="fold-btn" aria-expanded="true">【解析】<span class="fold-text">收起解析</span></button>
+    <div class="analysis-wrap"><div class="analysis-inner"><div class="analysis-body">空间图形 $\Omega$ 如图所示，可知【图】抛物面 $z=x^2+y^2$ 与平面 $z=1$ 围成的旋转体，$z$ 轴竖直向上，标注高度 1，原点为 $O$
+$$\bar{x}=\bar{y}=0,$$
+$$\bar{z}=\frac{\iiint\limits_{\Omega}z\mathrm{d}v}{\iiint\limits_{\Omega}\mathrm{d}v}=\frac{\iint\limits_{x^2+y^2\leqslant 1}\mathrm{d}\sigma\int_{x^2+y^2}^{1}z\mathrm{d}z}{\iint\limits_{x^2+y^2\leqslant 1}\mathrm{d}\sigma\int_{x^2+y^2}^{1}\mathrm{d}z}=\frac{\int_{0}^{2\pi}\mathrm{d}\theta\int_{0}^{1}\frac{1}{2}(1-r^2)r\mathrm{d}r}{\int_{0}^{2\pi}\mathrm{d}\theta\int_{0}^{1}(1-r^2)r\mathrm{d}r}=\frac{2}{3},$$
+故形心为 $P\left(0,0,\frac{2}{3}\right)$，因此抛物面 $\Sigma$ 上任一点 $(x,y,z)$ 到点 $P$ 的距离为
+$$d=\sqrt{(x-0)^2+(y-0)^2+\left(z-\frac{2}{3}\right)^2}=\sqrt{x^2+y^2+\left(z-\frac{2}{3}\right)^2}.$$
+故问题转化为求 $u=x^2+y^2+\left(z-\frac{2}{3}\right)^2$ 在约束条件 $x^2+y^2=z$ 下的最小值，设
+$$F(x,y,z,\lambda)=x^2+y^2+\left(z-\frac{2}{3}\right)^2+\lambda(x^2+y^2-z),$$
+令
+$$\begin{cases}F'_x=2x+2\lambda x=0,\\F'_y=2y+2\lambda y=0,\\F'_z=2\left(z-\frac{2}{3}\right)-\lambda=0,\\F'_{\lambda}=x^2+y^2-z=0,\end{cases}$$
+解得 $x^2+y^2=\frac{1}{6}$，$z=\frac{1}{6}$ 或 $x=y=z=0$. 由题设可知最短距离必存在，且
+$$d\Big|_{\substack{x^2+y^2=\frac{1}{6}\\ z=\frac{1}{6}}}=\frac{\sqrt{15}}{6}&lt;d\Big|_{(0,0,0)}=\frac{2}{3},$$
+故
+$$d_{\min}=\frac{\sqrt{15}}{6}.$$</div></div></div>
+  </section>
+</article>
+<article class="question" id="q6" data-no="6">
+  <header class="q-head">
+    <span class="q-no">6</span>
+    <span class="q-kind">填空题</span>
+    <span class="star-group">
+      <button class="star-btn wrong-btn" data-cid="48" data-no="6" data-type="wrong" title="收录进错题库">✗</button>
+      <button class="star-btn good-btn" data-cid="48" data-no="6" data-type="good" title="收录进好题库">★</button>
+    </span>
+    <button class="done-btn" data-cid="48" data-no="6" title="标记本题已做">已做</button>
+  </header>
+  <div class="q-stem">设函数 $z=f(x,y)$ 在点 $(0,0)$ 附近有定义，且 $f_x(0,0)=3$，则曲线 $\begin{cases}z=f(x,y),\\y=0\end{cases}$ 在点 $(0,0,f(0,0))$ 处的法平面方程为 ______.</div>
+  <div class="divider" aria-hidden="true"></div>
+  <section class="analysis" data-open="true">
+    <button class="fold-btn" aria-expanded="true">【解析】<span class="fold-text">收起解析</span></button>
+    <div class="analysis-wrap"><div class="analysis-inner"><div class="analysis-body">曲线 $\begin{cases}z=f(x,y),\\y=0\end{cases}$ 可写成参数式：$\begin{cases}x=t,\\y=0,\\z=f(t,0),\end{cases}$ 则
+$$\boldsymbol{\tau}=(x'_t,y'_t,z'_t)\Big|_{t=0}=(1,0,f'_x(0,0))=(1,0,3),$$
+故所求法平面方程为 $x+3z-3f(0,0)=0$.</div><div class="answer-line"><span class="answer-label">最终答案</span><span class="answer-body">$x+3z-3f(0,0)=0$</span></div></div></div>
+  </section>
+</article>
+<article class="question" id="q7" data-no="7">
+  <header class="q-head">
+    <span class="q-no">7</span>
+    <span class="q-kind">填空题</span>
+    <span class="star-group">
+      <button class="star-btn wrong-btn" data-cid="48" data-no="7" data-type="wrong" title="收录进错题库">✗</button>
+      <button class="star-btn good-btn" data-cid="48" data-no="7" data-type="good" title="收录进好题库">★</button>
+    </span>
+    <button class="done-btn" data-cid="48" data-no="7" title="标记本题已做">已做</button>
+  </header>
+  <div class="q-stem">曲面 $\mathrm{e}^z-zx+y=3$ 在点 $(1,2,0)$ 处的切平面方程为 ______.</div>
+  <div class="divider" aria-hidden="true"></div>
+  <section class="analysis" data-open="true">
+    <button class="fold-btn" aria-expanded="true">【解析】<span class="fold-text">收起解析</span></button>
+    <div class="analysis-wrap"><div class="analysis-inner"><div class="analysis-body">记 $F(x,y,z)=\mathrm{e}^z-xz+y-3$，则
+$$F'_x=-z,F'_y=1,F'_z=\mathrm{e}^z-x,$$
+代入点 $(1,2,0)$，得
+$$F'_x(1,2,0)=0,F'_y(1,2,0)=1,F'_z(1,2,0)=0,$$
+所以曲面 $\mathrm{e}^z-xz+y=3$ 在点 $(1,2,0)$ 处的切平面方程为
+$$0\cdot(x-1)+1\cdot(y-2)+0\cdot(z-0)=0,$$
+即 $y=2$.</div><div class="answer-line"><span class="answer-label">最终答案</span><span class="answer-body">$y=2$</span></div></div></div>
+  </section>
+</article>
+<article class="question" id="q8" data-no="8">
+  <header class="q-head">
+    <span class="q-no">8</span>
+    <span class="q-kind">选择题</span>
+    <span class="star-group">
+      <button class="star-btn wrong-btn" data-cid="48" data-no="8" data-type="wrong" title="收录进错题库">✗</button>
+      <button class="star-btn good-btn" data-cid="48" data-no="8" data-type="good" title="收录进好题库">★</button>
+    </span>
+    <button class="done-btn" data-cid="48" data-no="8" title="标记本题已做">已做</button>
+  </header>
+  <div class="q-stem">设可微函数 $f(u,v)$ 满足 $f(x-y,x+\mathrm{e}^y)=x^2-y^2$，则 $f(u,v)$ 在点 $(1,2)$ 处的方向导数的最大值等于（　）.<div class="options"><span class="opt"><b class="opt-key">(A)</b><span class="opt-val">$1$</span></span><span class="opt"><b class="opt-key">(B)</b><span class="opt-val">$\sqrt{2}$</span></span><span class="opt"><b class="opt-key">(C)</b><span class="opt-val">$\sqrt{3}$</span></span><span class="opt"><b class="opt-key">(D)</b><span class="opt-val">$2$</span></span></div></div>
+  <div class="divider" aria-hidden="true"></div>
+  <section class="analysis" data-open="true">
+    <button class="fold-btn" aria-expanded="true">【解析】<span class="fold-text">收起解析</span></button>
+    <div class="analysis-wrap"><div class="analysis-inner"><div class="analysis-body">函数 $f(u,v)$ 在点 $(1,2)$ 处的方向导数的最大值应等于 $f(u,v)$ 在点 $(1,2)$ 处梯度的模，即
+$$\sqrt{\left(\frac{\partial f}{\partial u}\Big|_{\substack{u=1\\ v=2}}\right)^2+\left(\frac{\partial f}{\partial v}\Big|_{\substack{u=1\\ v=2}}\right)^2}.$$ 为此，先计算偏导数 $\frac{\partial f}{\partial u}\Big|_{\substack{u=1\\ v=2}}$ 和 $\frac{\partial f}{\partial v}\Big|_{\substack{u=1\\ v=2}}$.
+令 $x-y=u$，$x+\mathrm{e}^y=v$，则当 $u=1$，$v=2$ 时，有 $x-y=1$，$x+\mathrm{e}^y=2$，解得 $x=1$，$y=0$.
+$f(x-y,x+\mathrm{e}^y)=x^2-y^2$ 两边分别对 $x$，$y$ 求偏导数，得
+$$\frac{\partial f}{\partial u}+\frac{\partial f}{\partial v}=2x,-\frac{\partial f}{\partial u}+\frac{\partial f}{\partial v}\mathrm{e}^y=-2y,$$
+将 $x=1$，$y=0$ 代入上式，可解得 $\frac{\partial f}{\partial u}\Big|_{\substack{u=1\\ v=2}}=\frac{\partial f}{\partial v}\Big|_{\substack{u=1\\ v=2}}=1$.
+因此，$f(u,v)$ 在点 $(1,2)$ 处的方向导数的最大值等于 $\sqrt{2}$. 故选 (B).</div><div class="answer-line"><span class="answer-label">最终答案</span><span class="answer-body">(B)</span></div></div></div>
+  </section>
+</article>
+<article class="question" id="q9" data-no="9">
+  <header class="q-head">
+    <span class="q-no">9</span>
+    <span class="q-kind">填空题</span>
+    <span class="star-group">
+      <button class="star-btn wrong-btn" data-cid="48" data-no="9" data-type="wrong" title="收录进错题库">✗</button>
+      <button class="star-btn good-btn" data-cid="48" data-no="9" data-type="good" title="收录进好题库">★</button>
+    </span>
+    <button class="done-btn" data-cid="48" data-no="9" title="标记本题已做">已做</button>
+  </header>
+  <div class="q-stem">$f(x,y,z)=x^2\int_{1}^{y}\mathrm{e}^t\mathrm{d}t+2z$ 在点 $(1,1,2)$ 处的梯度为 ______.</div>
+  <div class="divider" aria-hidden="true"></div>
+  <section class="analysis" data-open="true">
+    <button class="fold-btn" aria-expanded="true">【解析】<span class="fold-text">收起解析</span></button>
+    <div class="analysis-wrap"><div class="analysis-inner"><div class="analysis-body">$$\mathbf{grad}\ f(x,y,z)\Big|_{(1,1,2)}=\left(2x\int_{1}^{y}\mathrm{e}^t\mathrm{d}t,x^2\mathrm{e}^y,2\right)\Big|_{(1,1,2)}=(0,\mathrm{e},2).$$</div><div class="answer-line"><span class="answer-label">最终答案</span><span class="answer-body">$(0,\mathrm{e},2)$</span></div></div></div>
+  </section>
+</article>
+<article class="question" id="q10" data-no="10">
+  <header class="q-head">
+    <span class="q-no">10</span>
+    <span class="q-kind">填空题</span>
+    <span class="star-group">
+      <button class="star-btn wrong-btn" data-cid="48" data-no="10" data-type="wrong" title="收录进错题库">✗</button>
+      <button class="star-btn good-btn" data-cid="48" data-no="10" data-type="good" title="收录进好题库">★</button>
+    </span>
+    <button class="done-btn" data-cid="48" data-no="10" title="标记本题已做">已做</button>
+  </header>
+  <div class="q-stem">已知函数 $z=f(x,y)$ 可微，其在点 $P_0(1,2)$ 处沿从 $P_0$ 到 $P_1(2,3)$ 的方向的方向导数为 $2\sqrt{2}$，沿从 $P_0$ 到 $P_2(1,0)$ 的方向的方向导数为 $-3$，则 $z$ 在点 $P_0$ 处的最大方向导数为 ______.</div>
+  <div class="divider" aria-hidden="true"></div>
+  <section class="analysis" data-open="true">
+    <button class="fold-btn" aria-expanded="true">【解析】<span class="fold-text">收起解析</span></button>
+    <div class="analysis-wrap"><div class="analysis-inner"><div class="analysis-body">如图所示，$\boldsymbol{l}_1=\overrightarrow{P_0P_1}=(1,1)$，$\boldsymbol{l}_2=\overrightarrow{P_0P_2}=(0,-2)$，且【图】平面直角坐标系中标注点 $P_1(2,3)$、$P_0(1,2)$、$P_2(1,0)$，并画出沿 $P_0\to P_1$ 与 $P_0\to P_2$ 方向的箭头
+$$\boldsymbol{l}_1^{\circ}=(\cos\alpha_1,\cos\beta_1)=\left(\frac{1}{\sqrt{2}},\frac{1}{\sqrt{2}}\right),$$
+$$\boldsymbol{l}_2^{\circ}=(\cos\alpha_2,\cos\beta_2)=(0,-1).$$
+由方向导数计算公式，有
+$$\frac{\partial f}{\partial x}\Big|_{P_0}\cdot\frac{1}{\sqrt{2}}+\frac{\partial f}{\partial y}\Big|_{P_0}\cdot\frac{1}{\sqrt{2}}=2\sqrt{2},$$
+$$\frac{\partial f}{\partial x}\Big|_{P_0}\cdot 0+\frac{\partial f}{\partial y}\Big|_{P_0}\cdot(-1)=-3,$$
+解得 $\frac{\partial f}{\partial x}\Big|_{P_0}=1$，$\frac{\partial f}{\partial y}\Big|_{P_0}=3$，故 $z$ 在点 $P_0$ 处的最大方向导数为
+$$\Big|\mathbf{grad}\ z\big|_{P_0}\Big|=\sqrt{\left(\frac{\partial f}{\partial x}\Big|_{P_0}\right)^2+\left(\frac{\partial f}{\partial y}\Big|_{P_0}\right)^2}=\sqrt{10}.$$
+【注】本题的问题可作如下推广：设 $z=f(x,y)$ 可微，记任意一点 $P_0(x_0,y_0)$，从 $P_0$ 出发，沿两条不共线的方向 $\boldsymbol{l}_1^{\circ}=(\cos\alpha_1,\cos\beta_1)$ 与 $\boldsymbol{l}_2^{\circ}=(\cos\alpha_2,\cos\beta_2)$ 的方向导数分别为
+$$\begin{cases}\dfrac{\partial f}{\partial \boldsymbol{l}_1^{\circ}}\Big|_{P_0}=\dfrac{\partial f}{\partial x}\Big|_{P_0}\cdot\cos\alpha_1+\dfrac{\partial f}{\partial y}\Big|_{P_0}\cdot\cos\beta_1,\\[2mm]\dfrac{\partial f}{\partial \boldsymbol{l}_2^{\circ}}\Big|_{P_0}=\dfrac{\partial f}{\partial x}\Big|_{P_0}\cdot\cos\alpha_2+\dfrac{\partial f}{\partial y}\Big|_{P_0}\cdot\cos\beta_2,\end{cases}$$
+其中 $\begin{vmatrix}\cos\alpha_1&amp;\cos\beta_1\\\cos\alpha_2&amp;\cos\beta_2\end{vmatrix}\neq 0$.
+① 若 $\dfrac{\partial f}{\partial \boldsymbol{l}_1^{\circ}}\Big|_{P_0},\dfrac{\partial f}{\partial \boldsymbol{l}_2^{\circ}}\Big|_{P_0}$ 不全为 0，则该非齐次方程组有唯一解，如本题的解答过程.
+② 若 $\dfrac{\partial f}{\partial \boldsymbol{l}_1^{\circ}}\Big|_{P_0}=\dfrac{\partial f}{\partial \boldsymbol{l}_2^{\circ}}\Big|_{P_0}=0$，则该齐次方程组只有零解，即 $\dfrac{\partial f}{\partial x}\Big|_{P_0}=\dfrac{\partial f}{\partial y}\Big|_{P_0}=0$，故 $\mathrm{d}f\big|_{P_0}=\dfrac{\partial f}{\partial x}\Big|_{P_0}\mathrm{d}x+\dfrac{\partial f}{\partial y}\Big|_{P_0}\mathrm{d}y=0$. 由 $P_0$ 的任意性，有 $\mathrm{d}f=0$，故 $f(x,y)$ 为一常数.</div><div class="answer-line"><span class="answer-label">最终答案</span><span class="answer-body">$\sqrt{10}$</span></div></div></div>
+  </section>
+</article>
+<article class="question" id="q11" data-no="11">
+  <header class="q-head">
+    <span class="q-no">11</span>
+    <span class="q-kind">填空题</span>
+    <span class="star-group">
+      <button class="star-btn wrong-btn" data-cid="48" data-no="11" data-type="wrong" title="收录进错题库">✗</button>
+      <button class="star-btn good-btn" data-cid="48" data-no="11" data-type="good" title="收录进好题库">★</button>
+    </span>
+    <button class="done-btn" data-cid="48" data-no="11" title="标记本题已做">已做</button>
+  </header>
+  <div class="q-stem">函数 $u(x,y,z)=xy-2z^2$ 在点 $(1,1,-2)$ 处的最大方向导数为 ______.</div>
+  <div class="divider" aria-hidden="true"></div>
+  <section class="analysis" data-open="true">
+    <button class="fold-btn" aria-expanded="true">【解析】<span class="fold-text">收起解析</span></button>
+    <div class="analysis-wrap"><div class="analysis-inner"><div class="analysis-body">函数沿梯度方向的方向导数最大，且最大值就是梯度的模，又 $\mathbf{grad}\ u\Big|_{(1,1,-2)}=(y,x,-4z)\Big|_{(1,1,-2)}=(1,1,8)$，因此最大方向导数为 $\sqrt{1+1+8^2}=\sqrt{66}$.</div><div class="answer-line"><span class="answer-label">最终答案</span><span class="answer-body">$\sqrt{66}$</span></div></div></div>
+  </section>
+</article>
+<article class="question" id="q12" data-no="12">
+  <header class="q-head">
+    <span class="q-no">12</span>
+    <span class="q-kind">选择题</span>
+    <span class="star-group">
+      <button class="star-btn wrong-btn" data-cid="48" data-no="12" data-type="wrong" title="收录进错题库">✗</button>
+      <button class="star-btn good-btn" data-cid="48" data-no="12" data-type="good" title="收录进好题库">★</button>
+    </span>
+    <button class="done-btn" data-cid="48" data-no="12" title="标记本题已做">已做</button>
+  </header>
+  <div class="q-stem">已知 $f(x,y)=\begin{cases}x^2, &amp; y=0,\\xy, &amp; \text{其他},\end{cases}$ $l$ 是单位向量. 以下结论：\n①$f(x,y)$ 在原点处连续；\n②$\left.\dfrac{\partial[f(x,y)]}{\partial l}\right|_{(0,0)}=0$；\n③$\left.\mathrm{d}[f(x,y)]\right|_{(0,0)}=0$.\n所有正确结论的序号是（　）.<div class="options"><span class="opt"><b class="opt-key">(A)</b><span class="opt-val">①②</span></span><span class="opt"><b class="opt-key">(B)</b><span class="opt-val">②③</span></span><span class="opt"><b class="opt-key">(C)</b><span class="opt-val">①③</span></span><span class="opt"><b class="opt-key">(D)</b><span class="opt-val">①②③</span></span></div></div>
+  <div class="divider" aria-hidden="true"></div>
+  <section class="analysis" data-open="true">
+    <button class="fold-btn" aria-expanded="true">【解析】<span class="fold-text">收起解析</span></button>
+    <div class="analysis-wrap"><div class="analysis-inner"><div class="analysis-body">当 $y=0$ 时，
+$$\lim_{x\to 0}f(x,0)=\lim_{x\to 0}x^2=0=f(0,0);$$
+当 $y\neq 0$ 时，
+$$\lim_{(x,y)\to(0,0)}f(x,y)=\lim_{(x,y)\to(0,0)}xy=0=f(0,0),$$
+所以 $f(x,y)$ 在原点处连续，①正确.
+设 $\boldsymbol{l}=(\cos\theta,\sin\theta)$，由方向导数的定义，
+$$\frac{\partial[f(x,y)]}{\partial \boldsymbol{l}}\Big|_{(0,0)}=\lim_{t\to 0^{+}}\frac{f(t\cos\theta,t\sin\theta)-f(0,0)}{t}=\lim_{t\to 0^{+}}\frac{f(t\cos\theta,t\sin\theta)}{t}.$$
+无论代入哪个表达式，都有 $\frac{\partial[f(x,y)]}{\partial \boldsymbol{l}}\Big|_{(0,0)}=0$，所以②正确.
+由②，特别地，$\frac{\partial[f(x,y)]}{\partial x}\Big|_{(0,0)}=\frac{\partial[f(x,y)]}{\partial y}\Big|_{(0,0)}=0$，则
+$$\lim_{(x,y)\to(0,0)}\frac{f(x,y)-f(0,0)-\frac{\partial[f(x,y)]}{\partial x}\Big|_{(0,0)}\cdot x-\frac{\partial[f(x,y)]}{\partial y}\Big|_{(0,0)}\cdot y}{\sqrt{x^2+y^2}}$$
+$$=\lim_{(x,y)\to(0,0)}\frac{f(x,y)}{\sqrt{x^2+y^2}}.$$
+当 $y=0$ 时，
+$$\lim_{x\to 0}\frac{f(x,0)}{\sqrt{x^2+0}}=\lim_{x\to 0}\frac{x^2}{\sqrt{x^2}}=0;$$
+当 $y\neq 0$ 时，
+$$\lim_{(x,y)\to(0,0)}\frac{f(x,y)}{\sqrt{x^2+y^2}}=\lim_{(x,y)\to(0,0)}\frac{xy}{\sqrt{x^2+y^2}}=0.$$
+所以总有
+$$\lim_{(x,y)\to(0,0)}\frac{f(x,y)-f(0,0)-\frac{\partial[f(x,y)]}{\partial x}\Big|_{(0,0)}\cdot x-\frac{\partial[f(x,y)]}{\partial y}\Big|_{(0,0)}\cdot y}{\sqrt{x^2+y^2}}=0,$$
+因而 $f(x,y)$ 在原点处可微且 $\mathrm{d}[f(x,y)]\big|_{(0,0)}=0$，所以③正确.</div><div class="answer-line"><span class="answer-label">最终答案</span><span class="answer-body">(D)</span></div></div></div>
+  </section>
+</article>
+<article class="question" id="q13" data-no="13">
+  <header class="q-head">
+    <span class="q-no">13</span>
+    <span class="q-kind">选择题</span>
+    <span class="star-group">
+      <button class="star-btn wrong-btn" data-cid="48" data-no="13" data-type="wrong" title="收录进错题库">✗</button>
+      <button class="star-btn good-btn" data-cid="48" data-no="13" data-type="good" title="收录进好题库">★</button>
+    </span>
+    <button class="done-btn" data-cid="48" data-no="13" title="标记本题已做">已做</button>
+  </header>
+  <div class="q-stem">设 $f(x,y)$ 可微，$p(x,y)$，$p_0(x_0,y_0)$ 为曲面 $z=f(x,y)$ 上的点，则（　）.<div class="options"><span class="opt"><b class="opt-key">(A)</b><span class="opt-val">$\lim\limits_{p\to p_0}\dfrac{f(p)+\left[f(p_0)-\mathbf{grad}\, f\big|_{p_0}\cdot\overrightarrow{p_0p}\right]}{\left|\overrightarrow{p_0p}\right|}=0$</span></span><span class="opt"><b class="opt-key">(B)</b><span class="opt-val">$\lim\limits_{p\to p_0}\dfrac{f(p)-\left[f(p_0)-\mathbf{grad}\, f\big|_{p_0}\cdot\overrightarrow{p_0p}\right]}{\left|\overrightarrow{p_0p}\right|}=0$</span></span><span class="opt"><b class="opt-key">(C)</b><span class="opt-val">$\lim\limits_{p\to p_0}\dfrac{f(p)+\left[f(p_0)+\mathbf{grad}\, f\big|_{p_0}\cdot\overrightarrow{p_0p}\right]}{\left|\overrightarrow{p_0p}\right|}=0$</span></span><span class="opt"><b class="opt-key">(D)</b><span class="opt-val">$\lim\limits_{p\to p_0}\dfrac{f(p)-\left[f(p_0)+\mathbf{grad}\, f\big|_{p_0}\cdot\overrightarrow{p_0p}\right]}{\left|\overrightarrow{p_0p}\right|}=0$</span></span></div></div>
+  <div class="divider" aria-hidden="true"></div>
+  <section class="analysis" data-open="true">
+    <button class="fold-btn" aria-expanded="true">【解析】<span class="fold-text">收起解析</span></button>
+    <div class="analysis-wrap"><div class="analysis-inner"><div class="analysis-body">$\mathbf{grad}\ f\big|_{P_0}\cdot\overrightarrow{P_0P}=\left(\frac{\partial f}{\partial x}\Big|_{P_0},\frac{\partial f}{\partial y}\Big|_{P_0}\right)\begin{pmatrix}x-x_0\\y-y_0\end{pmatrix}=\frac{\partial f}{\partial x}\Big|_{P_0}\cdot(x-x_0)+\frac{\partial f}{\partial y}\Big|_{P_0}\cdot(y-y_0),$
+$$\big|\overrightarrow{P_0P}\big|=\sqrt{(x-x_0)^2+(y-y_0)^2},$$
+又由于 $f(x,y)$ 在点 $(x_0,y_0)$ 处可微，于是有
+$$\lim_{P\to P_0}\frac{f(x,y)-f(x_0,y_0)-\mathbf{grad}\ f\big|_{P_0}\cdot\overrightarrow{P_0P}}{\big|\overrightarrow{P_0P}\big|}=0.$$</div><div class="answer-line"><span class="answer-label">最终答案</span><span class="answer-body">(D)</span></div></div></div>
+  </section>
+</article>
+<article class="question" id="q14" data-no="14">
+  <header class="q-head">
+    <span class="q-no">14</span>
+    <span class="q-kind">解答题</span>
+    <span class="star-group">
+      <button class="star-btn wrong-btn" data-cid="48" data-no="14" data-type="wrong" title="收录进错题库">✗</button>
+      <button class="star-btn good-btn" data-cid="48" data-no="14" data-type="good" title="收录进好题库">★</button>
+    </span>
+    <button class="done-btn" data-cid="48" data-no="14" title="标记本题已做">已做</button>
+  </header>
+  <div class="q-stem">在曲面 $\Sigma:x^2+2y^2+z^2=1$ 上求一点，使函数 $f(x,y,z)=2x^2+y^2+z$ 在该点沿方向 $n$ 的方向导数最大，其中 $n$ 是曲面 $\Sigma$ 在点 $P\left(\dfrac{1}{2},-\dfrac{1}{2},\dfrac{1}{2}\right)$ 的外侧法向量.</div>
+  <div class="divider" aria-hidden="true"></div>
+  <section class="analysis" data-open="true">
+    <button class="fold-btn" aria-expanded="true">【解析】<span class="fold-text">收起解析</span></button>
+    <div class="analysis-wrap"><div class="analysis-inner"><div class="analysis-body">曲面 $\Sigma$ 在点 $P\left(\frac{1}{2},-\frac{1}{2},\frac{1}{2}\right)$ 的外侧法向量为 $\boldsymbol{n}=(2x,4y,2z)\Big|_{\left(\frac{1}{2},-\frac{1}{2},\frac{1}{2}\right)}=(1,-2,1)$，其方向余弦为
+$$\cos\alpha=\frac{1}{\sqrt{6}},\cos\beta=-\frac{2}{\sqrt{6}},\cos\gamma=\frac{1}{\sqrt{6}}.$$
+函数 $f$ 沿方向 $\boldsymbol{n}$ 的方向导数为
+$$\frac{\partial f}{\partial \boldsymbol{n}}=\frac{\partial f}{\partial x}\cos\alpha+\frac{\partial f}{\partial y}\cos\beta+\frac{\partial f}{\partial z}\cos\gamma=\frac{1}{\sqrt{6}}(4x-4y+1).$$
+按照题意，即求函数 $S=\frac{1}{\sqrt{6}}(4x-4y+1)$ 在条件 $x^2+2y^2+z^2=1$ 下的最大值.
+设 $F(x,y,z,\lambda)=4x-4y+1+\lambda(x^2+2y^2+z^2-1)$，则由方程组
+$$\begin{cases}\frac{\partial F}{\partial x}=4+2\lambda x=0,\\\frac{\partial F}{\partial y}=-4+4\lambda y=0,\\\frac{\partial F}{\partial z}=2\lambda z=0,\\\frac{\partial F}{\partial \lambda}=x^2+2y^2+z^2-1=0,\end{cases}$$
+解得 $x=\frac{2}{\sqrt{6}}$，$y=-\frac{1}{\sqrt{6}}$，$z=0$ 或 $x=-\frac{2}{\sqrt{6}}$，$y=\frac{1}{\sqrt{6}}$，$z=0$，即得驻点为
+$$M_1\left(\frac{2}{\sqrt{6}},-\frac{1}{\sqrt{6}},0\right),M_2\left(-\frac{2}{\sqrt{6}},\frac{1}{\sqrt{6}},0\right).$$
+因最大值必存在，比较 $\dfrac{\partial f}{\partial \boldsymbol{n}}\Big|_{M_1}=2+\dfrac{1}{\sqrt{6}}$，$\dfrac{\partial f}{\partial \boldsymbol{n}}\Big|_{M_2}=-2+\dfrac{1}{\sqrt{6}}$ 的大小，可知 $M_1\left(\dfrac{2}{\sqrt{6}},-\dfrac{1}{\sqrt{6}},0\right)$ 即为所求.</div></div></div>
+  </section>
+</article>
+<article class="question" id="q15" data-no="15">
+  <header class="q-head">
+    <span class="q-no">15</span>
+    <span class="q-kind">解答题</span>
+    <span class="star-group">
+      <button class="star-btn wrong-btn" data-cid="48" data-no="15" data-type="wrong" title="收录进错题库">✗</button>
+      <button class="star-btn good-btn" data-cid="48" data-no="15" data-type="good" title="收录进好题库">★</button>
+    </span>
+    <button class="done-btn" data-cid="48" data-no="15" title="标记本题已做">已做</button>
+  </header>
+  <div class="q-stem">设 $u=(\mathrm{e}^x\cos y+yz)\boldsymbol{i}+(xz-\mathrm{e}^x\sin y)\boldsymbol{j}+(axy+z)\boldsymbol{k}$ 是某三元函数 $f(x,y,z)$ 的梯度向量，$f(1,0,1)=\mathrm{e}$.\n（1）求 $a$ 的值；\n（2）求 $f(x,y,z)$ 的表达式.</div>
+  <div class="divider" aria-hidden="true"></div>
+  <section class="analysis" data-open="true">
+    <button class="fold-btn" aria-expanded="true">【解析】<span class="fold-text">收起解析</span></button>
+    <div class="analysis-wrap"><div class="analysis-inner"><div class="analysis-body">(1) 由题意，$\mathbf{rot}\ \boldsymbol{u}=\boldsymbol{0}$，即
+$$\begin{vmatrix}\boldsymbol{i}&amp;\boldsymbol{j}&amp;\boldsymbol{k}\\[2mm]\dfrac{\partial}{\partial x}&amp;\dfrac{\partial}{\partial y}&amp;\dfrac{\partial}{\partial z}\\[2mm]\mathrm{e}^{x}\cos y+yz&amp;xz-\mathrm{e}^{x}\sin y&amp;axy+z\end{vmatrix}=\boldsymbol{0},$$
+可得 $\dfrac{\partial(axy+z)}{\partial y}=\dfrac{\partial(xz-\mathrm{e}^{x}\sin y)}{\partial z}$，则 $ax=x$，即 $a=1$.
+(2) 由于 $\frac{\partial f}{\partial x}=\mathrm{e}^{x}\cos y+yz$，则
+$$f(x,y,z)=\mathrm{e}^{x}\cos y+xyz+g(y,z).$$
+又 $\frac{\partial f}{\partial y}=xz-\mathrm{e}^{x}\sin y$，得 $-\mathrm{e}^{x}\sin y+xz+\frac{\partial\left[g(y,z)\right]}{\partial y}=xz-\mathrm{e}^{x}\sin y$. 于是
+$$\frac{\partial\left[g(y,z)\right]}{\partial y}=0,\ \text{即}\ g(y,z)=h(z).$$
+由 $\frac{\partial f}{\partial z}=xy+z$，有 $xy+\frac{\mathrm{d}\left[h(z)\right]}{\mathrm{d}z}=xy+z$，$h(z)=\frac{z^{2}}{2}+C$. 故
+$$f(x,y,z)=\mathrm{e}^{x}\cos y+xyz+\frac{z^{2}}{2}+C.$$
+又 $f(1,0,1)=\mathrm{e}$，则 $C=-\frac{1}{2}$，于是 $f(x,y,z)=\mathrm{e}^{x}\cos y+xyz+\frac{z^{2}}{2}-\frac{1}{2}$.</div></div></div>
+  </section>
+</article>
+    <div class="chapter-footer">
+      <a class="chapter-link" href="chapter-47.html">上一章：第16章 无穷级数</a>
+      <a class="chapter-link" href="chapter-49.html">下一章：第18章 多元函数积分学</a>
+    </div>
+    <button id="to-top" title="回到顶部">↑</button>
+  </main>
+</div>
+<script>window.CHAPTER_META = {"cid": 48, "total": 15, "lazy": false};</script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script defer src="../assets/script.js?v6"></script>
+</body>
+</html>

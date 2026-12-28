@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>§2.1 利用导数定义求导 · 考研数学三大计算 · 自学站</title>
+<link rel="stylesheet" href="assets/katex/katex.min.css">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="data:,">
+</head>
+<body>
+<header class="top"><div class="wrap"><h1>考研数学三大计算 · 自学站</h1><p>杨超《考研数学三大计算》题目 / 过程解析 / 答案 三段式自学</p></div></header>
+<nav class="crumbs wrap"><a href="index.html">← 目录</a></nav>
+<div class="wrap">
+<h2 class="ch">第2章 · 求导数 §2.1 利用导数定义求导</h2>
+<p class="meta">共 12 题 · 先自做，再展开解析与答案 · 勾选"完成"记录进度</p>
+<div class="btns"><button id="btn-expand">全部展开</button><button id="btn-collapse">全部收起</button></div>
+<div class="part-h" data-sec="2.1" data-total="5"><h3>基础篇</h3><span class="cnt done-label"></span><div class="bar"><i style="width:0%"></i></div><span class="cnt">共 5 题</span></div><article class="problem" id="q0" data-id="2.1-基础-1" data-sec="2.1">
+<div class="p-head">
+<span class="p-no">基础篇 第 1 题</span>
+<div class="stem">设 $f(x)=(x-1)(x-2)^2(x-3)^3$，求 $f'(1)$，$f'(2)$，$f'(3)$。</div>
+<label class="done-wrap"><input type="checkbox" class="done-cb">完成</label>
+</div>
+
+<details><summary>查看过程解析</summary><div class="sol">$$f'(1)=\lim_{x\to 1}\frac{f(x)-f(1)}{x-1}=\lim_{x\to 1}\frac{(x-1)(x-2)^2(x-3)^3}{x-1}=\lim_{x\to 1}(x-2)^2(x-3)^3=(-2)^3=-8.$$
+$$f'(2)=\lim_{x\to 2}\frac{f(x)-f(2)}{x-2}=\lim_{x\to 2}\frac{(x-1)(x-2)^2(x-3)^3}{x-2}=\lim_{x\to 2}(x-1)(x-2)(x-3)^3=0.$$
+$$f'(3)=\lim_{x\to 3}\frac{f(x)-f(3)}{x-3}=\lim_{x\to 3}\frac{(x-1)(x-2)^2(x-3)^3}{x-3}=\lim_{x\to 3}(x-1)(x-2)^2(x-3)^2=0.$$</div></details>
+<details><summary>查看答案</summary><div class="sol">f'(1)=-8，f'(2)=0，f'(3)=0</div></details>
+</article><article class="problem" id="q1" data-id="2.1-基础-2" data-sec="2.1">
+<div class="p-head">
+<span class="p-no">基础篇 第 2 题</span>
+<div class="stem">设 $f(x)=x^2\sin(x-2)$，求 $f'(2)$。</div>
+<label class="done-wrap"><input type="checkbox" class="done-cb">完成</label>
+</div>
+
+<details><summary>查看过程解析</summary><div class="sol">由导数定义，$$f'(2)=\lim_{x\to 2}\frac{f(x)-f(2)}{x-2}=\lim_{x\to 2}\frac{x^2\sin(x-2)}{x-2}=4.$$</div></details>
+<details><summary>查看答案</summary><div class="sol">f'(2)=4</div></details>
+</article><article class="problem" id="q2" data-id="2.1-基础-3" data-sec="2.1">
+<div class="p-head">
+<span class="p-no">基础篇 第 3 题</span>
+<div class="stem">设 $f(x)=x+(x-1)\arcsin\sqrt{\frac{x}{x+1}}$，求 $f'(1)$。</div>
+<label class="done-wrap"><input type="checkbox" class="done-cb">完成</label>
+</div>
+
+<details><summary>查看过程解析</summary><div class="sol">由导数定义，$$f'(1)=\lim_{x\to 1}\frac{x+(x-1)\arcsin\sqrt{\frac{x}{x+1}}-1}{x-1}=\lim_{x\to 1}\frac{x-1}{x-1}+\lim_{x\to 1}\frac{(x-1)\arcsin\sqrt{\frac{x}{x+1}}}{x-1}=1+\frac{\pi}{4}.$$</div></details>
+<details><summary>查看答案</summary><div class="sol">f'(1)=1+\frac{\pi}{4}</div></details>
+</article><article class="problem" id="q3" data-id="2.1-基础-4" data-sec="2.1">
+<div class="p-head">
+<span class="p-no">基础篇 第 4 题</span>
+<div class="stem">设 $f(x)=(e^x-1)\sqrt[3]{\frac{1-x^2+x^3}{1+x-x^3}}$，求 $f'(0)$。</div>
+<label class="done-wrap"><input type="checkbox" class="done-cb">完成</label>
+</div>
+
+<details><summary>查看过程解析</summary><div class="sol">$$f'(0)=\lim_{x\to 0}\frac{f(x)-f(0)}{x-0}=\lim_{x\to 0}\frac{(e^x-1)\sqrt[3]{\frac{1-x^2+x^3}{1+x-x^3}}-0}{x-0}=\lim_{x\to 0}\sqrt[3]{\frac{1-x^2+x^3}{1+x-x^3}}=1.$$</div></details>
+<details><summary>查看答案</summary><div class="sol">f'(0)=1</div></details>
+</article><article class="problem" id="q4" data-id="2.1-基础-5" data-sec="2.1">
+<div class="p-head">
+<span class="p-no">基础篇 第 5 题</span>
+<div class="stem">若 $f(x)=\left(\tan\frac{\pi x}{4}-1\right)\left(\tan\frac{\pi x^2}{4}-2\right)\cdots\left(\tan\frac{\pi x^{100}}{4}-100\right)$，求 $f'(1)$。</div>
+<label class="done-wrap"><input type="checkbox" class="done-cb">完成</label>
+</div>
+
+<details><summary>查看过程解析</summary><div class="sol">$$f'(1)=\lim_{x\to 1}\frac{f(x)-f(1)}{x-1}=\lim_{x\to 1}\frac{\left(\tan\frac{\pi x}{4}-1\right)\left(\tan\frac{\pi x^2}{4}-2\right)\cdots\left(\tan\frac{\pi x^{100}}{4}-100\right)}{x-1}$$
+$$=\lim_{x\to 1}\frac{\tan\frac{\pi x}{4}-1}{x-1}\cdot\lim_{x\to 1}\frac{\left(\tan\frac{\pi x^2}{4}-2\right)\cdots\left(\tan\frac{\pi x^{100}}{4}-100\right)}{1}\xlongequal{L'}\lim_{x\to 1}\frac{\frac{\pi}{4}\sec^2\frac{\pi x}{4}}{1}\times(-1)\times(-2)\times\cdots\times(-99)$$
+$$=\frac{\pi}{4}\times 2\times(-1)^{99}99!=-\frac{99!}{2}\pi.$$</div></details>
+<details><summary>查看答案</summary><div class="sol">f'(1)=-\frac{99!}{2}\pi</div></details>
+</article><div class="part-h" data-sec="2.1" data-total="7"><h3>真题自测</h3><span class="cnt done-label"></span><div class="bar"><i style="width:0%"></i></div><span class="cnt">共 7 题</span></div><article class="problem" id="q0" data-id="2.1-真题自测-1989" data-sec="2.1">
+<div class="p-head">
+<span class="p-no">真题自测 第 1989 题</span>
+<div class="stem">设 $f(x)=x(x+1)(x+2)\cdots(x+n)$，则 $f'(0)=$ ______。</div>
+<label class="done-wrap"><input type="checkbox" class="done-cb">完成</label>
+</div>
+
+<details><summary>查看过程解析</summary><div class="sol">$$f'(0)=\lim_{x\to 0}\frac{f(x)-f(0)}{x-0}=\lim_{x\to 0}\frac{x(x+1)(x+2)\cdots(x+n)}{x}=\lim_{x\to 0}(x+1)(x+2)\cdots(x+n)=n!.$$</div></details>
+<details><summary>查看答案</summary><div class="sol">n!</div></details>
+</article><article class="problem" id="q1" data-id="2.1-真题自测-1995-1" data-sec="2.1">
+<div class="p-head">
+<span class="p-no">真题自测 第 1995 题</span>
+<div class="stem">设 $f(x)=\begin{cases}x\arctan\frac{1}{x^2}, &amp; x\neq 0,\\ 0, &amp; x=0,\end{cases}$ 试讨论 $f'(x)$ 在 $x=0$ 处的连续性。</div>
+<label class="done-wrap"><input type="checkbox" class="done-cb">完成</label>
+</div>
+
+<details><summary>查看过程解析</summary><div class="sol">先求分段函数的导数，再讨论其连续性。
+当 $x\neq 0$ 时，$$f'(x)=\arctan\frac{1}{x^2}+x\cdot\frac{1}{1+\frac{1}{x^4}}\cdot\frac{-2}{x^3}=\arctan\frac{1}{x^2}-\frac{2x^2}{x^4+1}.$$
+当 $x=0$ 时，对分段点使用导数定义：$$f'(0)=\lim_{x\to 0}\frac{f(x)-f(0)}{x-0}=\lim_{x\to 0}\frac{x\arctan\frac{1}{x^2}}{x}=\frac{\pi}{2}.$$
+故 $f'(x)=\begin{cases}\arctan\frac{1}{x^2}-\frac{2x^2}{x^4+1}, &amp; x\neq 0,\\ \frac{\pi}{2}, &amp; x=0.\end{cases}$
+由 $\lim_{x\to 0}f'(x)=\lim_{x\to 0}\left(\arctan\frac{1}{x^2}-\frac{2x^2}{x^4+1}\right)=\frac{\pi}{2}=f'(0)$，故 $f'(x)$ 在 $x=0$ 处连续。</div></details>
+<details><summary>查看答案</summary><div class="sol">$f'(x)=\begin{cases}\arctan\frac{1}{x^2}-\frac{2x^2}{x^4+1}, &amp; x\neq 0\\ \frac{\pi}{2}, &amp; x=0\end{cases}$，且 $f'(x)$ 在 $x=0$ 处连续</div></details>
+</article><article class="problem" id="q2" data-id="2.1-真题自测-1990" data-sec="2.1">
+<div class="p-head">
+<span class="p-no">真题自测 第 1990 题</span>
+<div class="stem">设函数 $f(x)$ 对任意的 $x$ 均满足等式 $f(1+x)=af(x)$，且有 $f'(0)=b$，其中 $a,b$ 为非零常数，则（　）。
+(A) $f(x)$ 在 $x=1$ 处不可导
+(B) $f(x)$ 在 $x=1$ 处可导，且 $f'(1)=a$
+(C) $f(x)$ 在 $x=1$ 处可导，且 $f'(1)=b$
+(D) $f(x)$ 在 $x=1$ 处可导，且 $f'(1)=ab$</div>
+<label class="done-wrap"><input type="checkbox" class="done-cb">完成</label>
+</div>
+
+<details><summary>查看过程解析</summary><div class="sol">由 $f'(0)=b$，则 $$f'(0)=\lim_{x\to 0}\frac{f(x)-f(0)}{x-0}=\lim_{x\to 0}\frac{\frac{1}{a}f(1+x)-f(0)}{x-0}=\lim_{x\to 0}\frac{\frac{1}{a}f(x+1)-\frac{1}{a}f(1)}{x}=\frac{1}{a}\lim_{x\to 0}\frac{f(x+1)-f(1)}{x}=\frac{1}{a}f'(1)=b,$$
+故 $f'(1)=ab$。选 (D)。</div></details>
+<details><summary>查看答案</summary><div class="sol">f'(1)=ab，选 (D)</div></details>
+</article><article class="problem" id="q3" data-id="2.1-真题自测-1993" data-sec="2.1">
+<div class="p-head">
+<span class="p-no">真题自测 第 1993 题</span>
+<div class="stem">设函数 $f(x)=\begin{cases}\sqrt{|x|}\sin\frac{1}{x^2}, &amp; x\neq 0,\\ 0, &amp; x=0,\end{cases}$ 则 $f(x)$ 在 $x=0$ 处（　）。
+(A) 极限不存在
+(B) 极限存在但不连续
+(C) 连续但不可导
+(D) 可导</div>
+<label class="done-wrap"><input type="checkbox" class="done-cb">完成</label>
+</div>
+
+<details><summary>查看过程解析</summary><div class="sol">连续性：$$\lim_{x\to 0}f(x)=\lim_{x\to 0}\sqrt{|x|}\sin\frac{1}{x^2}=0=f(0).$$
+可导性：$$\lim_{x\to 0}\frac{f(x)-f(0)}{x-0}=\lim_{x\to 0}\frac{\sqrt{|x|}\sin\frac{1}{x^2}}{x},\ \text{不存在.}$$
+故 $f(x)$ 在 $x=0$ 处连续但不可导。选 (C)。</div></details>
+<details><summary>查看答案</summary><div class="sol">选 (C)（连续但不可导）</div></details>
+</article><article class="problem" id="q4" data-id="2.1-真题自测-1995-2" data-sec="2.1">
+<div class="p-head">
+<span class="p-no">真题自测 第 1995 题</span>
+<div class="stem">设 $f(x)=\begin{cases}\frac{2}{x^2}(1-\cos x), &amp; x&lt;0,\\ 1, &amp; x=0,\\ \frac{1}{x}\int_0^x\cos t^2\,dt, &amp; x&gt;0,\end{cases}$ 讨论 $f(x)$ 在 $x=0$ 的连续性与可导性。</div>
+<label class="done-wrap"><input type="checkbox" class="done-cb">完成</label>
+</div>
+
+<details><summary>查看过程解析</summary><div class="sol">$f(x)$ 在 $x=0$ 处的连续性：
+$$\lim_{x\to 0^-}f(x)=\lim_{x\to 0^-}\frac{2(1-\cos x)}{x^2}=1=f(0),\ \text{左连续};$$
+$$\lim_{x\to 0^+}f(x)=\lim_{x\to 0^+}\frac{\int_0^x\cos t^2\,dt}{x}\xlongequal{L'}1=f(0),\ \text{右连续}.$$
+故 $f(x)$ 在 $x=0$ 处连续。
+$f(x)$ 在 $x=0$ 处的可导性：
+右导数 $$f'_+(0)=\lim_{x\to 0^+}\frac{f(x)-f(0)}{x-0}=\lim_{x\to 0^+}\frac{\frac{1}{x}\int_0^x\cos t^2\,dt-1}{x}=\lim_{x\to 0^+}\frac{\int_0^x\cos t^2\,dt-x}{x^2}\xlongequal{L'}\lim_{x\to 0^+}\frac{\cos x^2-1}{2x}=0;$$
+左导数 $$f'_-(0)=\lim_{x\to 0^-}\frac{f(x)-f(0)}{x-0}=\lim_{x\to 0^-}\frac{\frac{2}{x^2}(1-\cos x)-1}{x}=\lim_{x\to 0^-}\frac{2(1-\cos x)-x^2}{x^3}\xlongequal{L'}\lim_{x\to 0^-}\frac{2\sin x-2x}{3x^2}=\frac{2}{3}\times 0=0.$$
+故 $f'(0)=0$，$f(x)$ 在 $x=0$ 处可导。</div></details>
+<details><summary>查看答案</summary><div class="sol">$f(x)$ 在 $x=0$ 处连续且可导，$f'(0)=0$</div></details>
+</article><article class="problem" id="q5" data-id="2.1-真题自测-1996" data-sec="2.1">
+<div class="p-head">
+<span class="p-no">真题自测 第 1996 题</span>
+<div class="stem">设 $f(x)=\begin{cases}\frac{g(x)-e^{-x}}{x}, &amp; x\neq 0,\\ 0, &amp; x=0,\end{cases}$ 其中 $g(x)$ 具有二阶连续导数，且 $g(0)=1$，$g'(0)=-1$。
+(1) 求 $f'(x)$；
+(2) 讨论 $f'(x)$ 在 $(-\infty,+\infty)$ 上的连续性。</div>
+<label class="done-wrap"><input type="checkbox" class="done-cb">完成</label>
+</div>
+
+<details><summary>查看过程解析</summary><div class="sol">(1) 当 $x\neq 0$ 时，$$f'(x)=\frac{[g'(x)+e^{-x}]x-[g(x)-e^{-x}]}{x^2};$$
+当 $x=0$ 时，$$f'(0)=\lim_{x\to 0}\frac{f(x)-f(0)}{x-0}=\lim_{x\to 0}\frac{\frac{g(x)-e^{-x}}{x}-0}{x-0}=\lim_{x\to 0}\frac{g(x)-e^{-x}}{x^2}\xlongequal{L'}\lim_{x\to 0}\frac{g'(x)+e^{-x}}{2x}\xlongequal{L'}\lim_{x\to 0}\frac{g''(x)-e^{-x}}{2}=\frac{1}{2}[g''(0)-1].$$
+故 $f'(x)=\begin{cases}\frac{[g'(x)+e^{-x}]x-g(x)+e^{-x}}{x^2}, &amp; x\neq 0,\\ \frac{1}{2}[g''(0)-1], &amp; x=0.\end{cases}$
+(2) $$\lim_{x\to 0}f'(x)=\lim_{x\to 0}\frac{[g'(x)+e^{-x}]x-[g(x)-e^{-x}]}{x^2}=\lim_{x\to 0}\frac{g'(x)+e^{-x}}{x}-\lim_{x\to 0}\frac{g(x)-e^{-x}}{x^2}$$
+$$\xlongequal{L'}\lim_{x\to 0}[g''(x)-e^{-x}]-\lim_{x\to 0}\frac{g'(x)+e^{-x}}{2x}=g''(0)-1-\frac{1}{2}[g''(0)-1]=\frac{1}{2}[g''(0)-1]=f'(0),$$
+故 $f'(x)$ 在 $(-\infty,+\infty)$ 上连续。</div></details>
+<details><summary>查看答案</summary><div class="sol">(1) $f'(x)=\begin{cases}\frac{[g'(x)+e^{-x}]x-[g(x)-e^{-x}]}{x^2}, &amp; x\neq 0\\ \frac{1}{2}[g''(0)-1], &amp; x=0\end{cases}$；(2) $f'(x)$ 在 $(-\infty,+\infty)$ 上连续</div></details>
+</article><article class="problem" id="q6" data-id="2.1-真题自测-2012" data-sec="2.1">
+<div class="p-head">
+<span class="p-no">真题自测 第 2012 题</span>
+<div class="stem">设函数 $f(x)=(e^x-1)(e^{2x}-2)\cdots(e^{nx}-n)$，其中 $n$ 为正整数，则 $f'(0)=$（　）。
+(A) $(-1)^{n-1}(n-1)!$
+(B) $(-1)^n(n-1)!$
+(C) $(-1)^{n-1}n!$
+(D) $(-1)^n n!$</div>
+<label class="done-wrap"><input type="checkbox" class="done-cb">完成</label>
+</div>
+
+<details><summary>查看过程解析</summary><div class="sol">$$f'(0)=\lim_{x\to 0}\frac{f(x)-f(0)}{x-0}=\lim_{x\to 0}\frac{(e^x-1)(e^{2x}-2)\cdots(e^{nx}-n)-0}{x}=\lim_{x\to 0}\frac{e^x-1}{x}\cdot\lim_{x\to 0}[(e^{2x}-2)\cdots(e^{nx}-n)]=(-1)^{n-1}(n-1)!.$$
+选 (A)。</div></details>
+<details><summary>查看答案</summary><div class="sol">(-1)^{n-1}(n-1)!，选 (A)</div></details>
+</article>
+<div class="pager"><a href="sec-1-7.html">← 上一节 §1.7</a><a href="sec-2-2.html">下一节 §2.2 →</a></div>
+<p class="tiny" style="margin-top:18px">内容转录自杨超《考研数学三大计算》及配套参考答案，仅供个人学习使用。</p>
+</div>
+<script defer src="assets/katex/katex.min.js"></script>
+<script defer src="assets/katex/auto-render.min.js"></script>
+<script defer src="app.js"></script>
+<script defer src="math.js"></script>
+</body>
+</html>

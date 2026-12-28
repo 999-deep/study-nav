@@ -1,0 +1,103 @@
+{
+  "section": "1.7",
+  "chapter": 1,
+  "title": "极限的应用之二：求渐近线",
+  "problems": [
+    {
+      "id": "1.7-基础-1",
+      "part": "基础篇",
+      "no": "1",
+      "stem": "当 $x > 0$ 时，曲线 $y = x\\sin\\frac{1}{x}$（　）.\n(A) 有且仅有水平渐近线\n(B) 有且仅有垂直渐近线\n(C) 既有水平渐近线，也有垂直渐近线\n(D) 既无水平渐近线，也无垂直渐近线",
+      "book_page": 66,
+      "scan_page": 72,
+      "solution": "找分母为零的点，$x = 0$.\n$$\\lim_{x \\to 0} x\\sin\\frac{1}{x} = 0,$$故 $x = 0$ 不是垂直渐近线.\n$$\\lim_{x \\to \\infty} x\\sin\\frac{1}{x} = \\lim_{x \\to \\infty} \\frac{\\sin\\frac{1}{x}}{\\frac{1}{x}} \\xrightarrow{t = \\frac{1}{x}} \\lim_{t \\to 0} \\frac{\\sin t}{t} = 1,$$故 $y = 1$ 为水平渐近线，选 (A).",
+      "answer": "(A)（有且仅有水平渐近线 $y = 1$）",
+      "image_region": null,
+      "flag": null
+    },
+    {
+      "id": "1.7-基础-2",
+      "part": "基础篇",
+      "no": "2",
+      "stem": "曲线 $y = \\frac{x^2}{2x+1}$ 的斜渐近线方程为 ______.",
+      "book_page": 66,
+      "scan_page": 72,
+      "solution": "$$k = \\lim_{x \\to \\infty} \\frac{y}{x} = \\lim_{x \\to \\infty} \\frac{x}{2x+1} = \\frac{1}{2},$$ $$b = \\lim_{x \\to \\infty} \\left( \\frac{x^2}{2x+1} - \\frac{1}{2}x \\right) = \\lim_{x \\to \\infty} \\frac{-x}{2(2x+1)} = -\\frac{1}{4},$$故斜渐近线方程为 $y = \\frac{1}{2}x - \\frac{1}{4}$.\n另解：$y = x \\cdot \\frac{x}{2x+1} = x \\cdot \\frac{1}{2 + \\frac{1}{x}} = \\frac{1}{2}x \\cdot \\frac{1}{1 + \\frac{1}{2x}} = \\frac{1}{2}x\\left(1 + \\frac{1}{2x}\\right)^{-1} = \\frac{1}{2}x\\left[1 - \\frac{1}{2x} + o\\left(\\frac{1}{x}\\right)\\right] = \\frac{1}{2}x - \\frac{1}{4} + x \\cdot o\\left(\\frac{1}{x}\\right)$（线性组合 + 无穷小量），故斜渐近线方程为 $y = \\frac{1}{2}x - \\frac{1}{4}$.",
+      "answer": "$y = \\frac{1}{2}x - \\frac{1}{4}$",
+      "image_region": null,
+      "flag": null
+    },
+    {
+      "id": "1.7-基础-3",
+      "part": "基础篇",
+      "no": "3",
+      "stem": "曲线 $y = \\frac{x + 4\\sin x}{5x - 2\\cos x}$ 的水平渐近线为 ______.",
+      "book_page": 66,
+      "scan_page": 72,
+      "solution": "$$\\lim_{x \\to \\infty} \\frac{x + 4\\sin x}{5x - 2\\cos x} = \\lim_{x \\to \\infty} \\frac{1 + 4\\frac{\\sin x}{x}}{5 - 2\\frac{\\cos x}{x}} = \\frac{1}{5},$$故水平渐近线为 $y = \\frac{1}{5}$.",
+      "answer": "$y = \\frac{1}{5}$",
+      "image_region": null,
+      "flag": null
+    },
+    {
+      "id": "1.7-基础-4",
+      "part": "基础篇",
+      "no": "4",
+      "stem": "$y = (2x - 1)\\mathrm{e}^{\\frac{1}{x}}$ 的斜渐近线方程为 ______.",
+      "book_page": 66,
+      "scan_page": 72,
+      "solution": "$$k = \\lim_{x \\to \\infty} \\frac{(2x - 1)\\mathrm{e}^{\\frac{1}{x}}}{x} = 2 \\quad \\left( \\text{因 } \\lim_{x \\to \\infty} \\frac{2x - 1}{x} = 2, \\ \\lim_{x \\to \\infty} \\mathrm{e}^{\\frac{1}{x}} = 1 \\right),$$ $$b = \\lim_{x \\to \\infty} (2x - 1)\\mathrm{e}^{\\frac{1}{x}} - 2x \\xrightarrow{t = \\frac{1}{x}} \\lim_{t \\to 0} \\left( \\frac{2}{t} - 1 \\right)\\mathrm{e}^t - \\frac{2}{t} = \\lim_{t \\to 0} \\frac{2\\mathrm{e}^t - t\\mathrm{e}^t - 2}{t}$$ $$= \\lim_{t \\to 0} \\frac{2(\\mathrm{e}^t - 1)}{t} - \\lim_{t \\to 0} \\mathrm{e}^t = 2 - 1 = 1,$$故斜渐近线方程为 $y = 2x + 1$.\n另解：当 $x \\to \\infty$ 时，$\\mathrm{e}^{\\frac{1}{x}} = 1 + \\frac{1}{x} + o\\left(\\frac{1}{x}\\right)$，故 $$y = (2x - 1)\\left[1 + \\frac{1}{x} + o\\left(\\frac{1}{x}\\right)\\right] = 2x + 2 - 1 - \\frac{1}{x} + o\\left(\\frac{1}{x}\\right) = 2x + 1 - \\frac{1}{x} + o\\left(\\frac{1}{x}\\right),$$故斜渐近线方程为 $y = 2x + 1$.",
+      "answer": "$y = 2x + 1$",
+      "image_region": null,
+      "flag": null
+    },
+    {
+      "id": "1.7-强化-1",
+      "part": "强化篇",
+      "no": "1",
+      "stem": "求 $y = \\sqrt{\\frac{x^3}{x-1}}$ 的所有渐近线方程.",
+      "book_page": 67,
+      "scan_page": 73,
+      "solution": "垂直渐近线：$$\\lim_{x \\to 1^+} y(x) = \\lim_{x \\to 1^+} \\sqrt{\\frac{x^3}{x-1}} = +\\infty,$$所以 $x = 1$ 是 $y = y(x)$ 的垂直渐近线.\n水平渐近线：$$\\lim_{x \\to \\infty} \\sqrt{\\frac{x^3}{x-1}} = \\infty,$$没有水平渐近线.\n斜渐近线：$k = \\lim \\frac{y}{x} = \\lim \\left( \\frac{1}{x} \\cdot \\sqrt{\\frac{x^3}{x-1}} \\right) = \\pm 1$（$x \\to \\infty$，$\\sqrt{\\frac{x^3}{x-1}}$ 等价于无穷大 $|x|$）.\n(1) $x \\to +\\infty$：$$b = \\lim_{x \\to +\\infty} \\left( \\sqrt{\\frac{x^3}{x-1}} - x \\right) = \\lim_{x \\to +\\infty} \\left( \\sqrt{\\frac{x^2 \\cdot x}{x-1}} - x \\right) = \\lim_{x \\to +\\infty} \\left( x\\sqrt{\\frac{x}{x-1}} - x \\right)$$ $$= \\lim_{x \\to +\\infty} x \\left( \\sqrt{\\frac{x}{x-1}} - 1 \\right) = \\lim_{x \\to +\\infty} x \\left[ \\left( 1 - \\frac{1}{x} \\right)^{-\\frac{1}{2}} - 1 \\right] = \\lim_{x \\to +\\infty} \\left[ x \\cdot \\left( -\\frac{1}{2} \\right) \\cdot \\left( -\\frac{1}{x} \\right) \\right] = \\frac{1}{2},$$故 $x \\to +\\infty$ 时的斜渐近线为 $y = x + \\frac{1}{2}$.\n(2) $x \\to -\\infty$：$k = -1$，$$b = \\lim_{x \\to -\\infty} \\left( \\sqrt{\\frac{x^3}{x-1}} + x \\right) = \\lim_{x \\to -\\infty} \\left( -x\\sqrt{\\frac{x}{x-1}} + x \\right) = \\lim_{x \\to -\\infty} (-x) \\left[ \\left( 1 - \\frac{1}{x} \\right)^{-\\frac{1}{2}} - 1 \\right]$$ $$= \\lim_{x \\to -\\infty} \\left[ (-x) \\cdot \\left( -\\frac{1}{2} \\right) \\left( -\\frac{1}{x} \\right) \\right] = -\\frac{1}{2},$$故 $y = -x - \\frac{1}{2}$ 是 $x \\to -\\infty$ 时的斜渐近线.",
+      "answer": "垂直渐近线 $x = 1$；无水平渐近线；$x \\to +\\infty$ 时斜渐近线 $y = x + \\frac{1}{2}$，$x \\to -\\infty$ 时斜渐近线 $y = -x - \\frac{1}{2}$",
+      "image_region": null,
+      "flag": null
+    },
+    {
+      "id": "1.7-强化-2",
+      "part": "强化篇",
+      "no": "2",
+      "stem": "求 $y = \\sqrt{4x^2 + x} \\, \\ln\\left(2 + \\frac{1}{x}\\right)$ 的斜渐近线方程.",
+      "book_page": 67,
+      "scan_page": 73,
+      "solution": "$$k_1 = \\lim_{x \\to +\\infty} \\frac{y}{x} = \\lim_{x \\to +\\infty} \\frac{\\sqrt{4x^2 + x} \\ln\\left(2 + \\frac{1}{x}\\right)}{x} = \\lim_{x \\to +\\infty} \\sqrt{4 + \\frac{1}{x}} \\ln\\left(2 + \\frac{1}{x}\\right) = 2\\ln 2,$$ $$b_1 = \\lim_{x \\to +\\infty} \\left( y - 2\\ln 2 \\cdot x \\right) = \\lim_{x \\to +\\infty} \\left[ \\sqrt{4x^2 + x} \\ln\\left(2 + \\frac{1}{x}\\right) - 2\\ln 2 \\cdot x \\right] = \\lim_{x \\to +\\infty} x \\left[ \\sqrt{4 + \\frac{1}{x}} \\ln\\left(2 + \\frac{1}{x}\\right) - 2\\ln 2 \\right]$$ $$\\xrightarrow{\\text{令 } t = \\frac{1}{x}} \\lim_{t \\to 0^+} \\frac{\\sqrt{4+t} \\ln(2+t) - 2\\ln 2}{t} \\xrightarrow{L'} \\lim_{t \\to 0^+} \\left[ \\frac{1}{2\\sqrt{4+t}} \\ln(2+t) + \\frac{\\sqrt{4+t}}{2+t} \\right] = \\frac{1}{4}\\ln 2 + 1,$$故斜渐近线为 $y = 2\\ln 2 \\cdot x + \\frac{1}{4}\\ln 2 + 1$. 同理，当 $x \\to -\\infty$ 时，斜渐近线为 $y = -2\\ln 2 \\cdot x - \\frac{1}{4}\\ln 2 - 1$.\n快捷解法：利用泰勒展开把函数写成线性组合与无穷小量之和.\n当 $x \\to +\\infty$ 时，$$\\sqrt{4x^2 + x} = \\sqrt{4x^2\\left(1 + \\frac{1}{4x}\\right)} = 2x\\sqrt{1 + \\frac{1}{4x}} = 2x\\left[1 + \\frac{1}{8} \\cdot \\frac{1}{x} + o\\left(\\frac{1}{x}\\right)\\right],$$ $$\\ln\\left(2 + \\frac{1}{x}\\right) = \\ln\\left[2\\left(1 + \\frac{1}{2x}\\right)\\right] = \\ln 2 + \\ln\\left(1 + \\frac{1}{2x}\\right) = \\ln 2 + \\frac{1}{2x} + o\\left(\\frac{1}{x}\\right),$$ $$y = \\sqrt{4x^2 + x} \\ln\\left(2 + \\frac{1}{x}\\right) = 2x\\left[1 + \\frac{1}{8} \\cdot \\frac{1}{x} + o\\left(\\frac{1}{x}\\right)\\right] \\left[\\ln 2 + \\frac{1}{2x} + o\\left(\\frac{1}{x}\\right)\\right] = 2\\ln 2 \\cdot x + \\frac{1}{4}\\ln 2 + 1 + o(1),$$故当 $x \\to +\\infty$ 时，斜渐近线方程为 $y = 2\\ln 2 \\cdot x + \\frac{1}{4}\\ln 2 + 1$.\n当 $x \\to -\\infty$ 时，令 $t = -x$，则 $t \\to +\\infty$，$$y = \\sqrt{4x^2 + x} \\ln\\left(2 + \\frac{1}{x}\\right) = \\sqrt{4t^2 - t} \\ln\\left(2 - \\frac{1}{t}\\right).$$当 $t \\to +\\infty$ 时，$$\\sqrt{4t^2 - t} = \\sqrt{4t^2\\left(1 - \\frac{1}{4t}\\right)} = 2t\\left(1 - \\frac{1}{4t}\\right)^{\\frac{1}{2}} = 2t\\left[1 - \\frac{1}{8} \\cdot \\frac{1}{t} + o\\left(\\frac{1}{t}\\right)\\right],$$ $$\\ln\\left(2 - \\frac{1}{t}\\right) = \\ln\\left[2\\left(1 - \\frac{1}{2t}\\right)\\right] = \\ln 2 + \\ln\\left(1 - \\frac{1}{2t}\\right) = \\ln 2 + \\left[-\\frac{1}{2t} + o\\left(\\frac{1}{t}\\right)\\right],$$ $$\\sqrt{4t^2 - t} \\ln\\left(2 - \\frac{1}{t}\\right) = 2t\\left[1 - \\frac{1}{8t} + o\\left(\\frac{1}{t}\\right)\\right] \\left[\\ln 2 - \\frac{1}{2t} + o\\left(\\frac{1}{t}\\right)\\right] = 2\\ln 2 \\cdot t - 1 - \\frac{1}{4}\\ln 2 + o(1) = -2\\ln 2 \\cdot x - 1 - \\frac{1}{4}\\ln 2 + o(1),$$故当 $x \\to -\\infty$ 时，斜渐近线方程为 $y = -2\\ln 2 \\cdot x - 1 - \\frac{1}{4}\\ln 2$.",
+      "answer": "$x \\to +\\infty$ 时 $y = 2\\ln 2 \\cdot x + \\frac{1}{4}\\ln 2 + 1$；$x \\to -\\infty$ 时 $y = -2\\ln 2 \\cdot x - \\frac{1}{4}\\ln 2 - 1$",
+      "image_region": null,
+      "flag": null
+    },
+    {
+      "id": "1.7-真题-2017",
+      "part": "真题自测",
+      "no": "2017",
+      "stem": "（2017）曲线 $y = x\\left(1 + \\arcsin\\frac{2}{x}\\right)$ 的斜渐近线方程为 ______.",
+      "book_page": 68,
+      "scan_page": 74,
+      "solution": "$$k = \\lim_{x \\to \\infty} \\frac{x\\left(1 + \\arcsin\\frac{2}{x}\\right)}{x} = \\lim_{x \\to \\infty} \\left(1 + \\arcsin\\frac{2}{x}\\right) = 1,$$ $$b = \\lim_{x \\to \\infty} \\left[ x\\left(1 + \\arcsin\\frac{2}{x}\\right) - x \\right] = \\lim_{x \\to \\infty} x\\arcsin\\frac{2}{x} = \\lim_{x \\to \\infty} \\frac{\\arcsin\\frac{2}{x}}{\\frac{1}{x}} = 2,$$故斜渐近线方程为 $y = x + 2$.",
+      "answer": "$y = x + 2$",
+      "image_region": null,
+      "flag": null
+    },
+    {
+      "id": "1.7-真题-2016",
+      "part": "真题自测",
+      "no": "2016",
+      "stem": "（2016）曲线 $y = \\frac{x^3}{1+x^2} + \\arctan(1 + x^2)$ 的斜渐近线方程为 ______.",
+      "book_page": 68,
+      "scan_page": 74,
+      "solution": "$$k = \\lim_{x \\to \\infty} \\frac{y}{x} = \\lim_{x \\to \\infty} \\left[ \\frac{x^2}{1+x^2} + \\frac{\\arctan(1 + x^2)}{x} \\right] = 1 + 0 = 1$$（因为 $\\frac{1}{x}$ 为无穷小量，$\\arctan(1 + x^2)$ 为有界变量，$\\lim_{x \\to \\infty} \\frac{\\arctan(1 + x^2)}{x} = 0$）.\n$$b = \\lim_{x \\to \\infty} \\left[ \\frac{x^3}{1+x^2} + \\arctan(1 + x^2) - x \\right] = \\lim_{x \\to \\infty} \\left( \\frac{x^3}{1+x^2} - x \\right) + \\lim_{x \\to \\infty} \\arctan(1 + x^2)$$ $$= \\lim_{x \\to \\infty} \\frac{x^3 - x - x^3}{1 + x^2} + \\frac{\\pi}{2} = 0 + \\frac{\\pi}{2} = \\frac{\\pi}{2},$$故斜渐近线方程为 $y = x + \\frac{\\pi}{2}$.",
+      "answer": "$y = x + \\frac{\\pi}{2}$",
+      "image_region": null,
+      "flag": null
+    }
+  ]
+}

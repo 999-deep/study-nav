@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>§1.2 利用泰勒公式求极限 · 考研数学三大计算 · 自学站</title>
+<link rel="stylesheet" href="assets/katex/katex.min.css">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="data:,">
+</head>
+<body>
+<header class="top"><div class="wrap"><h1>考研数学三大计算 · 自学站</h1><p>杨超《考研数学三大计算》题目 / 过程解析 / 答案 三段式自学</p></div></header>
+<nav class="crumbs wrap"><a href="index.html">← 目录</a></nav>
+<div class="wrap">
+<h2 class="ch">第1章 · 求极限 §1.2 利用泰勒公式求极限</h2>
+<p class="meta">共 55 题 · 先自做，再展开解析与答案 · 勾选"完成"记录进度</p>
+<div class="btns"><button id="btn-expand">全部展开</button><button id="btn-collapse">全部收起</button></div>
+<div class="part-h" data-sec="1.2" data-total="18"><h3>基础篇</h3><span class="cnt done-label"></span><div class="bar"><i style="width:0%"></i></div><span class="cnt">共 18 题</span></div><article class="problem" id="q0" data-id="1.2-基础-1" data-sec="1.2">
+<div class="p-head">
+<span class="p-no">基础篇 第 1 题</span>
+<div class="stem">$\lim_{x \to 0}\frac{\cos x-\mathrm{e}^{-\frac{x^2}{2}}}{x^4}$.</div>
+<label class="done-wrap"><input type="checkbox" class="done-cb">完成</label>
+</div>
+
+<details><summary>查看过程解析</summary><div class="sol">$$\lim_{x \to 0}\frac{\cos x-\mathrm{e}^{-\frac{x^2}{2}}}{x^4}=\lim_{x \to 0}\frac{1-\frac{1}{2}x^2+\frac{1}{4!}x^4+o(x^4)-\left[1-\frac{x^2}{2}+\frac{1}{2}\left(-\frac{x^2}{2}\right)^2+o(x^4)\right]}{x^4}=\lim_{x \to 0}\frac{\left(\frac{1}{4!}-\frac{1}{2}\times\frac{1}{4}\right)x^4+o(x^4)}{x^4}=-\frac{1}{12}.$$</div></details>
+<details><summary>查看答案</summary><div class="sol">$-\frac{1}{12}$</div></details>
+</article><article class="problem" id="q1" data-id="1.2-基础-2" data-sec="1.2">
+<div class="p-head">
+<span class="p-no">基础篇 第 2 题</span>
+<div class="stem">$\lim_{x \to 0}\frac{x\cos x-\sin x}{x^3}$.</div>
+<label class="done-wrap"><input type="checkbox" class="done-cb">完成</label>
+</div>
+
+<details><summary>查看过程解析</summary><div class="sol">$$\lim_{x \to 0}\frac{x\cos x-\sin x}{x^3}=\lim_{x \to 0}\frac{x\left[1-\frac{1}{2}x^2+o(x^2)\right]-\left[x-\frac{1}{6}x^3+o(x^3)\right]}{x^3}=-\frac{1}{3}.$$</div></details>
+<details><summary>查看答案</summary><div class="sol">$-\frac{1}{3}$</div></details>
+</article><article class="problem" id="q2" data-id="1.2-基础-3" data-sec="1.2">
+<div class="p-head">
+<span class="p-no">基础篇 第 3 题</span>
+<div class="stem">$\lim_{x \to 0}\left(\frac{1}{\ln(1+2x)}-\frac{1}{\sin 2x}\right)$.</div>
+<label class="done-wrap"><input type="checkbox" class="done-cb">完成</label>
+</div>
+
+<details><summary>查看过程解析</summary><div class="sol">$$\lim_{x \to 0}\left(\frac{1}{\ln(1+2x)}-\frac{1}{\sin 2x}\right)=\lim_{x \to 0}\frac{\sin 2x-\ln(1+2x)}{4x^2}=\lim_{x \to 0}\frac{2x+o(x^2)-\left[2x-\frac{1}{2}\cdot(2x)^2+o(x^2)\right]}{4x^2}=\lim_{x \to 0}\frac{\frac{1}{2}\cdot 4x^2}{4x^2}=\frac{1}{2}.$$</div></details>
+<details><summary>查看答案</summary><div class="sol">$\frac{1}{2}$</div></details>
+</article><article class="problem" id="q3" data-id="1.2-基础-4" data-sec="1.2">
+<div class="p-head">
+<span class="p-no">基础篇 第 4 题</span>
+<div class="stem">$\lim_{x \to 0}\frac{1}{x}\left(\frac{1}{x}-\cot x\right)$.</div>
+<label class="done-wrap"><input type="checkbox" class="done-cb">完成</label>
+</div>
+
+<details><summary>查看过程解析</summary><div class="sol">$$\lim_{x \to 0}\frac{1}{x}\left(\frac{1}{x}-\cot x\right)=\lim_{x \to 0}\frac{1}{x}\left(\frac{1}{x}-\frac{1}{\tan x}\right)=\lim_{x \to 0}\frac{\tan x-x}{x^3}=\frac{1}{3}.$$</div></details>
+<details><summary>查看答案</summary><div class="sol">$\frac{1}{3}$</div></details>
+</article><article class="problem" id="q4" data-id="1.2-基础-5" data-sec="1.2">
+<div class="p-head">
+<span class="p-no">基础篇 第 5 题</span>
+<div class="stem">$\lim_{x \to 0}\frac{\mathrm{e}^x-1-x}{x^2}$.</div>
+<label class="done-wrap"><input type="checkbox" class="done-cb">完成</label>
+</div>
+
+<details><summary>查看过程解析</summary><div class="sol">$$\lim_{x \to 0}\frac{\mathrm{e}^x-1-x}{x^2}=\lim_{x \to 0}\frac{1+x+\frac{1}{2}x^2+o(x^2)-1-x}{x^2}=\frac{1}{2}.$$</div></details>
+<details><summary>查看答案</summary><div class="sol">$\frac{1}{2}$</div></details>
+</article><article class="problem" id="q5" data-id="1.2-基础-6" data-sec="1.2">
+<div class="p-head">
+<span class="p-no">基础篇 第 6 题</span>
+<div class="stem">$\lim_{x \to 0}\frac{\mathrm{e}^{x^3}-1-x^3}{(\sin 2x)^6}$.</div>
+<label class="done-wrap"><input type="checkbox" class="done-cb">完成</label>
+</div>
+
+<details><summary>查看过程解析</summary><div class="sol">$$\lim_{x \to 0}\frac{\mathrm{e}^{x^3}-1-x^3}{(\sin 2x)^6}=\lim_{x \to 0}\frac{1+x^3+\frac{1}{2}(x^3)^2+o(x^6)-1-x^3}{(2x)^6}=\frac{\frac{1}{2}}{2^6}=\frac{1}{2^7}=\frac{1}{128}.$$</div></details>
+<details><summary>查看答案</summary><div class="sol">$\frac{1}{128}$</div></details>
+</article><article class="problem" id="q6" data-id="1.2-基础-7" data-sec="1.2">
+<div class="p-head">
+<span class="p-no">基础篇 第 7 题</span>
+<div class="stem">$\lim_{x \to \infty}\left(x^2-x^3\tan\frac{1}{x}\right)$.</div>
+<label class="done-wrap"><input type="checkbox" class="done-cb">完成</label>
+</div>
+
+<details><summary>查看过程解析</summary><div class="sol">$$\lim_{x \to \infty}\left(x^2-x^3\tan\frac{1}{x}\right)=\lim_{x \to \infty}\left\{x^2-x^3\left[\frac{1}{x}+\frac{1}{3x^3}+o\left(\frac{1}{x^3}\right)\right]\right\}=-\frac{1}{3}.$$</div></details>
+<details><summary>查看答案</summary><div class="sol">$-\frac{1}{3}$</div></details>
+</article><article class="problem" id="q7" data-id="1.2-基础-8" data-sec="1.2">
+<div class="p-head">
+<span class="p-no">基础篇 第 8 题</span>
+<div class="stem">$\lim_{x \to 0^+}\frac{\mathrm{e}^x-1-x}{\sqrt{1-x}-\cos\sqrt{x}}$.</div>
+<label class="done-wrap"><input type="checkbox" class="done-cb">完成</label>
+</div>
+
+<details><summary>查看过程解析</summary><div class="sol">$$\lim_{x \to 0^+}\frac{\mathrm{e}^x-1-x}{\sqrt{1-x}-\cos\sqrt{x}}=\lim_{x \to 0^+}\frac{\frac{1}{2}x^2}{1-\frac{1}{2}x-\frac{1}{8}x^2+o(x^2)-\left[1-\frac{1}{2}x+\frac{1}{4!}x^2+o(x^2)\right]}$$
+$$=\lim_{x \to 0^+}\frac{\frac{1}{2}x^2}{\left(-\frac{1}{8}-\frac{1}{4!}\right)x^2+o(x^2)}=-3.$$</div></details>
+<details><summary>查看答案</summary><div class="sol">$-3$</div></details>
+</article><article class="problem" id="q8" data-id="1.2-基础-9" data-sec="1.2">
+<div class="p-head">
+<span class="p-no">基础篇 第 9 题</span>
+<div class="stem">$\lim_{x \to 0}\frac{\sqrt{1+2x}-1}{3x}$.</div>
+<label class="done-wrap"><input type="checkbox" class="done-cb">完成</label>
+</div>
+
+<details><summary>查看过程解析</summary><div class="sol">$$\lim_{x \to 0}\frac{\sqrt{1+2x}-1}{3x}=\lim_{x \to 0}\frac{x}{3x}=\frac{1}{3}.$$</div></details>
+<details><summary>查看答案</summary><div class="sol">$\frac{1}{3}$</div></details>
+</article><article class="problem" id="q9" data-id="1.2-基础-10" data-sec="1.2">
+<div class="p-head">
+<span class="p-no">基础篇 第 10 题</span>
+<div class="stem">$\lim_{x \to 0}\left(\cot x-\frac{1}{x}\right)$.</div>
+<label class="done-wrap"><input type="checkbox" class="done-cb">完成</label>
+</div>
+
+<details><summary>查看过程解析</summary><div class="sol">$$\lim_{x \to 0}\left(\cot x-\frac{1}{x}\right)=\lim_{x \to 0}\left(\frac{1}{\tan x}-\frac{1}{x}\right)=\lim_{x \to 0}\frac{x-\tan x}{x^2}=0.$$</div></details>
+<details><summary>查看答案</summary><div class="sol">$0$</div></details>
+</article><article class="problem" id="q10" data-id="1.2-基础-11" data-sec="1.2">
+<div class="p-head">
+<span class="p-no">基础篇 第 11 题</span>
+<div class="stem">$\lim_{x \to 0}\frac{\frac{1}{2}x^2+1-\sqrt{1+x^2}}{[x-\ln(1+x)](1-\cos x)}$.</div>
+<label class="done-wrap"><input type="checkbox" class="done-cb">完成</label>
+</div>
+
+<details><summary>查看过程解析</summary><div class="sol">$$\lim_{x \to 0}\frac{\frac{1}{2}x^2+1-\sqrt{1+x^2}}{[x-\ln(1+x)](1-\cos x)}=\lim_{x \to 0}\frac{\frac{1}{2}x^2+1-\left[1+\frac{1}{2}x^2-\frac{1}{8}x^4+o(x^4)\right]}{\frac{1}{2}x^2\cdot\frac{1}{2}x^2}=\lim_{x \to 0}\frac{\frac{1}{8}x^4+o(x^4)}{\frac{1}{4}x^4}=\frac{1}{2}.$$</div></details>
+<details><summary>查看答案</summary><div class="sol">$\frac{1}{2}$</div></details>
+</article><article class="problem" id="q11" data-id="1.2-基础-12" data-sec="1.2">
+<div class="p-head">
+<span class="p-no">基础篇 第 12 题</span>
+<div class="stem">$\lim_{x \to 0}\frac{x(\mathrm{e}^x+1)-2(\mathrm{e}^x-1)}{x^2\sin x}$.</div>
+<label class="done-wrap"><input type="checkbox" class="done-cb">完成</label>
+</div>
+
+<details><summary>查看过程解析</summary><div class="sol">$$\lim_{x \to 0}\frac{x(\mathrm{e}^x+1)-2(\mathrm{e}^x-1)}{x^2\sin x}=\lim_{x \to 0}\frac{x\mathrm{e}^x+x-2\mathrm{e}^x+2}{x^3}=\lim_{x \to 0}\frac{\mathrm{e}^x(x-2)+x+2}{x^3}$$
+$$=\lim_{x \to 0}\frac{\left[1+x+\frac{1}{2}x^2+\frac{1}{3!}x^3+o(x^3)\right](x-2)+x+2}{x^3}=\lim_{x \to 0}\frac{\left(\frac{1}{2}-\frac{2}{3!}\right)x^3+o(x^3)}{x^3}=\frac{1}{2}-\frac{2}{3!}=\frac{1}{6}.$$</div></details>
+<details><summary>查看答案</summary><div class="sol">$\frac{1}{6}$</div></details>
+</article><article class="problem" id="q12" data-id="1.2-基础-13" data-sec="1.2">
+<div class="p-head">
+<span class="p-no">基础篇 第 13 题</span>
+<div class="stem">$\lim_{x \to 0}\frac{\cos x-\mathrm{e}^{-\frac{x^2}{2}}}{x^2\left[x+\ln(1-x)\right]}$.</div>
+<label class="done-wrap"><input type="checkbox" class="done-cb">完成</label>
+</div>
+
+<details><summary>查看过程解析</summary><div class="sol">$$\lim_{x \to 0}\frac{\cos x-\mathrm{e}^{-\frac{x^2}{2}}}{x^2\left[x+\ln(1-x)\right]}=\lim_{x \to 0}\frac{1-\frac{1}{2}x^2+\frac{1}{4!}x^4+o(x^4)-\left[1-\frac{x^2}{2}+\frac{1}{2}\cdot\frac{x^4}{4}+o(x^4)\right]}{-\frac{1}{2}x^4}$$
+$$=\lim_{x \to 0}\frac{\left(\frac{1}{4!}-\frac{1}{8}\right)x^4+o(x^4)}{-\frac{1}{2}x^4}=\frac{1}{6}.$$</div></details>
+<details><summary>查看答案</summary><div class="sol">$\frac{1}{6}$</div></details>
+</article><article class="problem" id="q13" data-id="1.2-基础-14" data-sec="1.2">
+<div class="p-head">
+<span class="p-no">基础篇 第 14 题</span>
+<div class="stem">$\lim_{x \to 0}\frac{\mathrm{e}^x+\ln(1-x)-1}{x-\arctan x}$.</div>
+<label class="done-wrap"><input type="checkbox" class="done-cb">完成</label>
+</div>
+
+<details><summary>查看过程解析</summary><div class="sol">$$\lim_{x \to 0}\frac{\mathrm{e}^x+\ln(1-x)-1}{x-\arctan x}=\lim_{x \to 0}\frac{1+x+\frac{1}{2}x^2+\frac{1}{6}x^3+\left[-x-\frac{1}{2}(-x)^2+\frac{1}{3}(-x)^3+o(x^3)\right]-1}{\frac{1}{3}x^3}$$
+$$=\lim_{x \to 0}\frac{\left(\frac{1}{6}-\frac{1}{3}\right)x^3+o(x^3)}{\frac{1}{3}x^3}=\frac{-\frac{1}{6}}{\frac{1}{3}}=-\frac{1}{2}.$$</div></details>
+<details><summary>查看答案</summary><div class="sol">$-\frac{1}{2}$</div></details>
+</article><article class="problem" id="q14" data-id="1.2-基础-15" data-sec="1.2">
+<div class="p-head">
+<span class="p-no">基础篇 第 15 题</span>
+<div class="stem">$\lim_{x \to 0}\frac{\frac{x^2}{2}+1-\sqrt{1+x^2}}{x^2\sin x^2}$.</div>
+<label class="done-wrap"><input type="checkbox" class="done-cb">完成</label>
+</div>
+
+<details><summary>查看过程解析</summary><div class="sol">$$\lim_{x \to 0}\frac{\frac{x^2}{2}+1-\sqrt{1+x^2}}{x^2\sin x^2}=\lim_{x \to 0}\frac{\frac{x^2}{2}+1-\left[1+\frac{1}{2}x^2-\frac{1}{8}x^4+o(x^4)\right]}{x^4}=\lim_{x \to 0}\frac{\frac{1}{8}x^4+o(x^4)}{x^4}=\frac{1}{8}.$$</div></details>
+<details><summary>查看答案</summary><div class="sol">$\frac{1}{8}$</div></details>
+</article><article class="problem" id="q15" data-id="1.2-基础-16" data-sec="1.2">
+<div class="p-head">
+<span class="p-no">基础篇 第 16 题</span>
+<div class="stem">$\lim_{x \to 0}\frac{\mathrm{e}^{-\frac{x^3}{2}}-\cos\sqrt{x^3}}{x^6}$.</div>
+<label class="done-wrap"><input type="checkbox" class="done-cb">完成</label>
+</div>
+
+<details><summary>查看过程解析</summary><div class="sol">$$\lim_{x \to 0}\frac{\mathrm{e}^{-\frac{x^3}{2}}-\cos\sqrt{x^3}}{x^6}=\lim_{x \to 0}\frac{1-\frac{x^3}{2}+\frac{1}{2}\left(-\frac{x^3}{2}\right)^2+o(x^6)-\left[1-\frac{1}{2}x^3+\frac{1}{4!}x^6+o(x^6)\right]}{x^6}$$
+$$=\lim_{x \to 0}\frac{\left(\frac{1}{8}-\frac{1}{4!}\right)x^6+o(x^6)}{x^6}=\frac{1}{12}.$$</div></details>
+<details><summary>查看答案</summary><div class="sol">$\frac{1}{12}$</div></details>
+</article><article class="problem" id="q16" data-id="1.2-基础-17" data-sec="1.2">
+<div class="p-head">
+<span class="p-no">基础篇 第 17 题</span>
+<div class="stem">$\lim_{x \to 0}\frac{\mathrm{e}^x\sin x-x(1+x)}{x^2\sin x}$.</div>
+<label class="done-wrap"><input type="checkbox" class="done-cb">完成</label>
+</div>
+
+<details><summary>查看过程解析</summary><div class="sol">$$\lim_{x \to 0}\frac{\mathrm{e}^x\sin x-x(1+x)}{x^2\sin x}=\lim_{x \to 0}\frac{\left[1+x+\frac{1}{2}x^2+\frac{1}{6}x^3+o(x^3)\right]\left[x-\frac{1}{6}x^3+o(x^3)\right]-x(1+x)}{x^3}$$
+$$=\lim_{x \to 0}\frac{\left(-\frac{1}{6}+\frac{1}{2}\right)x^3+o(x^3)}{x^3}=\frac{1}{3}.$$</div></details>
+<details><summary>查看答案</summary><div class="sol">$\frac{1}{3}$</div></details>
+</article><article class="problem" id="q17" data-id="1.2-基础-18" data-sec="1.2">
+<div class="p-head">
+<span class="p-no">基础篇 第 18 题</span>
+<div class="stem">$\lim_{x \to 0}\frac{\mathrm{e}^x\cos x-1-x}{x^3}$.</div>
+<label class="done-wrap"><input type="checkbox" class="done-cb">完成</label>
+</div>
+
+<details><summary>查看过程解析</summary><div class="sol">$$\lim_{x \to 0}\frac{\mathrm{e}^x\cos x-1-x}{x^3}=\lim_{x \to 0}\frac{\left[1+x+\frac{1}{2}x^2+\frac{1}{6}x^3+o(x^3)\right]\left[1-\frac{1}{2}x^2+o(x^3)\right]-1-x}{x^3}=\lim_{x \to 0}\frac{\left(\frac{1}{6}-\frac{1}{2}\right)x^3}{x^3}=-\frac{1}{3}.$$</div></details>
+<details><summary>查看答案</summary><div class="sol">$-\frac{1}{3}$</div></details>
+</article><div class="part-h" data-sec="1.2" data-total="26"><h3>强化篇</h3><span class="cnt done-label"></span><div class="bar"><i style="width:0%"></i></div><span class="cnt">共 26 题</span></div><article class="problem" id="q0" data-id="1.2-强化-1" data-sec="1.2">
+<div class="p-head">
+<span class="p-no">强化篇 第 1 题</span>
+<div class="stem">$\lim_{x \to +\infty}\left(\sqrt[6]{x^6+x^5}-\sqrt[6]{x^6-x^5}\right)$.</div>
+<label class="done-wrap"><input type="checkbox" class="done-cb">完成</label>
+</div>
+
+<details><summary>查看过程解析</summary><div class="sol">$$\lim_{x \to +\infty}\left(\sqrt[6]{x^6+x^5}-\sqrt[6]{x^6-x^5}\right)=\lim_{x \to +\infty}\left[\sqrt[6]{x^6\left(1+\frac{1}{x}\right)}-\sqrt[6]{x^6\left(1-\frac{1}{x}\right)}\right]=\lim_{x \to +\infty}\left[x\left(\sqrt[6]{1+\frac{1}{x}}-\sqrt[6]{1-\frac{1}{x}}\right)\right]$$
+$$=\lim_{x \to +\infty}\left[x\left(\sqrt[6]{1+\frac{1}{x}}-1+1-\sqrt[6]{1-\frac{1}{x}}\right)\right]=\lim_{x \to +\infty}\left[x\left(\frac{1}{6}\cdot\frac{1}{x}+\frac{1}{6}\cdot\frac{1}{x}\right)\right]=\frac{1}{6}+\frac{1}{6}=\frac{1}{3}.$$</div></details>
+<details><summary>查看答案</summary><div class="sol">$\frac{1}{3}$</div></details>
+</article><article class="problem" id="q1" data-id="1.2-强化-2" data-sec="1.2">
+<div class="p-head">
+<span class="p-no">强化篇 第 2 题</span>
+<div class="stem">$\lim_{x \to +\infty}\left[\left(x^3-x^2+\frac{x}{2}\right)\mathrm{e}^{\frac{1}{x}}-\sqrt{x^6+1}\right]$.</div>
+<label class="done-wrap"><input type="checkbox" class="done-cb">完成</label>
+</div>
+
+<details><summary>查看过程解析</summary><div class="sol">$$\lim_{x \to +\infty}\left[\left(x^3-x^2+\frac{x}{2}\right)\mathrm{e}^{\frac{1}{x}}-\sqrt{x^6+1}\right]\xlongequal{t=\frac{1}{x}}\lim_{t \to 0}\left[\left(\frac{1}{t^3}-\frac{1}{t^2}+\frac{1}{2}\cdot\frac{1}{t}\right)\mathrm{e}^t-\sqrt{\frac{1}{t^6}+1}\right]=\lim_{t \to 0}\frac{\left(1-t+\frac{1}{2}t^2\right)\mathrm{e}^t-\sqrt{1+t^6}}{t^3}$$
+$$=\lim_{t \to 0}\frac{\left(1-t+\frac{1}{2}t^2\right)\left[1+t+\frac{1}{2}t^2+\frac{1}{6}t^3+o(t^3)\right]-\left[1+\frac{1}{2}t^6+o(t^6)\right]}{t^3}=\lim_{t \to 0}\frac{\left(\frac{1}{6}-\frac{1}{2}+\frac{1}{2}\right)t^3+o(t^3)}{t^3}=\frac{1}{6}.$$</div></details>
+<details><summary>查看答案</summary><div class="sol">$\frac{1}{6}$</div></details>
+</article><article class="problem" id="q2" data-id="1.2-强化-3" data-sec="1.2">
+<div class="p-head">
+<span class="p-no">强化篇 第 3 题</span>
+<div class="stem">$\lim_{x \to 0}\frac{\ln(1+x+x^2)-x}{x^2}$.</div>
+<label class="done-wrap"><input type="checkbox" class="done-cb">完成</label>
+</div>
+
+<details><summary>查看过程解析</summary><div class="sol">$$\lim_{x \to 0}\frac{\ln(1+x+x^2)-x}{x^2}=\lim_{x \to 0}\frac{(x+x^2)-\frac{1}{2}(x+x^2)^2+o\left[(x+x^2)^2\right]-x}{x^2}=\lim_{x \to 0}\frac{(x+x^2)-\frac{1}{2}x^2-x}{x^2}=\frac{1}{2}.$$</div></details>
+<details><summary>查看答案</summary><div class="sol">$\frac{1}{2}$</div></details>
+</article><article class="problem" id="q3" data-id="1.2-强化-4" data-sec="1.2">
+<div class="p-head">
+<span class="p-no">强化篇 第 4 题</span>
+<div class="stem">$\lim_{x \to 0}\frac{\arcsin x-\sin x}{\arctan x-\tan x}$.</div>
+<label class="done-wrap"><input type="checkbox" class="done-cb">完成</label>
+</div>
+
+<details><summary>查看过程解析</summary><div class="sol">$$\lim_{x \to 0}\frac{\arcsin x-\sin x}{\arctan x-\tan x}=\lim_{x \to 0}\frac{x+\frac{1}{6}x^3-\left(x-\frac{1}{6}x^3\right)+o(x^3)}{x-\frac{1}{3}x^3-\left(x+\frac{1}{3}x^3\right)+o(x^3)}=\lim_{x \to 0}\frac{\frac{1}{3}x^3+o(x^3)}{-\frac{2}{3}x^3+o(x^3)}=-\frac{1}{2}.$$</div></details>
+<details><summary>查看答案</summary><div class="sol">$-\frac{1}{2}$</div></details>
+</article><article class="problem" id="q4" data-id="1.2-强化-5" data-sec="1.2">
+<div class="p-head">
+<span class="p-no">强化篇 第 5 题</span>
+<div class="stem">$\lim_{x \to 0}\frac{\int_0^x \mathrm{e}^t\cos t\,\mathrm{d}t-x-\frac{1}{2}x^2}{(x-\tan x)(\sqrt{1+x}-1)}$.</div>
+<label class="done-wrap"><input type="checkbox" class="done-cb">完成</label>
+</div>
+
+<details><summary>查看过程解析</summary><div class="sol">$$\lim_{x \to 0}\frac{\int_0^x \mathrm{e}^t\cos t\,\mathrm{d}t-x-\frac{1}{2}x^2}{(x-\tan x)(\sqrt{1+x}-1)}=\lim_{x \to 0}\frac{\int_0^x \mathrm{e}^t\cos t\,\mathrm{d}t-x-\frac{1}{2}x^2}{-\frac{1}{3}x^3\cdot\frac{1}{2}x}\xlongequal{L'}\lim_{x \to 0}\frac{\mathrm{e}^x\cos x-1-x}{-\frac{2}{3}x^3}\xlongequal{\text{见基础篇最后一题}}\frac{1}{2}.$$</div></details>
+<details><summary>查看答案</summary><div class="sol">$\frac{1}{2}$</div></details>
+</article><article class="problem" id="q5" data-id="1.2-强化-6" data-sec="1.2">
+<div class="p-head">
+<span class="p-no">强化篇 第 6 题</span>
+<div class="stem">$\lim_{x \to 0^+}\frac{\mathrm{e}^{x^3}-1}{1-\cos\sqrt{x-\sin x}}$.</div>
+<label class="done-wrap"><input type="checkbox" class="done-cb">完成</label>
+</div>
+
+<details><summary>查看过程解析</summary><div class="sol">$$\lim_{x \to 0^+}\frac{\mathrm{e}^{x^3}-1}{1-\cos\sqrt{x-\sin x}}=\lim_{x \to 0^+}\frac{x^3}{\frac{1}{2}(x-\sin x)}=\frac{1}{\frac{1}{2}\times\frac{1}{6}}=12.$$</div></details>
+<details><summary>查看答案</summary><div class="sol">$12$</div></details>
+</article><article class="problem" id="q6" data-id="1.2-强化-7" data-sec="1.2">
+<div class="p-head">
+<span class="p-no">强化篇 第 7 题</span>
+<div class="stem">$\lim_{n \to \infty}n^2\ln\left(n\sin\frac{1}{n}\right)$.</div>
+<label class="done-wrap"><input type="checkbox" class="done-cb">完成</label>
+</div>
+
+<details><summary>查看过程解析</summary><div class="sol">$$\lim_{n \to \infty}n^2\ln\left(n\sin\frac{1}{n}\right)=\lim_{n \to \infty}n^2\left(n\sin\frac{1}{n}-1\right)\xlongequal{x=\frac{1}{n}}\lim_{x \to 0}\frac{1}{x^2}\left(\frac{1}{x}\sin x-1\right)=\lim_{x \to 0}\frac{\sin x-x}{x^3}=-\frac{1}{6}.$$</div></details>
+<details><summary>查看答案</summary><div class="sol">$-\frac{1}{6}$</div></details>
+</article><article class="problem" id="q7" data-id="1.2-强化-8" data-sec="1.2">
+<div class="p-head">
+<span class="p-no">强化篇 第 8 题</span>
+<div class="stem">$\lim_{x \to 0}\frac{\frac{x^2}{2}+1-\sqrt{1+x^2}}{(\cos x-\mathrm{e}^{x^2})\sin x^2}$.</div>
+<label class="done-wrap"><input type="checkbox" class="done-cb">完成</label>
+</div>
+
+<details><summary>查看过程解析</summary><div class="sol">$$\lim_{x \to 0}\frac{\frac{x^2}{2}+1-\sqrt{1+x^2}}{(\cos x-\mathrm{e}^{x^2})\sin x^2}=\lim_{x \to 0}\frac{\frac{x^2}{2}+1-\left[1+\frac{1}{2}x^2-\frac{1}{8}x^4+o(x^4)\right]}{(\cos x-1+1-\mathrm{e}^{x^2})\cdot x^2}=\lim_{x \to 0}\frac{\frac{1}{8}x^4+o(x^4)}{\left(-\frac{1}{2}-1\right)x^4+o(x^4)}=\frac{\frac{1}{8}}{-\frac{3}{2}}=-\frac{1}{12}.$$</div></details>
+<details><summary>查看答案</summary><div class="sol">$-\frac{1}{12}$</div></details>
+</article><article class="problem" id="q8" data-id="1.2-强化-9" data-sec="1.2">
+<div class="p-head">
+<span class="p-no">强化篇 第 9 题</span>
+<div class="stem">$\lim_{x \to 0}\frac{\sin(\tan x)-\tan(\tan x)}{x^3}$.</div>
+<label class="done-wrap"><input type="checkbox" class="done-cb">完成</label>
+</div>
+
+<details><summary>查看过程解析</summary><div class="sol">$$\lim_{x \to 0}\frac{\sin(\tan x)-\tan(\tan x)}{x^3}=\lim_{x \to 0}\frac{-\frac{1}{2}\tan^3 x}{x^3}=-\frac{1}{2}.$$</div></details>
+<details><summary>查看答案</summary><div class="sol">$-\frac{1}{2}$</div></details>
+</article><article class="problem" id="q9" data-id="1.2-强化-10" data-sec="1.2">
+<div class="p-head">
+<span class="p-no">强化篇 第 10 题</span>
+<div class="stem">$\lim_{x \to 0}\frac{\tan(\tan x)-\sin(\sin x)}{\tan x-\sin x}$.</div>
+<label class="done-wrap"><input type="checkbox" class="done-cb">完成</label>
+</div>
+
+<details><summary>查看过程解析</summary><div class="sol">分母：$$\tan x-\sin x=x+\frac{1}{3}x^3-\left(x-\frac{1}{6}x^3\right)+o(x^3)=\frac{1}{2}x^3+o(x^3).$$
+分子：$$\tan(\tan x)=\tan x+\frac{1}{3}\tan^3 x+o(\tan^3 x)=x+\frac{1}{3}x^3+\cdots+\frac{1}{3}\left(x+\frac{1}{3}x^3+\cdots\right)^3+o(x^3)=x+\frac{2}{3}x^3+o(x^3),$$
+$$\sin(\sin x)=\sin x-\frac{1}{6}(\sin x)^3+o\left(\sin^3 x\right)=x-\frac{1}{6}x^3+\cdots-\frac{1}{6}\left(x-\frac{1}{6}x^3+\cdots\right)^3+o(x^3)=x-\frac{1}{3}x^3+o(x^3),$$
+则 $$\tan(\tan x)-\sin(\sin x)=x+\frac{2}{3}x^3+o(x^3)-\left(x-\frac{1}{3}x^3\right)+o(x^3)=x^3+o(x^3).$$
+所以 $$\lim_{x \to 0}\frac{\tan(\tan x)-\sin(\sin x)}{\tan x-\sin x}=\lim_{x \to 0}\frac{x^3+o(x^3)}{\frac{1}{2}x^3+o(x^3)}=2.$$</div></details>
+<details><summary>查看答案</summary><div class="sol">$2$</div></details>
+</article><article class="problem" id="q10" data-id="1.2-强化-11" data-sec="1.2">
+<div class="p-head">
+<span class="p-no">强化篇 第 11 题</span>
+<div class="stem">$\lim_{x \to 0}\frac{\ln\left(\frac{\sin x}{x}\right)}{x^2}$.</div>
+<label class="done-wrap"><input type="checkbox" class="done-cb">完成</label>
+</div>
+
+<details><summary>查看过程解析</summary><div class="sol">$$\lim_{x \to 0}\frac{\ln\left(\frac{\sin x}{x}\right)}{x^2}=\lim_{x \to 0}\frac{\frac{\sin x}{x}-1}{x^2}=\lim_{x \to 0}\frac{\sin x-x}{x^3}=-\frac{1}{6}.$$</div></details>
+<details><summary>查看答案</summary><div class="sol">$-\frac{1}{6}$</div></details>
+</article><article class="problem" id="q11" data-id="1.2-强化-12" data-sec="1.2">
+<div class="p-head">
+<span class="p-no">强化篇 第 12 题</span>
+<div class="stem">$\lim_{x \to 0}\frac{\left[\sin x-\sin(\sin x)\right]\sin x}{x^4}$.</div>
+<label class="done-wrap"><input type="checkbox" class="done-cb">完成</label>
+</div>
+
+<details><summary>查看过程解析</summary><div class="sol">$$\lim_{x \to 0}\frac{\left[\sin x-\sin(\sin x)\right]\sin x}{x^4}=\lim_{x \to 0}\frac{\frac{1}{6}\sin^4 x}{x^4}=\frac{1}{6}.$$</div></details>
+<details><summary>查看答案</summary><div class="sol">$\frac{1}{6}$</div></details>
+</article><article class="problem" id="q12" data-id="1.2-强化-13" data-sec="1.2">
+<div class="p-head">
+<span class="p-no">强化篇 第 13 题</span>
+<div class="stem">$\lim_{x \to +\infty}x\left[\left(\sin\frac{2}{x}+\cos\frac{1}{x}\right)^x-\mathrm{e}^2\right]$.</div>
+<label class="done-wrap"><input type="checkbox" class="done-cb">完成</label>
+</div>
+
+<details><summary>查看过程解析</summary><div class="sol">$$\lim_{x \to +\infty}x\left[\left(\sin\frac{2}{x}+\cos\frac{1}{x}\right)^x-\mathrm{e}^2\right]\xlongequal{t=\frac{1}{x}}\lim_{t \to 0}\frac{(\sin 2t+\cos t)^{\frac{1}{t}}-\mathrm{e}^2}{t}=\lim_{t \to 0}\frac{\mathrm{e}^{\frac{1}{t}\ln(\sin 2t+\cos t)}-\mathrm{e}^2}{t}=\mathrm{e}^2\lim_{t \to 0}\frac{\mathrm{e}^{\frac{1}{t}\ln(\sin 2t+\cos t)-2}-1}{t}$$
+$$=\mathrm{e}^2\lim_{t \to 0}\frac{\ln(\sin 2t+\cos t)-2t}{t^2}=-\frac{5}{2}\mathrm{e}^2.$$</div></details>
+<details><summary>查看答案</summary><div class="sol">$-\frac{5}{2}\mathrm{e}^2$</div></details>
+</article><article class="problem" id="q13" data-id="1.2-强化-14" data-sec="1.2">
+<div class="p-head">
+<span class="p-no">强化篇 第 14 题</span>
+<div class="stem">$\lim_{x \to 0}\frac{\sqrt{1+2\sin x}-x-1}{x\ln(1+x)}$.</div>
+<label class="done-wrap"><input type="checkbox" class="done-cb">完成</label>
+</div>
+
+<details><summary>查看过程解析</summary><div class="sol">$$\lim_{x \to 0}\frac{\sqrt{1+2\sin x}-x-1}{x\ln(1+x)}=\lim_{x \to 0}\frac{1+2\sin x-(x+1)^2}{x^2}\cdot\frac{1}{\sqrt{1+2\sin x}+(x+1)}=\frac{1}{2}\lim_{x \to 0}\frac{1+2\sin x-(x^2+2x+1)}{x^2}$$
+$$=\frac{1}{2}\lim_{x \to 0}\frac{2(\sin x-x)-x^2}{x^2}=\frac{1}{2}\times(0-1)=-\frac{1}{2}.$$</div></details>
+<details><summary>查看答案</summary><div class="sol">$-\frac{1}{2}$</div></details>
+</article><article class="problem" id="q14" data-id="1.2-强化-15" data-sec="1.2">
+<div class="p-head">
+<span class="p-no">强化篇 第 15 题</span>
+<div class="stem">$\lim_{x \to 0}\frac{\mathrm{e}^{\frac{2}{x}\ln(1+x)}-\mathrm{e}^2\left[1-\ln(1+x)\right]}{x}$.</div>
+<label class="done-wrap"><input type="checkbox" class="done-cb">完成</label>
+</div>
+
+<details><summary>查看过程解析</summary><div class="sol">$$\lim_{x \to 0}\frac{\mathrm{e}^{\frac{2}{x}\ln(1+x)}-\mathrm{e}^2\left[1-\ln(1+x)\right]}{x}=\lim_{x \to 0}\frac{\mathrm{e}^{\frac{2}{x}\ln(1+x)}-\mathrm{e}^2+\mathrm{e}^2\ln(1+x)}{x}=\lim_{x \to 0}\frac{\mathrm{e}^{\frac{2}{x}\ln(1+x)}-\mathrm{e}^2}{x}+\mathrm{e}^2=\mathrm{e}^2\lim_{x \to 0}\frac{\mathrm{e}^{\frac{2}{x}\ln(1+x)-2}-1}{x}+\mathrm{e}^2$$
+$$=\mathrm{e}^2\lim_{x \to 0}\frac{\frac{2}{x}\ln(1+x)-2}{x}+\mathrm{e}^2=2\mathrm{e}^2\lim_{x \to 0}\frac{\ln(1+x)-x}{x^2}+\mathrm{e}^2=-\mathrm{e}^2+\mathrm{e}^2=0.$$</div></details>
+<details><summary>查看答案</summary><div class="sol">$0$</div></details>
+</article><article class="problem" id="q15" data-id="1.2-强化-16" data-sec="1.2">
+<div class="p-head">
+<span class="p-no">强化篇 第 16 题</span>
+<div class="stem">$\lim_{x \to +\infty}\frac{\ln(x+\sqrt{x^2+1})-\ln(x+\sqrt{x^2-1})}{\left(\mathrm{e}^{\frac{1}{x}}-1\right)^2}$.</div>
+<label class="done-wrap"><input type="checkbox" class="done-cb">完成</label>
+</div>
+
+<details><summary>查看过程解析</summary><div class="sol">$$\lim_{x \to +\infty}\frac{\ln(x+\sqrt{x^2+1})-\ln(x+\sqrt{x^2-1})}{\left(\mathrm{e}^{\frac{1}{x}}-1\right)^2}=\lim_{x \to +\infty}\frac{\ln\frac{x+\sqrt{x^2+1}}{x+\sqrt{x^2-1}}}{\frac{1}{x^2}}=\lim_{x \to +\infty}x^2\cdot\frac{x+\sqrt{x^2+1}-x-\sqrt{x^2-1}}{x+\sqrt{x^2-1}}$$
+$$=\lim_{x \to +\infty}x^2\frac{\sqrt{x^2+1}-\sqrt{x^2-1}}{x+\sqrt{x^2-1}}=\lim_{x \to +\infty}x^2\cdot\frac{2}{x+\sqrt{x^2-1}}\cdot\frac{1}{\sqrt{x^2+1}+\sqrt{x^2-1}}=\frac{1}{2}.$$</div></details>
+<details><summary>查看答案</summary><div class="sol">$\frac{1}{2}$</div></details>
+</article><article class="problem" id="q16" data-id="1.2-强化-17" data-sec="1.2">
+<div class="p-head">
+<span class="p-no">强化篇 第 17 题</span>
+<div class="stem">$\lim_{x \to +\infty}x^2\left(a^{\frac{1}{x}}-a^{\frac{1}{x+1}}\right)$.</div>
+<label class="done-wrap"><input type="checkbox" class="done-cb">完成</label>
+</div>
+
+<details><summary>查看过程解析</summary><div class="sol">$$\lim_{x \to +\infty}x^2\left(a^{\frac{1}{x}}-a^{\frac{1}{x+1}}\right)\xlongequal{\text{Lagrange}}\lim_{x \to +\infty}x^2a^{\xi}\ln a\left(\frac{1}{x}-\frac{1}{x+1}\right)\ \left(\frac{1}{x+1}&lt;\xi&lt;\frac{1}{x}\right)=\lim_{x \to +\infty}\frac{x^2}{x(1+x)}\ln a=\ln a.$$</div></details>
+<details><summary>查看答案</summary><div class="sol">$\ln a$</div></details>
+</article><article class="problem" id="q17" data-id="1.2-强化-18" data-sec="1.2">
+<div class="p-head">
+<span class="p-no">强化篇 第 18 题</span>
+<div class="stem">$\lim_{x \to 0}\frac{\cos(\sin x)-\cos x}{(1-\cos x)\sin^2 x}$.</div>
+<label class="done-wrap"><input type="checkbox" class="done-cb">完成</label>
+</div>
+
+<details><summary>查看过程解析</summary><div class="sol">$$\lim_{x \to 0}\frac{\cos(\sin x)-\cos x}{(1-\cos x)\sin^2 x}\xlongequal{\text{Lagrange}}\lim_{x \to 0}\frac{-\sin\xi(\sin x-x)}{\frac{1}{2}x^4}\ (\sin x&lt;\xi&lt;x)=\frac{1}{3}.$$</div></details>
+<details><summary>查看答案</summary><div class="sol">$\frac{1}{3}$</div></details>
+</article><article class="problem" id="q18" data-id="1.2-强化-19" data-sec="1.2">
+<div class="p-head">
+<span class="p-no">强化篇 第 19 题</span>
+<div class="stem">$\lim_{x \to 0}\frac{\ln^2\left(x+\sqrt{1+x^2}\right)+\mathrm{e}^{-x^2}-1}{x^4}$.</div>
+<label class="done-wrap"><input type="checkbox" class="done-cb">完成</label>
+</div>
+
+<details><summary>查看过程解析</summary><div class="sol">$$\lim_{x \to 0}\frac{\ln^2\left(x+\sqrt{1+x^2}\right)+\mathrm{e}^{-x^2}-1}{x^4}=\lim_{x \to 0}\frac{\left[x-\frac{1}{6}x^3+o(x^3)\right]^2+1+(-x^2)+\frac{1}{2}(-x^2)^2+o(x^4)-1}{x^4}$$
+$$=\lim_{x \to 0}\frac{x^2-\frac{1}{3}x^4+1-x^2+\frac{1}{2}x^4-1}{x^4}=\frac{1}{6}.$$</div></details>
+<details><summary>查看答案</summary><div class="sol">$\frac{1}{6}$</div></details>
+</article><article class="problem" id="q19" data-id="1.2-强化-20" data-sec="1.2">
+<div class="p-head">
+<span class="p-no">强化篇 第 20 题</span>
+<div class="stem">$\lim_{x \to 0}\frac{\sqrt{2+\tan x}-\sqrt{2+\sin x}}{x^3}$.</div>
+<label class="done-wrap"><input type="checkbox" class="done-cb">完成</label>
+</div>
+
+<details><summary>查看过程解析</summary><div class="sol">$$\lim_{x \to 0}\frac{\sqrt{2+\tan x}-\sqrt{2+\sin x}}{x^3}=\lim_{x \to 0}\frac{\tan x-\sin x}{x^3}\cdot\frac{1}{\sqrt{2+\tan x}+\sqrt{2+\sin x}}=\frac{1}{2\sqrt{2}}\lim_{x \to 0}\frac{\tan x-\sin x}{x^3}=\frac{1}{2\sqrt{2}}\times\frac{1}{2}=\frac{1}{4\sqrt{2}}.$$</div></details>
+<details><summary>查看答案</summary><div class="sol">$\frac{1}{4\sqrt{2}}$</div></details>
+</article><article class="problem" id="q20" data-id="1.2-强化-21" data-sec="1.2">
+<div class="p-head">
+<span class="p-no">强化篇 第 21 题</span>
+<div class="stem">$\lim_{x \to 0}\frac{\sqrt{1+\tan x}-\sqrt{1-\tan x}}{\mathrm{e}^x-1}$.</div>
+<label class="done-wrap"><input type="checkbox" class="done-cb">完成</label>
+</div>
+
+<details><summary>查看过程解析</summary><div class="sol">$$\lim_{x \to 0}\frac{\sqrt{1+\tan x}-\sqrt{1-\tan x}}{\mathrm{e}^x-1}=\lim_{x \to 0}\frac{\tan x+\tan x}{x}\cdot\frac{1}{\sqrt{1+\tan x}+\sqrt{1-\tan x}}=2\times\frac{1}{2}=1.$$</div></details>
+<details><summary>查看答案</summary><div class="sol">$1$</div></details>
+</article><article class="problem" id="q21" data-id="1.2-强化-22" data-sec="1.2">
+<div class="p-head">
+<span class="p-no">强化篇 第 22 题</span>
+<div class="stem">$\lim_{x \to 0}\left(\frac{1}{x^2}-\frac{1}{\sin^2 x}\right)$.</div>
+<label class="done-wrap"><input type="checkbox" class="done-cb">完成</label>
+</div>
+
+<details><summary>查看过程解析</summary><div class="sol">$$\lim_{x \to 0}\left(\frac{1}{x^2}-\frac{1}{\sin^2 x}\right)=\lim_{x \to 0}\frac{\sin^2 x-x^2}{x^2\sin^2 x}=\lim_{x \to 0}\frac{(\sin x-x)(\sin x+x)}{x^4}=\lim_{x \to 0}\frac{2x\cdot\left(-\frac{1}{6}x^3\right)}{x^4}=-\frac{1}{3}.$$</div></details>
+<details><summary>查看答案</summary><div class="sol">$-\frac{1}{3}$</div></details>
+</article><article class="problem" id="q22" data-id="1.2-强化-23" data-sec="1.2">
+<div class="p-head">
+<span class="p-no">强化篇 第 23 题</span>
+<div class="stem">$\lim_{x \to 0}\frac{(1+x)^{\frac{1}{x}}-\mathrm{e}}{x}$.</div>
+<label class="done-wrap"><input type="checkbox" class="done-cb">完成</label>
+</div>
+
+<details><summary>查看过程解析</summary><div class="sol">$$\lim_{x \to 0}\frac{(1+x)^{\frac{1}{x}}-\mathrm{e}}{x}=\lim_{x \to 0}\frac{\mathrm{e}^{\frac{1}{x}\ln(1+x)}-\mathrm{e}}{x}=\mathrm{e}\lim_{x \to 0}\frac{\mathrm{e}^{\frac{\ln(1+x)-x}{x}}-1}{x}=\mathrm{e}\lim_{x \to 0}\frac{\ln(1+x)-x}{x^2}=-\frac{1}{2}\mathrm{e}.$$</div></details>
+<details><summary>查看答案</summary><div class="sol">$-\frac{1}{2}\mathrm{e}$</div></details>
+</article><article class="problem" id="q23" data-id="1.2-强化-24" data-sec="1.2">
+<div class="p-head">
+<span class="p-no">强化篇 第 24 题</span>
+<div class="stem">$\lim_{x \to 0}\frac{\int_0^x x\ln(1+t)\,\mathrm{d}t}{x-\arcsin x}$.</div>
+<label class="done-wrap"><input type="checkbox" class="done-cb">完成</label>
+</div>
+
+<details><summary>查看过程解析</summary><div class="sol">$$\lim_{x \to 0}\frac{\int_0^x x\ln(1+t)\,\mathrm{d}t}{x-\arcsin x}=\lim_{x \to 0}\frac{x\int_0^x\ln(1+t)\,\mathrm{d}t}{-\frac{1}{6}x^3}\xlongequal{L'}\lim_{x \to 0}\frac{\ln(1+x)}{-\frac{1}{3}x}=-3.$$</div></details>
+<details><summary>查看答案</summary><div class="sol">$-3$</div></details>
+</article><article class="problem" id="q24" data-id="1.2-强化-25" data-sec="1.2">
+<div class="p-head">
+<span class="p-no">强化篇 第 25 题</span>
+<div class="stem">$\lim_{x \to 0}\left(\frac{\sin x}{x}\right)^{\frac{1}{x^2}}$.</div>
+<label class="done-wrap"><input type="checkbox" class="done-cb">完成</label>
+</div>
+
+<details><summary>查看过程解析</summary><div class="sol">$$\lim_{x \to 0}\left(\frac{\sin x}{x}\right)^{\frac{1}{x^2}}=\lim_{x \to 0}\left(1+\frac{\sin x-x}{x}\right)^{\frac{1}{x^2}}=\mathrm{e}^{\lim\limits_{x \to 0}\frac{\sin x-x}{x^3}}=\mathrm{e}^{-\frac{1}{6}}.$$</div></details>
+<details><summary>查看答案</summary><div class="sol">$\mathrm{e}^{-\frac{1}{6}}$</div></details>
+</article><article class="problem" id="q25" data-id="1.2-强化-26" data-sec="1.2">
+<div class="p-head">
+<span class="p-no">强化篇 第 26 题</span>
+<div class="stem">$\lim_{x \to 0}\frac{\mathrm{e}^{x^4}-\cos^2 x-x^2}{x^4}$.</div>
+<label class="done-wrap"><input type="checkbox" class="done-cb">完成</label>
+</div>
+
+<details><summary>查看过程解析</summary><div class="sol">$$\lim_{x \to 0}\frac{\mathrm{e}^{x^4}-\cos^2 x-x^2}{x^4}=\lim_{x \to 0}\frac{1+x^4-\left(1-x^2+\frac{1}{3}x^4\right)-x^2+o(x^4)}{x^4}=\lim_{x \to 0}\frac{\frac{2}{3}x^4}{x^4}=\frac{2}{3}.$$</div></details>
+<details><summary>查看答案</summary><div class="sol">$\frac{2}{3}$</div></details>
+</article><div class="part-h" data-sec="1.2" data-total="11"><h3>真题自测</h3><span class="cnt done-label"></span><div class="bar"><i style="width:0%"></i></div><span class="cnt">共 11 题</span></div><article class="problem" id="q0" data-id="1.2-真题-1994-1" data-sec="1.2">
+<div class="p-head">
+<span class="p-no">真题自测 第 1994-1 题</span>
+<div class="stem">(1994) 设 $\lim_{x \to 0}\frac{\ln(1+x)-(ax+bx^2)}{x^2}=2$，则（\quad）.
+(A) $a=1$，$b=-\frac{5}{2}$
+(B) $a=0$，$b=-2$
+(C) $a=0$，$b=-\frac{5}{2}$
+(D) $a=1$，$b=-2$</div>
+<label class="done-wrap"><input type="checkbox" class="done-cb">完成</label>
+</div>
+
+<details><summary>查看过程解析</summary><div class="sol">由 $\lim_{x \to 0}\frac{\ln(1+x)-(ax+bx^2)}{x^2}=2$，则 $\ln(1+x)-(ax+bx^2)$ 与 $x^2$ 是同阶无穷小.
+由 $x \to 0$ 时，$$\ln(1+x)-(ax+bx^2)=x-\frac{1}{2}x^2-(ax+bx^2)+o(x^2)=(1-a)x+\left(-\frac{1}{2}-b\right)x^2+o(x^2),$$
+则 $1-a=0$，$-\frac{1}{2}-b=2$，得 $a=1$，$b=-\frac{5}{2}$.
+故选 (A).</div></details>
+<details><summary>查看答案</summary><div class="sol">(A)</div></details>
+</article><article class="problem" id="q1" data-id="1.2-真题-1998" data-sec="1.2">
+<div class="p-head">
+<span class="p-no">真题自测 第 1998 题</span>
+<div class="stem">(1998) $\lim_{x \to 0}\frac{\sqrt{1+x}+\sqrt{1-x}-2}{x^2}$.</div>
+<label class="done-wrap"><input type="checkbox" class="done-cb">完成</label>
+</div>
+
+<details><summary>查看过程解析</summary><div class="sol">$$\lim_{x \to 0}\frac{\sqrt{1+x}+\sqrt{1-x}-2}{x^2}=\lim_{x \to 0}\frac{1+\frac{1}{2}x-\frac{1}{8}x^2+1-\frac{1}{2}x-\frac{1}{8}x^2+o(x^2)-2}{x^2}=\lim_{x \to 0}\frac{\left(-\frac{1}{8}-\frac{1}{8}\right)x^2+o(x^2)}{x^2}=-\frac{1}{4}.$$</div></details>
+<details><summary>查看答案</summary><div class="sol">$-\frac{1}{4}$</div></details>
+</article><article class="problem" id="q2" data-id="1.2-真题-1999-1" data-sec="1.2">
+<div class="p-head">
+<span class="p-no">真题自测 第 1999-1 题</span>
+<div class="stem">(1999) $\lim_{x \to 0}\frac{\sqrt{1+\tan x}-\sqrt{1+\sin x}}{x\ln(1+x)-x^2}$.</div>
+<label class="done-wrap"><input type="checkbox" class="done-cb">完成</label>
+</div>
+
+<details><summary>查看过程解析</summary><div class="sol">$$\lim_{x \to 0}\frac{\sqrt{1+\tan x}-\sqrt{1+\sin x}}{x\ln(1+x)-x^2}=\lim_{x \to 0}\frac{\tan x-\sin x}{-\frac{1}{2}x^3}\cdot\frac{1}{\sqrt{1+\tan x}+\sqrt{1+\sin x}}=-2\times\frac{1}{2}\times\frac{1}{2}=-\frac{1}{2}.$$</div></details>
+<details><summary>查看答案</summary><div class="sol">$-\frac{1}{2}$</div></details>
+</article><article class="problem" id="q3" data-id="1.2-真题-2000" data-sec="1.2">
+<div class="p-head">
+<span class="p-no">真题自测 第 2000 题</span>
+<div class="stem">(2000) $\lim_{x \to 0}\frac{\arctan x-x}{\ln(1+2x^3)}$.</div>
+<label class="done-wrap"><input type="checkbox" class="done-cb">完成</label>
+</div>
+
+<details><summary>查看过程解析</summary><div class="sol">$$\lim_{x \to 0}\frac{\arctan x-x}{\ln(1+2x^3)}=\lim_{x \to 0}\frac{-\frac{1}{3}x^3}{2x^3}=-\frac{1}{6}.$$</div></details>
+<details><summary>查看答案</summary><div class="sol">$-\frac{1}{6}$</div></details>
+</article><article class="problem" id="q4" data-id="1.2-真题-1987" data-sec="1.2">
+<div class="p-head">
+<span class="p-no">真题自测 第 1987 题</span>
+<div class="stem">(1987) $\lim_{x \to 0}\left(\frac{1}{x}-\frac{1}{\mathrm{e}^x-1}\right)$.</div>
+<label class="done-wrap"><input type="checkbox" class="done-cb">完成</label>
+</div>
+
+<details><summary>查看过程解析</summary><div class="sol">$$\lim_{x \to 0}\left(\frac{1}{x}-\frac{1}{\mathrm{e}^x-1}\right)=\lim_{x \to 0}\frac{\mathrm{e}^x-1-x}{x(\mathrm{e}^x-1)}=\lim_{x \to 0}\frac{\frac{1}{2}x^2}{x^2}=\frac{1}{2}.$$</div></details>
+<details><summary>查看答案</summary><div class="sol">$\frac{1}{2}$</div></details>
+</article><article class="problem" id="q5" data-id="1.2-真题-1994-2" data-sec="1.2">
+<div class="p-head">
+<span class="p-no">真题自测 第 1994-2 题</span>
+<div class="stem">(1994) $\lim_{x \to 0}\cot x\left(\frac{1}{\sin x}-\frac{1}{x}\right)$.</div>
+<label class="done-wrap"><input type="checkbox" class="done-cb">完成</label>
+</div>
+
+<details><summary>查看过程解析</summary><div class="sol">$$\lim_{x \to 0}\cot x\left(\frac{1}{\sin x}-\frac{1}{x}\right)=\lim_{x \to 0}\frac{1}{\tan x}\cdot\frac{x-\sin x}{x\sin x}=\lim_{x \to 0}\frac{x-\sin x}{x^3}=\frac{1}{6}.$$</div></details>
+<details><summary>查看答案</summary><div class="sol">$\frac{1}{6}$</div></details>
+</article><article class="problem" id="q6" data-id="1.2-真题-1994-3" data-sec="1.2">
+<div class="p-head">
+<span class="p-no">真题自测 第 1994-3 题</span>
+<div class="stem">(1994) $\lim_{x \to \infty}\left[x-x^2\ln\left(1+\frac{1}{x}\right)\right]$.</div>
+<label class="done-wrap"><input type="checkbox" class="done-cb">完成</label>
+</div>
+
+<details><summary>查看过程解析</summary><div class="sol">$$\lim_{x \to \infty}\left[x-x^2\ln\left(1+\frac{1}{x}\right)\right]\xlongequal{t=\frac{1}{x}}\lim_{t \to 0}\left[\frac{1}{t}-\frac{1}{t^2}\ln(1+t)\right]=\lim_{t \to 0}\frac{t-\ln(1+t)}{t^2}=\frac{1}{2}.$$</div></details>
+<details><summary>查看答案</summary><div class="sol">$\frac{1}{2}$</div></details>
+</article><article class="problem" id="q7" data-id="1.2-真题-1999-2" data-sec="1.2">
+<div class="p-head">
+<span class="p-no">真题自测 第 1999-2 题</span>
+<div class="stem">(1999) $\lim_{x \to 0}\left(\frac{1}{x^2}-\frac{1}{x\tan x}\right)$.</div>
+<label class="done-wrap"><input type="checkbox" class="done-cb">完成</label>
+</div>
+
+<details><summary>查看过程解析</summary><div class="sol">$$\lim_{x \to 0}\left(\frac{1}{x^2}-\frac{1}{x\tan x}\right)=\lim_{x \to 0}\frac{\tan x-x}{x^3}=\frac{1}{3}.$$</div></details>
+<details><summary>查看答案</summary><div class="sol">$\frac{1}{3}$</div></details>
+</article><article class="problem" id="q8" data-id="1.2-真题-2004" data-sec="1.2">
+<div class="p-head">
+<span class="p-no">真题自测 第 2004 题</span>
+<div class="stem">(2004) $\lim_{x \to 0}\left(\frac{1}{\sin^2 x}-\frac{\cos^2 x}{x^2}\right)$.</div>
+<label class="done-wrap"><input type="checkbox" class="done-cb">完成</label>
+</div>
+
+<details><summary>查看过程解析</summary><div class="sol">$$\lim_{x \to 0}\left(\frac{1}{\sin^2 x}-\frac{\cos^2 x}{x^2}\right)=\lim_{x \to 0}\frac{x^2-\sin^2 x\cos^2 x}{x^2\sin^2 x}=\lim_{x \to 0}\frac{x^2-\frac{1}{4}\sin^2 2x}{x^4}=\lim_{x \to 0}\frac{4x^2-\sin^2 2x}{4x^4}$$
+$$=\frac{1}{4}\lim_{x \to 0}\frac{(2x-\sin 2x)(2x+\sin 2x)}{x^3\cdot x}=\frac{1}{4}\times\frac{1}{6}\times 2^3\times 4=\frac{4}{3}.$$</div></details>
+<details><summary>查看答案</summary><div class="sol">$\frac{4}{3}$</div></details>
+</article><article class="problem" id="q9" data-id="1.2-真题-2007" data-sec="1.2">
+<div class="p-head">
+<span class="p-no">真题自测 第 2007 题</span>
+<div class="stem">(2007) $\lim_{x \to 0}\frac{\arctan x-\sin x}{x^3}=$ ______.</div>
+<label class="done-wrap"><input type="checkbox" class="done-cb">完成</label>
+</div>
+
+<details><summary>查看过程解析</summary><div class="sol">原式 $=\lim_{x \to 0}\frac{x-\frac{1}{3}x^3-x+\frac{1}{6}x^3+o(x^3)}{x^3}=-\frac{1}{6}.$</div></details>
+<details><summary>查看答案</summary><div class="sol">$-\frac{1}{6}$</div></details>
+</article><article class="problem" id="q10" data-id="1.2-真题-2020" data-sec="1.2">
+<div class="p-head">
+<span class="p-no">真题自测 第 2020 题</span>
+<div class="stem">(2020) $\lim_{x \to 0}\left[\frac{1}{\mathrm{e}^x-1}-\frac{1}{\ln(1+x)}\right]=$ ______.</div>
+<label class="done-wrap"><input type="checkbox" class="done-cb">完成</label>
+</div>
+
+<details><summary>查看过程解析</summary><div class="sol">原式 $=\lim_{x \to 0}\frac{\ln(1+x)-(\mathrm{e}^x-1)}{(\mathrm{e}^x-1)\ln(1+x)}=\lim_{x \to 0}\frac{x-\frac{1}{2}x^2+o(x^2)-\left[x+\frac{x^2}{2}+o(x^2)\right]}{x^2}=-1.$</div></details>
+<details><summary>查看答案</summary><div class="sol">$-1$</div></details>
+</article>
+<div class="pager"><a href="sec-1-1.html">← 上一节 §1.1</a><a href="sec-1-3.html">下一节 §1.3 →</a></div>
+<p class="tiny" style="margin-top:18px">内容转录自杨超《考研数学三大计算》及配套参考答案，仅供个人学习使用。</p>
+</div>
+<script defer src="assets/katex/katex.min.js"></script>
+<script defer src="assets/katex/auto-render.min.js"></script>
+<script defer src="app.js"></script>
+<script defer src="math.js"></script>
+</body>
+</html>

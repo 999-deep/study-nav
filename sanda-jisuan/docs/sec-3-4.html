@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>§3.4 有理函数的积分 · 考研数学三大计算 · 自学站</title>
+<link rel="stylesheet" href="assets/katex/katex.min.css">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="data:,">
+</head>
+<body>
+<header class="top"><div class="wrap"><h1>考研数学三大计算 · 自学站</h1><p>杨超《考研数学三大计算》题目 / 过程解析 / 答案 三段式自学</p></div></header>
+<nav class="crumbs wrap"><a href="index.html">← 目录</a></nav>
+<div class="wrap">
+<h2 class="ch">第3章 · 求不定积分 §3.4 有理函数的积分</h2>
+<p class="meta">共 17 题 · 先自做，再展开解析与答案 · 勾选"完成"记录进度</p>
+<div class="btns"><button id="btn-expand">全部展开</button><button id="btn-collapse">全部收起</button></div>
+<div class="part-h" data-sec="3.4" data-total="7"><h3>基础篇</h3><span class="cnt done-label"></span><div class="bar"><i style="width:0%"></i></div><span class="cnt">共 7 题</span></div><article class="problem" id="q0" data-id="3.4-基础-1" data-sec="3.4">
+<div class="p-head">
+<span class="p-no">基础篇 第 1 题</span>
+<div class="stem">$\int\frac{2x+3}{(x-2)(x+5)}\mathrm{d}x$.</div>
+<label class="done-wrap"><input type="checkbox" class="done-cb">完成</label>
+</div>
+
+<details><summary>查看过程解析</summary><div class="sol">$\int\frac{2x+3}{(x-2)(x+5)}\mathrm{d}x=\int\left(\frac{A}{x-2}+\frac{B}{x+5}\right)\mathrm{d}x=\int\frac{A(x+5)+B(x-2)}{(x-2)(x+5)}\mathrm{d}x$，$A(x+5)+B(x-2)=2x+3$。令 $x=-5$，$-7B=-7$，$B=1$；令 $x=2$，$7A=7$，$A=1$。上式$=\int\left(\frac{1}{x-2}+\frac{1}{x+5}\right)\mathrm{d}x=\ln|x-2|+\ln|x+5|+C$。</div></details>
+<details><summary>查看答案</summary><div class="sol">$\ln|x-2|+\ln|x+5|+C$</div></details>
+</article><article class="problem" id="q1" data-id="3.4-基础-2" data-sec="3.4">
+<div class="p-head">
+<span class="p-no">基础篇 第 2 题</span>
+<div class="stem">$\int\frac{x\mathrm{d}x}{(x+1)(x+2)(x+3)}$.</div>
+<label class="done-wrap"><input type="checkbox" class="done-cb">完成</label>
+</div>
+
+<details><summary>查看过程解析</summary><div class="sol">$\int\frac{x\mathrm{d}x}{(x+1)(x+2)(x+3)}=\int\left(\frac{A}{x+1}+\frac{B}{x+2}+\frac{C}{x+3}\right)\mathrm{d}x=\int\frac{A(x+2)(x+3)+B(x+1)(x+3)+C(x+1)(x+2)}{(x+1)(x+2)(x+3)}\mathrm{d}x$，$A(x+2)(x+3)+B(x+1)(x+3)+C(x+1)(x+2)=x$。令 $x=-2$，$-B=-2$，$B=2$；令 $x=-3$，$2C=-3$，$C=-\frac{3}{2}$；令 $x=-1$，$2A=-1$，$A=-\frac{1}{2}$。上式$=\int\left(\frac{-\frac{1}{2}}{x+1}+\frac{2}{x+2}+\frac{-\frac{3}{2}}{x+3}\right)\mathrm{d}x=-\frac{1}{2}\ln|x+1|+2\ln|x+2|-\frac{3}{2}\ln|x+3|+C$。</div></details>
+<details><summary>查看答案</summary><div class="sol">$-\frac{1}{2}\ln|x+1|+2\ln|x+2|-\frac{3}{2}\ln|x+3|+C$</div></details>
+</article><article class="problem" id="q2" data-id="3.4-基础-3" data-sec="3.4">
+<div class="p-head">
+<span class="p-no">基础篇 第 3 题</span>
+<div class="stem">$\int\frac{x^2+1}{(x+1)^2(x-1)}\mathrm{d}x$.</div>
+<label class="done-wrap"><input type="checkbox" class="done-cb">完成</label>
+</div>
+
+<details><summary>查看过程解析</summary><div class="sol">$\int\frac{x^2+1}{(x+1)^2(x-1)}\mathrm{d}x=\int\left[\frac{A}{x+1}+\frac{B}{(x+1)^2}+\frac{C}{x-1}\right]\mathrm{d}x$。由待定系数法，$A(x+1)(x-1)+B(x-1)+C(x+1)^2=x^2+1$。令 $x=-1$，$-2B=2$，$B=-1$；令 $x=1$，$4C=2$，$C=\frac{1}{2}$；令 $x=0$，$-A-B+C=1$，$A=-B+C-1=1+\frac{1}{2}-1=\frac{1}{2}$。上式$=\int\left(\frac{\frac{1}{2}}{x+1}+\frac{-1}{(x+1)^2}+\frac{\frac{1}{2}}{x-1}\right)\mathrm{d}x=\frac{1}{2}\ln|x+1|+\frac{1}{x+1}+\frac{1}{2}\ln|x-1|+C$。</div></details>
+<details><summary>查看答案</summary><div class="sol">$\frac{1}{2}\ln|x+1|+\frac{1}{x+1}+\frac{1}{2}\ln|x-1|+C$</div></details>
+</article><article class="problem" id="q3" data-id="3.4-基础-4" data-sec="3.4">
+<div class="p-head">
+<span class="p-no">基础篇 第 4 题</span>
+<div class="stem">$\int\frac{\mathrm{d}x}{(x+1)(x^2+1)}$.</div>
+<label class="done-wrap"><input type="checkbox" class="done-cb">完成</label>
+</div>
+
+<details><summary>查看过程解析</summary><div class="sol">$\int\frac{\mathrm{d}x}{(x+1)(x^2+1)}=\int\left(\frac{A}{x+1}+\frac{Bx+C}{x^2+1}\right)\mathrm{d}x=\int\frac{A(x^2+1)+(Bx+C)(x+1)}{(x+1)(x^2+1)}\mathrm{d}x$，$A(x^2+1)+(Bx+C)(x+1)=1$。由待定系数法：比较 $x^2$ 前系数，$A+B=0\Rightarrow B=-A$；比较 $x$ 前系数，$B+C=0\Rightarrow C=A$；比较常数，$A+C=1\Rightarrow A=\frac{1}{2}$。则 $A=\frac{1}{2}$，$B=-\frac{1}{2}$，$C=\frac{1}{2}$。上式$=\int\left(\frac{\frac{1}{2}}{x+1}+\frac{-\frac{1}{2}x+\frac{1}{2}}{x^2+1}\right)\mathrm{d}x=\frac{1}{2}\ln|x+1|-\frac{1}{2}\int\frac{x-1}{x^2+1}\mathrm{d}x=\frac{1}{2}\ln|x+1|-\frac{1}{2}\left(\int\frac{x}{x^2+1}\mathrm{d}x-\int\frac{1}{x^2+1}\mathrm{d}x\right)=\frac{1}{2}\ln|x+1|-\frac{1}{2}\times\frac{1}{2}\ln|x^2+1|+\frac{1}{2}\arctan x+C=\frac{1}{2}\ln|x+1|-\frac{1}{4}\ln(x^2+1)+\frac{1}{2}\arctan x+C$。</div></details>
+<details><summary>查看答案</summary><div class="sol">$\frac{1}{2}\ln|x+1|-\frac{1}{4}\ln(x^2+1)+\frac{1}{2}\arctan x+C$</div></details>
+</article><article class="problem" id="q4" data-id="3.4-基础-5" data-sec="3.4">
+<div class="p-head">
+<span class="p-no">基础篇 第 5 题</span>
+<div class="stem">$\int\frac{\mathrm{d}x}{x^4-1}$.</div>
+<label class="done-wrap"><input type="checkbox" class="done-cb">完成</label>
+</div>
+
+<details><summary>查看过程解析</summary><div class="sol">$\int\frac{\mathrm{d}x}{x^4-1}=-\frac{1}{2}\int\left(\frac{1}{x^2+1}-\frac{1}{x^2-1}\right)\mathrm{d}x=-\frac{1}{2}\left(\arctan x-\frac{1}{2}\ln\left|\frac{x-1}{x+1}\right|\right)+C=-\frac{1}{2}\arctan x+\frac{1}{4}\ln\left|\frac{x-1}{x+1}\right|+C$。</div></details>
+<details><summary>查看答案</summary><div class="sol">$-\frac{1}{2}\arctan x+\frac{1}{4}\ln\left|\frac{x-1}{x+1}\right|+C$</div></details>
+</article><article class="problem" id="q5" data-id="3.4-基础-6" data-sec="3.4">
+<div class="p-head">
+<span class="p-no">基础篇 第 6 题</span>
+<div class="stem">$\int\frac{\mathrm{d}x}{1+\sqrt[3]{x+1}}$.</div>
+<label class="done-wrap"><input type="checkbox" class="done-cb">完成</label>
+</div>
+
+<details><summary>查看过程解析</summary><div class="sol">$\int\frac{\mathrm{d}x}{1+\sqrt[3]{x+1}}$，令 $\sqrt[3]{x+1}=t$，则 $x=t^3-1$，$\mathrm{d}x=3t^2\mathrm{d}t$，原式$=\int\frac{3t^2\mathrm{d}t}{1+t}=3\int\left(t-1+\frac{1}{t+1}\right)\mathrm{d}t=3\left(\frac{1}{2}t^2-t+\ln|1+t|\right)+C=3\left(\frac{1}{2}\sqrt[3]{(x+1)^2}-\sqrt[3]{x+1}+\ln\left|1+\sqrt[3]{x+1}\right|\right)+C$。</div></details>
+<details><summary>查看答案</summary><div class="sol">$3\left(\frac{1}{2}\sqrt[3]{(x+1)^2}-\sqrt[3]{x+1}+\ln\left|1+\sqrt[3]{x+1}\right|\right)+C$</div></details>
+</article><article class="problem" id="q6" data-id="3.4-基础-7" data-sec="3.4">
+<div class="p-head">
+<span class="p-no">基础篇 第 7 题</span>
+<div class="stem">$\int\frac{(\sqrt{x})^3-1}{\sqrt{x}+1}\mathrm{d}x$.</div>
+<label class="done-wrap"><input type="checkbox" class="done-cb">完成</label>
+</div>
+
+<details><summary>查看过程解析</summary><div class="sol">$\int\frac{(\sqrt{x})^3-1}{\sqrt{x}+1}\mathrm{d}x$，令 $\sqrt{x}=t$，则 $x=t^2$，$\mathrm{d}x=2t\,\mathrm{d}t$，原式$=\int\frac{t^3-1}{t+1}\cdot 2t\,\mathrm{d}t=2\int\frac{t^4-t}{t+1}\mathrm{d}t=2\left\{\int\left[(t-1)(t^2+1)+\frac{1}{t+1}\right]\mathrm{d}t-\int\frac{t}{t+1}\mathrm{d}t\right\}=2\left[\int\left(t^3+t-t^2-1+\frac{1}{t+1}\right)\mathrm{d}t-\int\frac{t}{t+1}\mathrm{d}t\right]=2\left(\frac{1}{4}t^4+\frac{1}{2}t^2-\frac{1}{3}t^3-t+\ln|1+t|-t+\ln|1+t|\right)+C=2\left[\frac{1}{4}x^2+\frac{1}{2}x-\frac{1}{3}\sqrt{x^3}-2\sqrt{x}+2\ln\left(1+\sqrt{x}\right)\right]+C$。</div></details>
+<details><summary>查看答案</summary><div class="sol">$2\left[\frac{1}{4}x^2+\frac{1}{2}x-\frac{1}{3}\sqrt{x^3}-2\sqrt{x}+2\ln\left(1+\sqrt{x}\right)\right]+C$</div></details>
+</article><div class="part-h" data-sec="3.4" data-total="10"><h3>强化篇</h3><span class="cnt done-label"></span><div class="bar"><i style="width:0%"></i></div><span class="cnt">共 10 题</span></div><article class="problem" id="q0" data-id="3.4-强化-1" data-sec="3.4">
+<div class="p-head">
+<span class="p-no">强化篇 第 1 题</span>
+<div class="stem">$\int\frac{1}{1+x^3}\mathrm{d}x$.</div>
+<label class="done-wrap"><input type="checkbox" class="done-cb">完成</label>
+</div>
+
+<details><summary>查看过程解析</summary><div class="sol">$\int\frac{1}{1+x^3}\mathrm{d}x=\int\frac{1}{(1+x)(1-x+x^2)}\mathrm{d}x=\int\left(\frac{A}{1+x}+\frac{Bx+C}{1-x+x^2}\right)\mathrm{d}x$。由待定系数法，$A(1-x+x^2)+(Bx+C)(1+x)=1$。比较 $x^2$ 前系数，$A+B=0\Rightarrow B=-A$；比较 $x$ 前系数，$-A+B+C=0\Rightarrow C=2A$；比较常数，$A+C=1\Rightarrow A=\frac{1}{3}$。则 $A=\frac{1}{3}$，$B=-\frac{1}{3}$，$C=\frac{2}{3}$。上式$=\int\left(\frac{\frac{1}{3}}{1+x}+\frac{-\frac{1}{3}x+\frac{2}{3}}{1-x+x^2}\right)\mathrm{d}x=\frac{1}{3}\ln|1+x|-\frac{1}{3}\int\frac{x-2}{1-x+x^2}\mathrm{d}x=\frac{1}{3}\ln|1+x|-\frac{1}{3}\int\frac{\frac{1}{2}(-1+2x)-\frac{3}{2}}{1-x+x^2}\mathrm{d}x=\frac{1}{3}\ln|1+x|-\frac{1}{3}\left[\frac{1}{2}\ln|1-x+x^2|-\frac{3}{2}\int\frac{\mathrm{d}x}{\left(x-\frac{1}{2}\right)^2+\frac{3}{4}}\right]=\frac{1}{3}\ln|1+x|-\frac{1}{6}\ln|1-x+x^2|+\frac{1}{2}\times\frac{1}{\frac{\sqrt{3}}{2}}\arctan\frac{x-\frac{1}{2}}{\frac{\sqrt{3}}{2}}+C=\frac{1}{3}\ln|1+x|-\frac{1}{6}\ln(1-x+x^2)+\frac{\sqrt{3}}{3}\arctan\frac{2\sqrt{3}\left(x-\frac{1}{2}\right)}{3}+C$。</div></details>
+<details><summary>查看答案</summary><div class="sol">$\frac{1}{3}\ln|1+x|-\frac{1}{6}\ln(1-x+x^2)+\frac{\sqrt{3}}{3}\arctan\frac{2\sqrt{3}\left(x-\frac{1}{2}\right)}{3}+C$</div></details>
+</article><article class="problem" id="q1" data-id="3.4-强化-2" data-sec="3.4">
+<div class="p-head">
+<span class="p-no">强化篇 第 2 题</span>
+<div class="stem">$\int\frac{x\mathrm{d}x}{x^3-1}$.</div>
+<label class="done-wrap"><input type="checkbox" class="done-cb">完成</label>
+</div>
+
+<details><summary>查看过程解析</summary><div class="sol">$\int\frac{x\mathrm{d}x}{x^3-1}=\int\frac{x}{(x-1)(x^2+x+1)}\mathrm{d}x=\int\left(\frac{A}{x-1}+\frac{Bx+C}{x^2+x+1}\right)\mathrm{d}x$。由待定系数法，$A(x^2+x+1)+(Bx+C)(x-1)=x$。比较 $x^2$ 前系数，$A+B=0\Rightarrow B=-A$；比较 $x$ 前系数，$A-B+C=1\Rightarrow 2A+C=1$，$C=1-2A$；比较常数，$A-C=0\Rightarrow 3A-1=0$，$A=\frac{1}{3}$。则 $A=\frac{1}{3}$，$B=-\frac{1}{3}$，$C=1-2A=1-\frac{2}{3}=\frac{1}{3}$。上式$=\int\left(\frac{\frac{1}{3}}{x-1}+\frac{-\frac{1}{3}x+\frac{1}{3}}{x^2+x+1}\right)\mathrm{d}x=\frac{1}{3}\ln|x-1|-\frac{1}{3}\int\frac{x-1}{x^2+x+1}\mathrm{d}x=\frac{1}{3}\ln|x-1|-\frac{1}{3}\int\frac{\frac{1}{2}(2x+1)-\frac{3}{2}}{x^2+x+1}\mathrm{d}x=\frac{1}{3}\ln|x-1|-\frac{1}{6}\ln|x^2+x+1|+\frac{1}{2}\int\frac{\mathrm{d}x}{\left(x+\frac{1}{2}\right)^2+\frac{3}{4}}=\frac{1}{3}\ln|x-1|-\frac{1}{6}\ln(x^2+x+1)+\frac{\sqrt{3}}{3}\arctan\frac{2\sqrt{3}\left(x+\frac{1}{2}\right)}{3}+C$。</div></details>
+<details><summary>查看答案</summary><div class="sol">$\frac{1}{3}\ln|x-1|-\frac{1}{6}\ln(x^2+x+1)+\frac{\sqrt{3}}{3}\arctan\frac{2\sqrt{3}\left(x+\frac{1}{2}\right)}{3}+C$</div></details>
+</article><article class="problem" id="q2" data-id="3.4-强化-3" data-sec="3.4">
+<div class="p-head">
+<span class="p-no">强化篇 第 3 题</span>
+<div class="stem">$\int\frac{\mathrm{d}x}{x^4+1}$.</div>
+<label class="done-wrap"><input type="checkbox" class="done-cb">完成</label>
+</div>
+
+<details><summary>查看过程解析</summary><div class="sol">$\int\frac{\mathrm{d}x}{x^4+1}=\frac{1}{2}\int\frac{1+x^2+1-x^2}{x^4+1}\mathrm{d}x=\frac{1}{2}\left(\int\frac{1+x^2}{x^4+1}\mathrm{d}x+\int\frac{1-x^2}{x^4+1}\mathrm{d}x\right)=\frac{1}{2}\left(\int\frac{\frac{1}{x^2}+1}{x^2+\frac{1}{x^2}}\mathrm{d}x+\int\frac{\frac{1}{x^2}-1}{x^2+\frac{1}{x^2}}\mathrm{d}x\right)=\frac{1}{2}\left[\int\frac{\mathrm{d}\left(x-\frac{1}{x}\right)}{\left(x-\frac{1}{x}\right)^2+2}-\int\frac{\mathrm{d}\left(x+\frac{1}{x}\right)}{\left(x+\frac{1}{x}\right)^2-2}\right]=\frac{1}{2\sqrt{2}}\arctan\frac{x-\frac{1}{x}}{\sqrt{2}}-\frac{1}{4\sqrt{2}}\ln\left(\frac{x+\frac{1}{x}-\sqrt{2}}{x+\frac{1}{x}+\sqrt{2}}\right)+C$。</div></details>
+<details><summary>查看答案</summary><div class="sol">$\frac{1}{2\sqrt{2}}\arctan\frac{x-\frac{1}{x}}{\sqrt{2}}-\frac{1}{4\sqrt{2}}\ln\left(\frac{x+\frac{1}{x}-\sqrt{2}}{x+\frac{1}{x}+\sqrt{2}}\right)+C$</div></details>
+</article><article class="problem" id="q3" data-id="3.4-强化-4" data-sec="3.4">
+<div class="p-head">
+<span class="p-no">强化篇 第 4 题</span>
+<div class="stem">$\int\sqrt{\frac{1-x}{1+x}}\ \frac{\mathrm{d}x}{x}$.</div>
+<label class="done-wrap"><input type="checkbox" class="done-cb">完成</label>
+</div>
+<div class="flag"><b>转录备注</b>：补全</div>
+<details><summary>查看过程解析</summary><div class="sol">$\int\sqrt{\frac{1-x}{1+x}}\ \frac{\mathrm{d}x}{x}=\int\frac{1-x}{\sqrt{1-x^2}}\ \frac{\mathrm{d}x}{x}=\int\frac{1}{x\sqrt{1-x^2}}\mathrm{d}x-\int\frac{1}{\sqrt{1-x^2}}\mathrm{d}x$（补全步骤：此处书省略了标准积分公式 $\int\frac{\mathrm{d}x}{x\sqrt{1-x^2}}=-\ln\left|\frac{1}{x}+\sqrt{\left(\frac{1}{x}\right)^2-1}\right|$）$=-\ln\left|\frac{1}{x}+\sqrt{\left(\frac{1}{x}\right)^2-1}\right|-\arcsin x+C$。</div></details>
+<details><summary>查看答案</summary><div class="sol">$-\ln\left|\frac{1}{x}+\sqrt{\left(\frac{1}{x}\right)^2-1}\right|-\arcsin x+C$</div></details>
+</article><article class="problem" id="q4" data-id="3.4-强化-5" data-sec="3.4">
+<div class="p-head">
+<span class="p-no">强化篇 第 5 题</span>
+<div class="stem">$\int\frac{\mathrm{d}x}{\sqrt[3]{(x+1)^2(x-1)^4}}$.</div>
+<label class="done-wrap"><input type="checkbox" class="done-cb">完成</label>
+</div>
+
+<details><summary>查看过程解析</summary><div class="sol">$\int\frac{\mathrm{d}x}{\sqrt[3]{(x+1)^2(x-1)^4}}=\int\frac{\mathrm{d}x}{(x+1)(x-1)\sqrt[3]{\frac{x-1}{x+1}}}$。令 $\sqrt[3]{\frac{x-1}{x+1}}=t$，则 $\frac{x-1}{x+1}=t^3$，$x-1=xt^3+t^3$，$x=\frac{1+t^3}{1-t^3}$，$\mathrm{d}x=\frac{3t^2(1-t^3)+3t^2(1+t^3)}{(1-t^3)^2}\mathrm{d}t=\frac{6t^2}{(1-t^3)^2}\mathrm{d}t$。上式$=\int\frac{1}{\left(\frac{1+t^3}{1-t^3}+1\right)\left(\frac{1+t^3}{1-t^3}-1\right)\cdot t}\cdot\frac{6t^2}{(1-t^3)^2}\mathrm{d}t=\int\frac{1}{\frac{2}{1-t^3}\cdot\frac{2t^3}{1-t^3}\cdot t}\cdot\frac{6t^2}{(1-t^3)^2}\mathrm{d}t=\frac{3}{2}\int\frac{1}{t^2}\mathrm{d}t=-\frac{3}{2}\cdot\frac{1}{t}+C=-\frac{3}{2}\sqrt[3]{\frac{x+1}{x-1}}+C$。</div></details>
+<details><summary>查看答案</summary><div class="sol">$-\frac{3}{2}\sqrt[3]{\frac{x+1}{x-1}}+C$</div></details>
+</article><article class="problem" id="q5" data-id="3.4-强化-6" data-sec="3.4">
+<div class="p-head">
+<span class="p-no">强化篇 第 6 题</span>
+<div class="stem">$\int\frac{1}{x(1+x^2)}\mathrm{d}x$.</div>
+<label class="done-wrap"><input type="checkbox" class="done-cb">完成</label>
+</div>
+
+<details><summary>查看过程解析</summary><div class="sol">$\int\frac{1}{x(1+x^2)}\mathrm{d}x=\int\frac{x}{x^2(1+x^2)}\mathrm{d}x=\frac{1}{2}\int\frac{\mathrm{d}(x^2)}{x^2(1+x^2)}=\frac{1}{2}\int\left(\frac{1}{x^2}-\frac{1}{1+x^2}\right)\mathrm{d}(x^2)=\frac{1}{2}\ln\frac{x^2}{1+x^2}+C$。</div></details>
+<details><summary>查看答案</summary><div class="sol">$\frac{1}{2}\ln\frac{x^2}{1+x^2}+C$</div></details>
+</article><article class="problem" id="q6" data-id="3.4-强化-7" data-sec="3.4">
+<div class="p-head">
+<span class="p-no">强化篇 第 7 题</span>
+<div class="stem">$\int\frac{x^3}{1+x}\ \mathrm{d}x$.</div>
+<label class="done-wrap"><input type="checkbox" class="done-cb">完成</label>
+</div>
+
+<details><summary>查看过程解析</summary><div class="sol">$\int\frac{x^3}{1+x}\mathrm{d}x=\int\frac{x^3+1-1}{1+x}\mathrm{d}x=\int\frac{(1+x)(x^2-x+1)-1}{1+x}\mathrm{d}x=\int\left(x^2-x+1-\frac{1}{1+x}\right)\mathrm{d}x=\frac{1}{3}x^3-\frac{1}{2}x^2+x-\ln|1+x|+C$。</div></details>
+<details><summary>查看答案</summary><div class="sol">$\frac{1}{3}x^3-\frac{1}{2}x^2+x-\ln|1+x|+C$</div></details>
+</article><article class="problem" id="q7" data-id="3.4-强化-8" data-sec="3.4">
+<div class="p-head">
+<span class="p-no">强化篇 第 8 题</span>
+<div class="stem">$\int\frac{1}{x^4(1+x^2)}\mathrm{d}x$.</div>
+<label class="done-wrap"><input type="checkbox" class="done-cb">完成</label>
+</div>
+
+<details><summary>查看过程解析</summary><div class="sol">$\int\frac{1}{x^4(1+x^2)}\mathrm{d}x=\int\frac{1+x^2-x^2}{x^4(1+x^2)}\mathrm{d}x=\int\left[\frac{1}{x^4}-\frac{1}{x^2(1+x^2)}\right]\mathrm{d}x=-\frac{1}{3}\cdot\frac{1}{x^3}-\left(-\frac{1}{x}-\arctan x\right)+C=-\frac{1}{3}\cdot\frac{1}{x^3}+\frac{1}{x}+\arctan x+C$。</div></details>
+<details><summary>查看答案</summary><div class="sol">$-\frac{1}{3}\cdot\frac{1}{x^3}+\frac{1}{x}+\arctan x+C$</div></details>
+</article><article class="problem" id="q8" data-id="3.4-强化-9" data-sec="3.4">
+<div class="p-head">
+<span class="p-no">强化篇 第 9 题</span>
+<div class="stem">$\int\frac{1}{x(1+x^4)}\mathrm{d}x$.</div>
+<label class="done-wrap"><input type="checkbox" class="done-cb">完成</label>
+</div>
+
+<details><summary>查看过程解析</summary><div class="sol">$\int\frac{1}{x(1+x^4)}\mathrm{d}x=\frac{1}{4}\int\frac{\mathrm{d}(x^4)}{x^4(1+x^4)}=\frac{1}{4}\ln\frac{x^4}{1+x^4}+C$。</div></details>
+<details><summary>查看答案</summary><div class="sol">$\frac{1}{4}\ln\frac{x^4}{1+x^4}+C$</div></details>
+</article><article class="problem" id="q9" data-id="3.4-强化-10" data-sec="3.4">
+<div class="p-head">
+<span class="p-no">强化篇 第 10 题</span>
+<div class="stem">$\int\frac{x^2+1}{x^4+1}\mathrm{d}x$.</div>
+<label class="done-wrap"><input type="checkbox" class="done-cb">完成</label>
+</div>
+
+<details><summary>查看过程解析</summary><div class="sol">$\int\frac{x^2+1}{x^4+1}\mathrm{d}x=\int\frac{1+\frac{1}{x^2}}{x^2+\frac{1}{x^2}}\mathrm{d}x=\int\frac{\mathrm{d}\left(x-\frac{1}{x}\right)}{\left(x-\frac{1}{x}\right)^2+2}=\frac{1}{\sqrt{2}}\arctan\frac{x-\frac{1}{x}}{\sqrt{2}}+C$。</div></details>
+<details><summary>查看答案</summary><div class="sol">$\frac{1}{\sqrt{2}}\arctan\frac{x-\frac{1}{x}}{\sqrt{2}}+C$</div></details>
+</article>
+<div class="pager"><a href="sec-3-3.html">← 上一节 §3.3</a><a href="sec-3-5.html">下一节 §3.5 →</a></div>
+<p class="tiny" style="margin-top:18px">内容转录自杨超《考研数学三大计算》及配套参考答案，仅供个人学习使用。</p>
+</div>
+<script defer src="assets/katex/katex.min.js"></script>
+<script defer src="assets/katex/auto-render.min.js"></script>
+<script defer src="app.js"></script>
+<script defer src="math.js"></script>
+</body>
+</html>

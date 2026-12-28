@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>§3.6 与递推有关的一组积分 · 考研数学三大计算 · 自学站</title>
+<link rel="stylesheet" href="assets/katex/katex.min.css">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="data:,">
+</head>
+<body>
+<header class="top"><div class="wrap"><h1>考研数学三大计算 · 自学站</h1><p>杨超《考研数学三大计算》题目 / 过程解析 / 答案 三段式自学</p></div></header>
+<nav class="crumbs wrap"><a href="index.html">← 目录</a></nav>
+<div class="wrap">
+<h2 class="ch">第3章 · 求不定积分 §3.6 与递推有关的一组积分</h2>
+<p class="meta">共 6 题 · 先自做，再展开解析与答案 · 勾选"完成"记录进度</p>
+<div class="btns"><button id="btn-expand">全部展开</button><button id="btn-collapse">全部收起</button></div>
+<div class="part-h" data-sec="3.6" data-total="6"><h3>综合</h3><span class="cnt done-label"></span><div class="bar"><i style="width:0%"></i></div><span class="cnt">共 6 题</span></div><article class="problem" id="q0" data-id="3.6-1" data-sec="3.6">
+<div class="p-head">
+<span class="p-no">第 1 题</span>
+<div class="stem">$I_{n}=\int \sin^{n}x\,dx$.</div>
+<label class="done-wrap"><input type="checkbox" class="done-cb">完成</label>
+</div>
+
+<details><summary>查看过程解析</summary><div class="sol">$I_{n}=\int \sin^{n}x\,dx=-\int \sin^{n-1}x\,\mathrm{d}\cos x=-\sin^{n-1}x\cdot\cos x+(n-1)\int \cos^{2}x\sin^{n-2}x\,dx=-\sin^{n-1}x\cdot\cos x+(n-1)\int(1-\sin^{2}x)\sin^{n-2}x\,dx=-\sin^{n-1}x\cdot\cos x+(n-1)\left(\int \sin^{n-2}x\,dx-I_{n}\right)$，故 $I_{n}=-\frac{1}{n}\sin^{n-1}x\cdot\cos x+\frac{n-1}{n}I_{n-2}$.</div></details>
+<details><summary>查看答案</summary><div class="sol">$I_{n}=-\frac{1}{n}\sin^{n-1}x\cdot\cos x+\frac{n-1}{n}I_{n-2}$</div></details>
+</article><article class="problem" id="q1" data-id="3.6-2" data-sec="3.6">
+<div class="p-head">
+<span class="p-no">第 2 题</span>
+<div class="stem">$I_{n}=\int \cos^{n}x\,dx$.</div>
+<label class="done-wrap"><input type="checkbox" class="done-cb">完成</label>
+</div>
+
+<details><summary>查看过程解析</summary><div class="sol">$I_{n}=\int \cos^{n}x\,dx=\int \cos^{n-1}x\,\mathrm{d}\sin x=\sin x\cdot\cos^{n-1}x+(n-1)\int \sin^{2}x\cos^{n-2}x\,dx=\sin x\cdot\cos^{n-1}x+(n-1)\int(1-\cos^{2}x)\cos^{n-2}x\,dx$，故 $I_{n}=\frac{1}{n}\sin x\cdot\cos^{n-1}x+\frac{n-1}{n}I_{n-2}$.</div></details>
+<details><summary>查看答案</summary><div class="sol">$I_{n}=\frac{1}{n}\sin x\cdot\cos^{n-1}x+\frac{n-1}{n}I_{n-2}$</div></details>
+</article><article class="problem" id="q2" data-id="3.6-3" data-sec="3.6">
+<div class="p-head">
+<span class="p-no">第 3 题</span>
+<div class="stem">$I_{n}=\int \tan^{n}x\,dx$.</div>
+<label class="done-wrap"><input type="checkbox" class="done-cb">完成</label>
+</div>
+
+<details><summary>查看过程解析</summary><div class="sol">$I_{n}=\int \tan^{n}x\,dx=\int(\sec^{2}x-1)\tan^{n-2}x\,dx=\frac{1}{n-1}\tan^{n-1}x-I_{n-2}$.</div></details>
+<details><summary>查看答案</summary><div class="sol">$I_{n}=\frac{1}{n-1}\tan^{n-1}x-I_{n-2}$</div></details>
+</article><article class="problem" id="q3" data-id="3.6-4" data-sec="3.6">
+<div class="p-head">
+<span class="p-no">第 4 题</span>
+<div class="stem">$I_{n}=\int \csc^{n}x\,dx$.</div>
+<label class="done-wrap"><input type="checkbox" class="done-cb">完成</label>
+</div>
+
+<details><summary>查看过程解析</summary><div class="sol">$I_{n}=\int \csc^{n}x\,dx=-\int \csc^{n-2}x\,\mathrm{d}\cot x=-\csc^{n-2}x\cot x-(n-2)\int \cot^{2}x\csc^{n-2}x\,dx=-\csc^{n-2}x\cot x-(n-2)\int(\csc^{2}x-1)\csc^{n-2}x\,dx$，故 $I_{n}=-\frac{1}{n-1}\csc^{n-2}x\cot x+\frac{n-2}{n-1}I_{n-2}$.</div></details>
+<details><summary>查看答案</summary><div class="sol">$I_{n}=-\frac{1}{n-1}\csc^{n-2}x\cot x+\frac{n-2}{n-1}I_{n-2}$</div></details>
+</article><article class="problem" id="q4" data-id="3.6-5" data-sec="3.6">
+<div class="p-head">
+<span class="p-no">第 5 题</span>
+<div class="stem">$I_{n}=\int \sec^{n}x\,dx$.</div>
+<label class="done-wrap"><input type="checkbox" class="done-cb">完成</label>
+</div>
+
+<details><summary>查看过程解析</summary><div class="sol">$I_{n}=\int \sec^{n}x\,dx=\int \sec^{n-2}x\,\mathrm{d}\tan x=\tan x\cdot\sec^{n-2}x-(n-2)\int \tan^{2}x\sec^{n-2}x\,dx=\tan x\cdot\sec^{n-2}x-(n-2)\int(\sec^{2}x-1)\sec^{n-2}x\,dx$，故 $I_{n}=\frac{1}{n-1}\tan x\cdot\sec^{n-2}x+\frac{n-2}{n-1}I_{n-2}$.</div></details>
+<details><summary>查看答案</summary><div class="sol">$I_{n}=\frac{1}{n-1}\tan x\cdot\sec^{n-2}x+\frac{n-2}{n-1}I_{n-2}$</div></details>
+</article><article class="problem" id="q5" data-id="3.6-6" data-sec="3.6">
+<div class="p-head">
+<span class="p-no">第 6 题</span>
+<div class="stem">$I_{n}=\int \frac{1}{x^{n}\sqrt{1+x^{2}}}\,dx$.</div>
+<label class="done-wrap"><input type="checkbox" class="done-cb">完成</label>
+</div>
+
+<details><summary>查看过程解析</summary><div class="sol">$I_{n}=\int \frac{1}{x^{n}\sqrt{1+x^{2}}}\,dx=\int \frac{x}{x^{n+1}\sqrt{1+x^{2}}}\,dx=\int \frac{1}{x^{n+1}}\,\mathrm{d}\sqrt{1+x^{2}}=\frac{\sqrt{1+x^{2}}}{x^{n+1}}+(n+1)\int \frac{\sqrt{1+x^{2}}}{x^{n+2}}\,dx=\frac{\sqrt{1+x^{2}}}{x^{n+1}}+(n+1)\int \frac{1+x^{2}}{x^{n+2}\sqrt{1+x^{2}}}\,dx=\frac{\sqrt{1+x^{2}}}{x^{n+1}}+(n+1)\left(\int \frac{1}{x^{n+2}\sqrt{1+x^{2}}}\,dx+\int \frac{1}{x^{n}\sqrt{1+x^{2}}}\,dx\right)=\frac{\sqrt{1+x^{2}}}{x^{n+1}}+(n+1)(I_{n+2}+I_{n})$，故 $I_{n}=-\frac{1}{n}\cdot\frac{\sqrt{1+x^{2}}}{x^{n+1}}-\frac{n+1}{n}I_{n+2}$. 进一步整理：$I_{n+2}=-\frac{1}{n+1}\cdot\frac{\sqrt{1+x^{2}}}{x^{n+1}}-\frac{n}{n+1}I_{n}$，即 $I_{n}=-\frac{1}{n-1}\cdot\frac{\sqrt{1+x^{2}}}{x^{n-1}}-\frac{n-2}{n-1}I_{n-2}$.</div></details>
+<details><summary>查看答案</summary><div class="sol">$I_{n}=-\frac{1}{n}\cdot\frac{\sqrt{1+x^{2}}}{x^{n+1}}-\frac{n+1}{n}I_{n+2}$；进一步整理：$I_{n}=-\frac{1}{n-1}\cdot\frac{\sqrt{1+x^{2}}}{x^{n-1}}-\frac{n-2}{n-1}I_{n-2}$</div></details>
+</article>
+<div class="pager"><a href="sec-3-5.html">← 上一节 §3.5</a><span></span></div>
+<p class="tiny" style="margin-top:18px">内容转录自杨超《考研数学三大计算》及配套参考答案，仅供个人学习使用。</p>
+</div>
+<script defer src="assets/katex/katex.min.js"></script>
+<script defer src="assets/katex/auto-render.min.js"></script>
+<script defer src="app.js"></script>
+<script defer src="math.js"></script>
+</body>
+</html>

@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>§1.7 极限的应用之二：求渐近线 · 考研数学三大计算 · 自学站</title>
+<link rel="stylesheet" href="assets/katex/katex.min.css">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="data:,">
+</head>
+<body>
+<header class="top"><div class="wrap"><h1>考研数学三大计算 · 自学站</h1><p>杨超《考研数学三大计算》题目 / 过程解析 / 答案 三段式自学</p></div></header>
+<nav class="crumbs wrap"><a href="index.html">← 目录</a></nav>
+<div class="wrap">
+<h2 class="ch">第1章 · 求极限 §1.7 极限的应用之二：求渐近线</h2>
+<p class="meta">共 8 题 · 先自做，再展开解析与答案 · 勾选"完成"记录进度</p>
+<div class="btns"><button id="btn-expand">全部展开</button><button id="btn-collapse">全部收起</button></div>
+<div class="part-h" data-sec="1.7" data-total="4"><h3>基础篇</h3><span class="cnt done-label"></span><div class="bar"><i style="width:0%"></i></div><span class="cnt">共 4 题</span></div><article class="problem" id="q0" data-id="1.7-基础-1" data-sec="1.7">
+<div class="p-head">
+<span class="p-no">基础篇 第 1 题</span>
+<div class="stem">当 $x &gt; 0$ 时，曲线 $y = x\sin\frac{1}{x}$（　）.
+(A) 有且仅有水平渐近线
+(B) 有且仅有垂直渐近线
+(C) 既有水平渐近线，也有垂直渐近线
+(D) 既无水平渐近线，也无垂直渐近线</div>
+<label class="done-wrap"><input type="checkbox" class="done-cb">完成</label>
+</div>
+
+<details><summary>查看过程解析</summary><div class="sol">找分母为零的点，$x = 0$.
+$$\lim_{x \to 0} x\sin\frac{1}{x} = 0,$$故 $x = 0$ 不是垂直渐近线.
+$$\lim_{x \to \infty} x\sin\frac{1}{x} = \lim_{x \to \infty} \frac{\sin\frac{1}{x}}{\frac{1}{x}} \xrightarrow{t = \frac{1}{x}} \lim_{t \to 0} \frac{\sin t}{t} = 1,$$故 $y = 1$ 为水平渐近线，选 (A).</div></details>
+<details><summary>查看答案</summary><div class="sol">(A)（有且仅有水平渐近线 $y = 1$）</div></details>
+</article><article class="problem" id="q1" data-id="1.7-基础-2" data-sec="1.7">
+<div class="p-head">
+<span class="p-no">基础篇 第 2 题</span>
+<div class="stem">曲线 $y = \frac{x^2}{2x+1}$ 的斜渐近线方程为 ______.</div>
+<label class="done-wrap"><input type="checkbox" class="done-cb">完成</label>
+</div>
+
+<details><summary>查看过程解析</summary><div class="sol">$$k = \lim_{x \to \infty} \frac{y}{x} = \lim_{x \to \infty} \frac{x}{2x+1} = \frac{1}{2},$$ $$b = \lim_{x \to \infty} \left( \frac{x^2}{2x+1} - \frac{1}{2}x \right) = \lim_{x \to \infty} \frac{-x}{2(2x+1)} = -\frac{1}{4},$$故斜渐近线方程为 $y = \frac{1}{2}x - \frac{1}{4}$.
+另解：$y = x \cdot \frac{x}{2x+1} = x \cdot \frac{1}{2 + \frac{1}{x}} = \frac{1}{2}x \cdot \frac{1}{1 + \frac{1}{2x}} = \frac{1}{2}x\left(1 + \frac{1}{2x}\right)^{-1} = \frac{1}{2}x\left[1 - \frac{1}{2x} + o\left(\frac{1}{x}\right)\right] = \frac{1}{2}x - \frac{1}{4} + x \cdot o\left(\frac{1}{x}\right)$（线性组合 + 无穷小量），故斜渐近线方程为 $y = \frac{1}{2}x - \frac{1}{4}$.</div></details>
+<details><summary>查看答案</summary><div class="sol">$y = \frac{1}{2}x - \frac{1}{4}$</div></details>
+</article><article class="problem" id="q2" data-id="1.7-基础-3" data-sec="1.7">
+<div class="p-head">
+<span class="p-no">基础篇 第 3 题</span>
+<div class="stem">曲线 $y = \frac{x + 4\sin x}{5x - 2\cos x}$ 的水平渐近线为 ______.</div>
+<label class="done-wrap"><input type="checkbox" class="done-cb">完成</label>
+</div>
+
+<details><summary>查看过程解析</summary><div class="sol">$$\lim_{x \to \infty} \frac{x + 4\sin x}{5x - 2\cos x} = \lim_{x \to \infty} \frac{1 + 4\frac{\sin x}{x}}{5 - 2\frac{\cos x}{x}} = \frac{1}{5},$$故水平渐近线为 $y = \frac{1}{5}$.</div></details>
+<details><summary>查看答案</summary><div class="sol">$y = \frac{1}{5}$</div></details>
+</article><article class="problem" id="q3" data-id="1.7-基础-4" data-sec="1.7">
+<div class="p-head">
+<span class="p-no">基础篇 第 4 题</span>
+<div class="stem">$y = (2x - 1)\mathrm{e}^{\frac{1}{x}}$ 的斜渐近线方程为 ______.</div>
+<label class="done-wrap"><input type="checkbox" class="done-cb">完成</label>
+</div>
+
+<details><summary>查看过程解析</summary><div class="sol">$$k = \lim_{x \to \infty} \frac{(2x - 1)\mathrm{e}^{\frac{1}{x}}}{x} = 2 \quad \left( \text{因 } \lim_{x \to \infty} \frac{2x - 1}{x} = 2, \ \lim_{x \to \infty} \mathrm{e}^{\frac{1}{x}} = 1 \right),$$ $$b = \lim_{x \to \infty} (2x - 1)\mathrm{e}^{\frac{1}{x}} - 2x \xrightarrow{t = \frac{1}{x}} \lim_{t \to 0} \left( \frac{2}{t} - 1 \right)\mathrm{e}^t - \frac{2}{t} = \lim_{t \to 0} \frac{2\mathrm{e}^t - t\mathrm{e}^t - 2}{t}$$ $$= \lim_{t \to 0} \frac{2(\mathrm{e}^t - 1)}{t} - \lim_{t \to 0} \mathrm{e}^t = 2 - 1 = 1,$$故斜渐近线方程为 $y = 2x + 1$.
+另解：当 $x \to \infty$ 时，$\mathrm{e}^{\frac{1}{x}} = 1 + \frac{1}{x} + o\left(\frac{1}{x}\right)$，故 $$y = (2x - 1)\left[1 + \frac{1}{x} + o\left(\frac{1}{x}\right)\right] = 2x + 2 - 1 - \frac{1}{x} + o\left(\frac{1}{x}\right) = 2x + 1 - \frac{1}{x} + o\left(\frac{1}{x}\right),$$故斜渐近线方程为 $y = 2x + 1$.</div></details>
+<details><summary>查看答案</summary><div class="sol">$y = 2x + 1$</div></details>
+</article><div class="part-h" data-sec="1.7" data-total="2"><h3>强化篇</h3><span class="cnt done-label"></span><div class="bar"><i style="width:0%"></i></div><span class="cnt">共 2 题</span></div><article class="problem" id="q0" data-id="1.7-强化-1" data-sec="1.7">
+<div class="p-head">
+<span class="p-no">强化篇 第 1 题</span>
+<div class="stem">求 $y = \sqrt{\frac{x^3}{x-1}}$ 的所有渐近线方程.</div>
+<label class="done-wrap"><input type="checkbox" class="done-cb">完成</label>
+</div>
+
+<details><summary>查看过程解析</summary><div class="sol">垂直渐近线：$$\lim_{x \to 1^+} y(x) = \lim_{x \to 1^+} \sqrt{\frac{x^3}{x-1}} = +\infty,$$所以 $x = 1$ 是 $y = y(x)$ 的垂直渐近线.
+水平渐近线：$$\lim_{x \to \infty} \sqrt{\frac{x^3}{x-1}} = \infty,$$没有水平渐近线.
+斜渐近线：$k = \lim \frac{y}{x} = \lim \left( \frac{1}{x} \cdot \sqrt{\frac{x^3}{x-1}} \right) = \pm 1$（$x \to \infty$，$\sqrt{\frac{x^3}{x-1}}$ 等价于无穷大 $|x|$）.
+(1) $x \to +\infty$：$$b = \lim_{x \to +\infty} \left( \sqrt{\frac{x^3}{x-1}} - x \right) = \lim_{x \to +\infty} \left( \sqrt{\frac{x^2 \cdot x}{x-1}} - x \right) = \lim_{x \to +\infty} \left( x\sqrt{\frac{x}{x-1}} - x \right)$$ $$= \lim_{x \to +\infty} x \left( \sqrt{\frac{x}{x-1}} - 1 \right) = \lim_{x \to +\infty} x \left[ \left( 1 - \frac{1}{x} \right)^{-\frac{1}{2}} - 1 \right] = \lim_{x \to +\infty} \left[ x \cdot \left( -\frac{1}{2} \right) \cdot \left( -\frac{1}{x} \right) \right] = \frac{1}{2},$$故 $x \to +\infty$ 时的斜渐近线为 $y = x + \frac{1}{2}$.
+(2) $x \to -\infty$：$k = -1$，$$b = \lim_{x \to -\infty} \left( \sqrt{\frac{x^3}{x-1}} + x \right) = \lim_{x \to -\infty} \left( -x\sqrt{\frac{x}{x-1}} + x \right) = \lim_{x \to -\infty} (-x) \left[ \left( 1 - \frac{1}{x} \right)^{-\frac{1}{2}} - 1 \right]$$ $$= \lim_{x \to -\infty} \left[ (-x) \cdot \left( -\frac{1}{2} \right) \left( -\frac{1}{x} \right) \right] = -\frac{1}{2},$$故 $y = -x - \frac{1}{2}$ 是 $x \to -\infty$ 时的斜渐近线.</div></details>
+<details><summary>查看答案</summary><div class="sol">垂直渐近线 $x = 1$；无水平渐近线；$x \to +\infty$ 时斜渐近线 $y = x + \frac{1}{2}$，$x \to -\infty$ 时斜渐近线 $y = -x - \frac{1}{2}$</div></details>
+</article><article class="problem" id="q1" data-id="1.7-强化-2" data-sec="1.7">
+<div class="p-head">
+<span class="p-no">强化篇 第 2 题</span>
+<div class="stem">求 $y = \sqrt{4x^2 + x} \, \ln\left(2 + \frac{1}{x}\right)$ 的斜渐近线方程.</div>
+<label class="done-wrap"><input type="checkbox" class="done-cb">完成</label>
+</div>
+
+<details><summary>查看过程解析</summary><div class="sol">$$k_1 = \lim_{x \to +\infty} \frac{y}{x} = \lim_{x \to +\infty} \frac{\sqrt{4x^2 + x} \ln\left(2 + \frac{1}{x}\right)}{x} = \lim_{x \to +\infty} \sqrt{4 + \frac{1}{x}} \ln\left(2 + \frac{1}{x}\right) = 2\ln 2,$$ $$b_1 = \lim_{x \to +\infty} \left( y - 2\ln 2 \cdot x \right) = \lim_{x \to +\infty} \left[ \sqrt{4x^2 + x} \ln\left(2 + \frac{1}{x}\right) - 2\ln 2 \cdot x \right] = \lim_{x \to +\infty} x \left[ \sqrt{4 + \frac{1}{x}} \ln\left(2 + \frac{1}{x}\right) - 2\ln 2 \right]$$ $$\xrightarrow{\text{令 } t = \frac{1}{x}} \lim_{t \to 0^+} \frac{\sqrt{4+t} \ln(2+t) - 2\ln 2}{t} \xrightarrow{L'} \lim_{t \to 0^+} \left[ \frac{1}{2\sqrt{4+t}} \ln(2+t) + \frac{\sqrt{4+t}}{2+t} \right] = \frac{1}{4}\ln 2 + 1,$$故斜渐近线为 $y = 2\ln 2 \cdot x + \frac{1}{4}\ln 2 + 1$. 同理，当 $x \to -\infty$ 时，斜渐近线为 $y = -2\ln 2 \cdot x - \frac{1}{4}\ln 2 - 1$.
+快捷解法：利用泰勒展开把函数写成线性组合与无穷小量之和.
+当 $x \to +\infty$ 时，$$\sqrt{4x^2 + x} = \sqrt{4x^2\left(1 + \frac{1}{4x}\right)} = 2x\sqrt{1 + \frac{1}{4x}} = 2x\left[1 + \frac{1}{8} \cdot \frac{1}{x} + o\left(\frac{1}{x}\right)\right],$$ $$\ln\left(2 + \frac{1}{x}\right) = \ln\left[2\left(1 + \frac{1}{2x}\right)\right] = \ln 2 + \ln\left(1 + \frac{1}{2x}\right) = \ln 2 + \frac{1}{2x} + o\left(\frac{1}{x}\right),$$ $$y = \sqrt{4x^2 + x} \ln\left(2 + \frac{1}{x}\right) = 2x\left[1 + \frac{1}{8} \cdot \frac{1}{x} + o\left(\frac{1}{x}\right)\right] \left[\ln 2 + \frac{1}{2x} + o\left(\frac{1}{x}\right)\right] = 2\ln 2 \cdot x + \frac{1}{4}\ln 2 + 1 + o(1),$$故当 $x \to +\infty$ 时，斜渐近线方程为 $y = 2\ln 2 \cdot x + \frac{1}{4}\ln 2 + 1$.
+当 $x \to -\infty$ 时，令 $t = -x$，则 $t \to +\infty$，$$y = \sqrt{4x^2 + x} \ln\left(2 + \frac{1}{x}\right) = \sqrt{4t^2 - t} \ln\left(2 - \frac{1}{t}\right).$$当 $t \to +\infty$ 时，$$\sqrt{4t^2 - t} = \sqrt{4t^2\left(1 - \frac{1}{4t}\right)} = 2t\left(1 - \frac{1}{4t}\right)^{\frac{1}{2}} = 2t\left[1 - \frac{1}{8} \cdot \frac{1}{t} + o\left(\frac{1}{t}\right)\right],$$ $$\ln\left(2 - \frac{1}{t}\right) = \ln\left[2\left(1 - \frac{1}{2t}\right)\right] = \ln 2 + \ln\left(1 - \frac{1}{2t}\right) = \ln 2 + \left[-\frac{1}{2t} + o\left(\frac{1}{t}\right)\right],$$ $$\sqrt{4t^2 - t} \ln\left(2 - \frac{1}{t}\right) = 2t\left[1 - \frac{1}{8t} + o\left(\frac{1}{t}\right)\right] \left[\ln 2 - \frac{1}{2t} + o\left(\frac{1}{t}\right)\right] = 2\ln 2 \cdot t - 1 - \frac{1}{4}\ln 2 + o(1) = -2\ln 2 \cdot x - 1 - \frac{1}{4}\ln 2 + o(1),$$故当 $x \to -\infty$ 时，斜渐近线方程为 $y = -2\ln 2 \cdot x - 1 - \frac{1}{4}\ln 2$.</div></details>
+<details><summary>查看答案</summary><div class="sol">$x \to +\infty$ 时 $y = 2\ln 2 \cdot x + \frac{1}{4}\ln 2 + 1$；$x \to -\infty$ 时 $y = -2\ln 2 \cdot x - \frac{1}{4}\ln 2 - 1$</div></details>
+</article><div class="part-h" data-sec="1.7" data-total="2"><h3>真题自测</h3><span class="cnt done-label"></span><div class="bar"><i style="width:0%"></i></div><span class="cnt">共 2 题</span></div><article class="problem" id="q0" data-id="1.7-真题-2017" data-sec="1.7">
+<div class="p-head">
+<span class="p-no">真题自测 第 2017 题</span>
+<div class="stem">（2017）曲线 $y = x\left(1 + \arcsin\frac{2}{x}\right)$ 的斜渐近线方程为 ______.</div>
+<label class="done-wrap"><input type="checkbox" class="done-cb">完成</label>
+</div>
+
+<details><summary>查看过程解析</summary><div class="sol">$$k = \lim_{x \to \infty} \frac{x\left(1 + \arcsin\frac{2}{x}\right)}{x} = \lim_{x \to \infty} \left(1 + \arcsin\frac{2}{x}\right) = 1,$$ $$b = \lim_{x \to \infty} \left[ x\left(1 + \arcsin\frac{2}{x}\right) - x \right] = \lim_{x \to \infty} x\arcsin\frac{2}{x} = \lim_{x \to \infty} \frac{\arcsin\frac{2}{x}}{\frac{1}{x}} = 2,$$故斜渐近线方程为 $y = x + 2$.</div></details>
+<details><summary>查看答案</summary><div class="sol">$y = x + 2$</div></details>
+</article><article class="problem" id="q1" data-id="1.7-真题-2016" data-sec="1.7">
+<div class="p-head">
+<span class="p-no">真题自测 第 2016 题</span>
+<div class="stem">（2016）曲线 $y = \frac{x^3}{1+x^2} + \arctan(1 + x^2)$ 的斜渐近线方程为 ______.</div>
+<label class="done-wrap"><input type="checkbox" class="done-cb">完成</label>
+</div>
+
+<details><summary>查看过程解析</summary><div class="sol">$$k = \lim_{x \to \infty} \frac{y}{x} = \lim_{x \to \infty} \left[ \frac{x^2}{1+x^2} + \frac{\arctan(1 + x^2)}{x} \right] = 1 + 0 = 1$$（因为 $\frac{1}{x}$ 为无穷小量，$\arctan(1 + x^2)$ 为有界变量，$\lim_{x \to \infty} \frac{\arctan(1 + x^2)}{x} = 0$）.
+$$b = \lim_{x \to \infty} \left[ \frac{x^3}{1+x^2} + \arctan(1 + x^2) - x \right] = \lim_{x \to \infty} \left( \frac{x^3}{1+x^2} - x \right) + \lim_{x \to \infty} \arctan(1 + x^2)$$ $$= \lim_{x \to \infty} \frac{x^3 - x - x^3}{1 + x^2} + \frac{\pi}{2} = 0 + \frac{\pi}{2} = \frac{\pi}{2},$$故斜渐近线方程为 $y = x + \frac{\pi}{2}$.</div></details>
+<details><summary>查看答案</summary><div class="sol">$y = x + \frac{\pi}{2}$</div></details>
+</article>
+<div class="pager"><a href="sec-1-6.html">← 上一节 §1.6</a><a href="sec-2-1.html">下一节 §2.1 →</a></div>
+<p class="tiny" style="margin-top:18px">内容转录自杨超《考研数学三大计算》及配套参考答案，仅供个人学习使用。</p>
+</div>
+<script defer src="assets/katex/katex.min.js"></script>
+<script defer src="assets/katex/auto-render.min.js"></script>
+<script defer src="app.js"></script>
+<script defer src="math.js"></script>
+</body>
+</html>

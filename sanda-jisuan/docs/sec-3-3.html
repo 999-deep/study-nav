@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>§3.3 利用分部积分法求不定积分 · 考研数学三大计算 · 自学站</title>
+<link rel="stylesheet" href="assets/katex/katex.min.css">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="data:,">
+</head>
+<body>
+<header class="top"><div class="wrap"><h1>考研数学三大计算 · 自学站</h1><p>杨超《考研数学三大计算》题目 / 过程解析 / 答案 三段式自学</p></div></header>
+<nav class="crumbs wrap"><a href="index.html">← 目录</a></nav>
+<div class="wrap">
+<h2 class="ch">第3章 · 求不定积分 §3.3 利用分部积分法求不定积分</h2>
+<p class="meta">共 66 题 · 先自做，再展开解析与答案 · 勾选"完成"记录进度</p>
+<div class="btns"><button id="btn-expand">全部展开</button><button id="btn-collapse">全部收起</button></div>
+<div class="part-h" data-sec="3.3" data-total="39"><h3>基础篇</h3><span class="cnt done-label"></span><div class="bar"><i style="width:0%"></i></div><span class="cnt">共 39 题</span></div><article class="problem" id="q0" data-id="3.3-基础-1" data-sec="3.3">
+<div class="p-head">
+<span class="p-no">基础篇 第 1 题</span>
+<div class="stem">$\int x\sin x\,\mathrm{d}x$.</div>
+<label class="done-wrap"><input type="checkbox" class="done-cb">完成</label>
+</div>
+<div class="flag"><b>转录备注</b>：补全</div>
+<details><summary>查看过程解析</summary><div class="sol">原书仅给结果，补全过程：$\int x\sin x\,\mathrm{d}x=-\int x\,\mathrm{d}(\cos x)=-x\cos x+\int \cos x\,\mathrm{d}x=-x\cos x+\sin x+C$．</div></details>
+<details><summary>查看答案</summary><div class="sol">$-x\cos x+\sin x+C$</div></details>
+</article><article class="problem" id="q1" data-id="3.3-基础-2" data-sec="3.3">
+<div class="p-head">
+<span class="p-no">基础篇 第 2 题</span>
+<div class="stem">$\int x\cos x\,\mathrm{d}x$.</div>
+<label class="done-wrap"><input type="checkbox" class="done-cb">完成</label>
+</div>
+<div class="flag"><b>转录备注</b>：补全</div>
+<details><summary>查看过程解析</summary><div class="sol">原书仅给结果，补全过程：$\int x\cos x\,\mathrm{d}x=\int x\,\mathrm{d}(\sin x)=x\sin x-\int \sin x\,\mathrm{d}x=x\sin x+\cos x+C$．</div></details>
+<details><summary>查看答案</summary><div class="sol">$x\sin x+\cos x+C$</div></details>
+</article><article class="problem" id="q2" data-id="3.3-基础-3" data-sec="3.3">
+<div class="p-head">
+<span class="p-no">基础篇 第 3 题</span>
+<div class="stem">$\int xe^{x}\,\mathrm{d}x$.</div>
+<label class="done-wrap"><input type="checkbox" class="done-cb">完成</label>
+</div>
+
+<details><summary>查看过程解析</summary><div class="sol">$\int xe^{x}\,\mathrm{d}x=\int x\,\mathrm{d}(e^{x})=xe^{x}-\int e^{x}\,\mathrm{d}x=xe^{x}-e^{x}+C$．</div></details>
+<details><summary>查看答案</summary><div class="sol">$xe^{x}-e^{x}+C$</div></details>
+</article><article class="problem" id="q3" data-id="3.3-基础-4" data-sec="3.3">
+<div class="p-head">
+<span class="p-no">基础篇 第 4 题</span>
+<div class="stem">$\int x\ln x\,\mathrm{d}x$.</div>
+<label class="done-wrap"><input type="checkbox" class="done-cb">完成</label>
+</div>
+
+<details><summary>查看过程解析</summary><div class="sol">$\int x\ln x\,\mathrm{d}x=\frac{1}{2}\int \ln x\,\mathrm{d}(x^{2})=\frac{1}{2}\left(x^{2}\ln x-\int x^{2}\cdot\frac{1}{x}\,\mathrm{d}x\right)=\frac{1}{2}\left(x^{2}\ln x-\frac{1}{2}x^{2}\right)+C$．</div></details>
+<details><summary>查看答案</summary><div class="sol">$\frac{1}{2}\left(x^{2}\ln x-\frac{1}{2}x^{2}\right)+C$</div></details>
+</article><article class="problem" id="q4" data-id="3.3-基础-5" data-sec="3.3">
+<div class="p-head">
+<span class="p-no">基础篇 第 5 题</span>
+<div class="stem">$\int x^{2}\ln x\,\mathrm{d}x$.</div>
+<label class="done-wrap"><input type="checkbox" class="done-cb">完成</label>
+</div>
+
+<details><summary>查看过程解析</summary><div class="sol">$\int x^{2}\ln x\,\mathrm{d}x=\frac{1}{3}\int \ln x\,\mathrm{d}(x^{3})=\frac{1}{3}\left(x^{3}\ln x-\int x^{3}\cdot\frac{1}{x}\,\mathrm{d}x\right)=\frac{1}{3}\left(x^{3}\ln x-\frac{1}{3}x^{3}\right)+C$．</div></details>
+<details><summary>查看答案</summary><div class="sol">$\frac{1}{3}\left(x^{3}\ln x-\frac{1}{3}x^{3}\right)+C$</div></details>
+</article><article class="problem" id="q5" data-id="3.3-基础-6" data-sec="3.3">
+<div class="p-head">
+<span class="p-no">基础篇 第 6 题</span>
+<div class="stem">$\int xe^{-x}\,\mathrm{d}x$.</div>
+<label class="done-wrap"><input type="checkbox" class="done-cb">完成</label>
+</div>
+
+<details><summary>查看过程解析</summary><div class="sol">$\int xe^{-x}\,\mathrm{d}x=-\int x\,\mathrm{d}(e^{-x})=-xe^{-x}+\int e^{-x}\,\mathrm{d}x=-xe^{-x}-e^{-x}+C$．</div></details>
+<details><summary>查看答案</summary><div class="sol">$-xe^{-x}-e^{-x}+C$</div></details>
+</article><article class="problem" id="q6" data-id="3.3-基础-7" data-sec="3.3">
+<div class="p-head">
+<span class="p-no">基础篇 第 7 题</span>
+<div class="stem">$\int e^{x}\sin x\,\mathrm{d}x$.</div>
+<label class="done-wrap"><input type="checkbox" class="done-cb">完成</label>
+</div>
+
+<details><summary>查看过程解析</summary><div class="sol">$\int e^{x}\sin x\,\mathrm{d}x=\frac{1}{2}\begin{vmatrix}(e^{x})' &amp; (\sin x)'\\ e^{x} &amp; \sin x\end{vmatrix}+C=\frac{1}{2}\left(e^{x}\sin x-e^{x}\cos x\right)+C$．</div></details>
+<details><summary>查看答案</summary><div class="sol">$\frac{1}{2}\left(e^{x}\sin x-e^{x}\cos x\right)+C$</div></details>
+</article><article class="problem" id="q7" data-id="3.3-基础-8" data-sec="3.3">
+<div class="p-head">
+<span class="p-no">基础篇 第 8 题</span>
+<div class="stem">$\int e^{x}\cos x\,\mathrm{d}x$.</div>
+<label class="done-wrap"><input type="checkbox" class="done-cb">完成</label>
+</div>
+<div class="flag"><b>转录备注</b>：补全</div>
+<details><summary>查看过程解析</summary><div class="sol">原书注明“第8～11题做法相同”且仅给结果，补全过程：与第7题同法，$\int e^{x}\cos x\,\mathrm{d}x=\frac{1}{2}\begin{vmatrix}(e^{x})' &amp; (\cos x)'\\ e^{x} &amp; \cos x\end{vmatrix}+C=\frac{1}{2}\left(e^{x}\cos x+e^{x}\sin x\right)+C$．</div></details>
+<details><summary>查看答案</summary><div class="sol">$\frac{1}{2}\left(e^{x}\cos x+e^{x}\sin x\right)+C$</div></details>
+</article><article class="problem" id="q8" data-id="3.3-基础-9" data-sec="3.3">
+<div class="p-head">
+<span class="p-no">基础篇 第 9 题</span>
+<div class="stem">$\int e^{2x}\sin 3x\,\mathrm{d}x$.</div>
+<label class="done-wrap"><input type="checkbox" class="done-cb">完成</label>
+</div>
+<div class="flag"><b>转录备注</b>：补全</div>
+<details><summary>查看过程解析</summary><div class="sol">原书仅给结果，补全过程：设 $I=\int e^{2x}\sin 3x\,\mathrm{d}x$，分部两次得 $I=\frac{1}{2}e^{2x}\sin 3x-\frac{3}{4}e^{2x}\cos 3x-\frac{9}{4}I$，解出 $I=\frac{1}{13}\left(2e^{2x}\sin 3x-3e^{2x}\cos 3x\right)+C$．</div></details>
+<details><summary>查看答案</summary><div class="sol">$\frac{1}{13}\left(2e^{2x}\sin 3x-3e^{2x}\cos 3x\right)+C$</div></details>
+</article><article class="problem" id="q9" data-id="3.3-基础-10" data-sec="3.3">
+<div class="p-head">
+<span class="p-no">基础篇 第 10 题</span>
+<div class="stem">$\int e^{ax}\sin bx\,\mathrm{d}x$.</div>
+<label class="done-wrap"><input type="checkbox" class="done-cb">完成</label>
+</div>
+<div class="flag"><b>转录备注</b>：补全</div>
+<details><summary>查看过程解析</summary><div class="sol">原书注明“第10,11题请读者自行完成推导”且仅给结果，补全过程：与第9题同法（分部两次后解方程），得 $\int e^{ax}\sin bx\,\mathrm{d}x=\frac{1}{a^{2}+b^{2}}\left(ae^{ax}\sin bx-be^{ax}\cos bx\right)+C$．</div></details>
+<details><summary>查看答案</summary><div class="sol">$\frac{1}{a^{2}+b^{2}}\left(ae^{ax}\sin bx-be^{ax}\cos bx\right)+C$</div></details>
+</article><article class="problem" id="q10" data-id="3.3-基础-11" data-sec="3.3">
+<div class="p-head">
+<span class="p-no">基础篇 第 11 题</span>
+<div class="stem">$\int e^{ax}\cos bx\,\mathrm{d}x$.</div>
+<label class="done-wrap"><input type="checkbox" class="done-cb">完成</label>
+</div>
+<div class="flag"><b>转录备注</b>：补全</div>
+<details><summary>查看过程解析</summary><div class="sol">原书注明“请读者自行完成推导”且仅给结果，补全过程：与第9题同法（分部两次后解方程），得 $\int e^{ax}\cos bx\,\mathrm{d}x=\frac{1}{a^{2}+b^{2}}\left(ae^{ax}\cos bx+be^{ax}\sin bx\right)+C$．</div></details>
+<details><summary>查看答案</summary><div class="sol">$\frac{1}{a^{2}+b^{2}}\left(ae^{ax}\cos bx+be^{ax}\sin bx\right)+C$</div></details>
+</article><article class="problem" id="q11" data-id="3.3-基础-12" data-sec="3.3">
+<div class="p-head">
+<span class="p-no">基础篇 第 12 题</span>
+<div class="stem">$\int x^{2}\arctan x\,\mathrm{d}x$.</div>
+<label class="done-wrap"><input type="checkbox" class="done-cb">完成</label>
+</div>
+
+<details><summary>查看过程解析</summary><div class="sol">$\int x^{2}\arctan x\,\mathrm{d}x=\frac{1}{3}\int \arctan x\,\mathrm{d}(x^{3})=\frac{1}{3}\left(x^{3}\arctan x-\int \frac{x^{3}}{1+x^{2}}\,\mathrm{d}x\right)=\frac{1}{3}\left[x^{3}\arctan x-\frac{1}{2}\int \frac{1+x^{2}-1}{1+x^{2}}\,\mathrm{d}(x^{2})\right]=\frac{1}{3}\left\{x^{3}\arctan x-\frac{1}{2}\left[x^{2}-\ln(1+x^{2})\right]\right\}+C=\frac{1}{3}x^{3}\arctan x-\frac{1}{6}x^{2}+\frac{1}{6}\ln(1+x^{2})+C$．</div></details>
+<details><summary>查看答案</summary><div class="sol">$\frac{1}{3}x^{3}\arctan x-\frac{1}{6}x^{2}+\frac{1}{6}\ln(1+x^{2})+C$</div></details>
+</article><article class="problem" id="q12" data-id="3.3-基础-13" data-sec="3.3">
+<div class="p-head">
+<span class="p-no">基础篇 第 13 题</span>
+<div class="stem">$\int x^{2}\sin x\,\mathrm{d}x$.</div>
+<label class="done-wrap"><input type="checkbox" class="done-cb">完成</label>
+</div>
+
+<details><summary>查看过程解析</summary><div class="sol">由表格计算法：上层 $x^{2}\to 2x\to 2\to 0$，下层 $\sin x\to -\cos x\to -\sin x\to \cos x$，斜乘号依次为 $+, -, +$；原积分 $=-x^{2}\cos x+2x\sin x+2\cos x+C$．</div></details>
+<details><summary>查看答案</summary><div class="sol">$-x^{2}\cos x+2x\sin x+2\cos x+C$</div></details>
+</article><article class="problem" id="q13" data-id="3.3-基础-14" data-sec="3.3">
+<div class="p-head">
+<span class="p-no">基础篇 第 14 题</span>
+<div class="stem">$\int x^{2}\cos x\,\mathrm{d}x$.</div>
+<label class="done-wrap"><input type="checkbox" class="done-cb">完成</label>
+</div>
+
+<details><summary>查看过程解析</summary><div class="sol">由表格计算法：上层 $x^{2}\to 2x\to 2\to 0$，下层 $\cos x\to \sin x\to -\cos x\to -\sin x$，斜乘号依次为 $+, -, +$；原积分 $=x^{2}\sin x+2x\cos x-2\sin x+C$．</div></details>
+<details><summary>查看答案</summary><div class="sol">$x^{2}\sin x+2x\cos x-2\sin x+C$</div></details>
+</article><article class="problem" id="q14" data-id="3.3-基础-15" data-sec="3.3">
+<div class="p-head">
+<span class="p-no">基础篇 第 15 题</span>
+<div class="stem">$\int x^{2}e^{x}\,\mathrm{d}x$.</div>
+<label class="done-wrap"><input type="checkbox" class="done-cb">完成</label>
+</div>
+
+<details><summary>查看过程解析</summary><div class="sol">由表格计算法：上层 $x^{2}\to 2x\to 2\to 0$，下层 $e^{x}\to e^{x}\to e^{x}\to e^{x}$，斜乘号依次为 $+, -, +$；原积分 $=x^{2}e^{x}-2xe^{x}+2e^{x}+C$．</div></details>
+<details><summary>查看答案</summary><div class="sol">$x^{2}e^{x}-2xe^{x}+2e^{x}+C$</div></details>
+</article><article class="problem" id="q15" data-id="3.3-基础-16" data-sec="3.3">
+<div class="p-head">
+<span class="p-no">基础篇 第 16 题</span>
+<div class="stem">$\int x^{2}e^{-2x}\,\mathrm{d}x$.</div>
+<label class="done-wrap"><input type="checkbox" class="done-cb">完成</label>
+</div>
+
+<details><summary>查看过程解析</summary><div class="sol">由表格计算法：上层 $x^{2}\to 2x\to 2\to 0$，下层 $e^{-2x}\to -\frac{1}{2}e^{-2x}\to \frac{1}{4}e^{-2x}\to -\frac{1}{8}e^{-2x}$，斜乘号依次为 $+, -, +$；原积分 $=-\frac{1}{2}x^{2}e^{-2x}-\frac{1}{2}xe^{-2x}-\frac{1}{4}e^{-2x}+C$．</div></details>
+<details><summary>查看答案</summary><div class="sol">$-\frac{1}{2}x^{2}e^{-2x}-\frac{1}{2}xe^{-2x}-\frac{1}{4}e^{-2x}+C$</div></details>
+</article><article class="problem" id="q16" data-id="3.3-基础-17" data-sec="3.3">
+<div class="p-head">
+<span class="p-no">基础篇 第 17 题</span>
+<div class="stem">$\int x^{2}\sin 3x\,\mathrm{d}x$.</div>
+<label class="done-wrap"><input type="checkbox" class="done-cb">完成</label>
+</div>
+
+<details><summary>查看过程解析</summary><div class="sol">由表格计算法：上层 $x^{2}\to 2x\to 2\to 0$，下层 $\sin 3x\to -\frac{1}{3}\cos 3x\to -\frac{1}{9}\sin 3x\to \frac{1}{27}\cos 3x$，斜乘号依次为 $+, -, +$；原积分 $=-\frac{1}{3}x^{2}\cos 3x+\frac{2}{9}x\sin 3x+\frac{2}{27}\cos 3x+C$．</div></details>
+<details><summary>查看答案</summary><div class="sol">$-\frac{1}{3}x^{2}\cos 3x+\frac{2}{9}x\sin 3x+\frac{2}{27}\cos 3x+C$</div></details>
+</article><article class="problem" id="q17" data-id="3.3-基础-18" data-sec="3.3">
+<div class="p-head">
+<span class="p-no">基础篇 第 18 题</span>
+<div class="stem">$\int \ln^{2}x\,\mathrm{d}x$.</div>
+<label class="done-wrap"><input type="checkbox" class="done-cb">完成</label>
+</div>
+
+<details><summary>查看过程解析</summary><div class="sol">$\int \ln^{2}x\,\mathrm{d}x=x\ln^{2}x-2\int x\frac{\ln x}{x}\,\mathrm{d}x=x\ln^{2}x-2(x\ln x-x)+C$．</div></details>
+<details><summary>查看答案</summary><div class="sol">$x\ln^{2}x-2(x\ln x-x)+C$</div></details>
+</article><article class="problem" id="q18" data-id="3.3-基础-19" data-sec="3.3">
+<div class="p-head">
+<span class="p-no">基础篇 第 19 题</span>
+<div class="stem">$\int x\ln(x-1)\,\mathrm{d}x$.</div>
+<label class="done-wrap"><input type="checkbox" class="done-cb">完成</label>
+</div>
+
+<details><summary>查看过程解析</summary><div class="sol">$\int x\ln(x-1)\,\mathrm{d}x=\frac{1}{2}\int \ln(x-1)\,\mathrm{d}(x^{2})=\frac{1}{2}\left[x^{2}\ln(x-1)-\int \frac{x^{2}}{x-1}\,\mathrm{d}x\right]=\frac{1}{2}\left[x^{2}\ln(x-1)-\int\left(x+1+\frac{1}{x-1}\right)\mathrm{d}x\right]=\frac{1}{2}\left[x^{2}\ln(x-1)-\frac{1}{2}x^{2}-x-\ln|x-1|\right]+C=\frac{1}{2}x^{2}\ln(x-1)-\frac{1}{4}x^{2}-\frac{1}{2}x-\frac{1}{2}\ln(x-1)+C$．</div></details>
+<details><summary>查看答案</summary><div class="sol">$\frac{1}{2}x^{2}\ln(x-1)-\frac{1}{4}x^{2}-\frac{1}{2}x-\frac{1}{2}\ln(x-1)+C$</div></details>
+</article><article class="problem" id="q19" data-id="3.3-基础-20" data-sec="3.3">
+<div class="p-head">
+<span class="p-no">基础篇 第 20 题</span>
+<div class="stem">$\int \frac{\ln^{3}x}{x^{2}}\,\mathrm{d}x$.</div>
+<label class="done-wrap"><input type="checkbox" class="done-cb">完成</label>
+</div>
+
+<details><summary>查看过程解析</summary><div class="sol">$\int \frac{\ln^{3}x}{x^{2}}\,\mathrm{d}x$，令 $\ln x=t$，$x=e^{t}$，$\mathrm{d}x=e^{t}\,\mathrm{d}t$，则原式 $=\int \frac{t^{3}}{e^{2t}}\,e^{t}\,\mathrm{d}t=\int t^{3}e^{-t}\,\mathrm{d}t$．由表格计算法：上层 $t^{3}\to 3t^{2}\to 6t\to 6\to 0$，下层 $e^{-t}\to -e^{-t}\to e^{-t}\to -e^{-t}\to e^{-t}$，斜乘号依次为 $+, -, +, -$；原积分 $=-t^{3}e^{-t}-3t^{2}e^{-t}-6te^{-t}-6e^{-t}+C=-(\ln x)^{3}\frac{1}{x}-3(\ln x)^{2}\frac{1}{x}-6\ln x\frac{1}{x}-\frac{6}{x}+C$．</div></details>
+<details><summary>查看答案</summary><div class="sol">$-(\ln x)^{3}\frac{1}{x}-3(\ln x)^{2}\frac{1}{x}-6\ln x\frac{1}{x}-\frac{6}{x}+C$</div></details>
+</article><article class="problem" id="q20" data-id="3.3-基础-21" data-sec="3.3">
+<div class="p-head">
+<span class="p-no">基础篇 第 21 题</span>
+<div class="stem">$\int\left(\frac{\ln x}{x}\right)^{3}\mathrm{d}x$.</div>
+<label class="done-wrap"><input type="checkbox" class="done-cb">完成</label>
+</div>
+
+<details><summary>查看过程解析</summary><div class="sol">$\int\left(\frac{\ln x}{x}\right)^{3}\mathrm{d}x=\int \frac{\ln^{3}x}{x^{3}}\,\mathrm{d}x$，令 $\ln x=t$，$x=e^{t}$，$\mathrm{d}x=e^{t}\,\mathrm{d}t$，则原式 $=\int \frac{t^{3}}{e^{3t}}\,e^{t}\,\mathrm{d}t=\int t^{3}e^{-2t}\,\mathrm{d}t$．由表格计算法：上层 $t^{3}\to 3t^{2}\to 6t\to 6\to 0$，下层 $e^{-2t}\to -\frac{1}{2}e^{-2t}\to \frac{1}{4}e^{-2t}\to -\frac{1}{8}e^{-2t}\to \frac{1}{16}e^{-2t}$，斜乘号依次为 $+, -, +, -$；原积分 $=-\frac{1}{2}t^{3}e^{-2t}-\frac{3}{4}t^{2}e^{-2t}-\frac{3}{4}te^{-2t}-\frac{3}{8}e^{-2t}+C=-\frac{1}{2}(\ln x)^{3}\frac{1}{x^{2}}-\frac{3}{4}(\ln x)^{2}\frac{1}{x^{2}}-\frac{3}{4}\ln x\frac{1}{x^{2}}-\frac{3}{8}\frac{1}{x^{2}}+C$．</div></details>
+<details><summary>查看答案</summary><div class="sol">$-\frac{1}{2}(\ln x)^{3}\frac{1}{x^{2}}-\frac{3}{4}(\ln x)^{2}\frac{1}{x^{2}}-\frac{3}{4}\ln x\frac{1}{x^{2}}-\frac{3}{8}\frac{1}{x^{2}}+C$</div></details>
+</article><article class="problem" id="q21" data-id="3.3-基础-22" data-sec="3.3">
+<div class="p-head">
+<span class="p-no">基础篇 第 22 题</span>
+<div class="stem">$\int x\sin x\cos x\,\mathrm{d}x$.</div>
+<label class="done-wrap"><input type="checkbox" class="done-cb">完成</label>
+</div>
+
+<details><summary>查看过程解析</summary><div class="sol">$\int x\sin x\cos x\,\mathrm{d}x=\frac{1}{2}\int x\sin 2x\,\mathrm{d}x=-\frac{1}{4}\int x\,\mathrm{d}\cos 2x=-\frac{1}{4}\left(x\cos 2x-\frac{1}{2}\sin 2x\right)+C$．</div></details>
+<details><summary>查看答案</summary><div class="sol">$-\frac{1}{4}\left(x\cos 2x-\frac{1}{2}\sin 2x\right)+C$</div></details>
+</article><article class="problem" id="q22" data-id="3.3-基础-23" data-sec="3.3">
+<div class="p-head">
+<span class="p-no">基础篇 第 23 题</span>
+<div class="stem">$\int(\arcsin x)^{2}\,\mathrm{d}x$.</div>
+<label class="done-wrap"><input type="checkbox" class="done-cb">完成</label>
+</div>
+
+<details><summary>查看过程解析</summary><div class="sol">$\int(\arcsin x)^{2}\,\mathrm{d}x=x(\arcsin x)^{2}-2\int x\frac{\arcsin x}{\sqrt{1-x^{2}}}\,\mathrm{d}x=x(\arcsin x)^{2}+2\int \arcsin x\,\mathrm{d}\sqrt{1-x^{2}}=x(\arcsin x)^{2}+2\left(\sqrt{1-x^{2}}\arcsin x-x\right)+C$．</div></details>
+<details><summary>查看答案</summary><div class="sol">$x(\arcsin x)^{2}+2\left(\sqrt{1-x^{2}}\arcsin x-x\right)+C$</div></details>
+</article><article class="problem" id="q23" data-id="3.3-基础-24" data-sec="3.3">
+<div class="p-head">
+<span class="p-no">基础篇 第 24 题</span>
+<div class="stem">$\int e^{\sqrt{3x+9}}\,\mathrm{d}x$.</div>
+<label class="done-wrap"><input type="checkbox" class="done-cb">完成</label>
+</div>
+
+<details><summary>查看过程解析</summary><div class="sol">$\int e^{\sqrt{3x+9}}\,\mathrm{d}x$，令 $\sqrt{3x+9}=t$（$3x+9=t^{2}$，$\mathrm{d}x=\frac{2}{3}t\,\mathrm{d}t$），则原式 $=\frac{2}{3}\int e^{t}\cdot t\,\mathrm{d}t=\frac{2}{3}\left(te^{t}-e^{t}\right)+C=\frac{2}{3}\left(\sqrt{3x+9}\,e^{\sqrt{3x+9}}-e^{\sqrt{3x+9}}\right)+C$．</div></details>
+<details><summary>查看答案</summary><div class="sol">$\frac{2}{3}\left(\sqrt{3x+9}\,e^{\sqrt{3x+9}}-e^{\sqrt{3x+9}}\right)+C$</div></details>
+</article><article class="problem" id="q24" data-id="3.3-基础-25" data-sec="3.3">
+<div class="p-head">
+<span class="p-no">基础篇 第 25 题</span>
+<div class="stem">$\int x(\ln x)^{2}\,\mathrm{d}x$.</div>
+<label class="done-wrap"><input type="checkbox" class="done-cb">完成</label>
+</div>
+
+<details><summary>查看过程解析</summary><div class="sol">$\int x(\ln x)^{2}\,\mathrm{d}x=\frac{1}{2}\int(\ln x)^{2}\,\mathrm{d}(x^{2})=\frac{1}{2}\left(x^{2}\ln^{2}x-2\int x^{2}\frac{\ln x}{x}\,\mathrm{d}x\right)=\frac{1}{2}\left[x^{2}\ln^{2}x-\int \ln x\,\mathrm{d}(x^{2})\right]=\frac{1}{2}\left[x^{2}\ln^{2}x-\left(x^{2}\ln x-\frac{1}{2}x^{2}\right)\right]+C$．</div></details>
+<details><summary>查看答案</summary><div class="sol">$\frac{1}{2}\left[x^{2}\ln^{2}x-\left(x^{2}\ln x-\frac{1}{2}x^{2}\right)\right]+C$</div></details>
+</article><article class="problem" id="q25" data-id="3.3-基础-26" data-sec="3.3">
+<div class="p-head">
+<span class="p-no">基础篇 第 26 题</span>
+<div class="stem">$\int \arctan x\,\mathrm{d}x$.</div>
+<label class="done-wrap"><input type="checkbox" class="done-cb">完成</label>
+</div>
+
+<details><summary>查看过程解析</summary><div class="sol">$\int \arctan x\,\mathrm{d}x=x\arctan x-\int \frac{x}{1+x^{2}}\,\mathrm{d}x=x\arctan x-\frac{1}{2}\ln(1+x^{2})+C$．</div></details>
+<details><summary>查看答案</summary><div class="sol">$x\arctan x-\frac{1}{2}\ln(1+x^{2})+C$</div></details>
+</article><article class="problem" id="q26" data-id="3.3-基础-27" data-sec="3.3">
+<div class="p-head">
+<span class="p-no">基础篇 第 27 题</span>
+<div class="stem">$\int \arcsin x\,\mathrm{d}x$.</div>
+<label class="done-wrap"><input type="checkbox" class="done-cb">完成</label>
+</div>
+
+<details><summary>查看过程解析</summary><div class="sol">$\int \arcsin x\,\mathrm{d}x=x\arcsin x-\int \frac{x}{\sqrt{1-x^{2}}}\,\mathrm{d}x=x\arcsin x+\sqrt{1-x^{2}}+C$．</div></details>
+<details><summary>查看答案</summary><div class="sol">$x\arcsin x+\sqrt{1-x^{2}}+C$</div></details>
+</article><article class="problem" id="q27" data-id="3.3-基础-28" data-sec="3.3">
+<div class="p-head">
+<span class="p-no">基础篇 第 28 题</span>
+<div class="stem">$\int \frac{\arcsin x}{x^{2}}\,\mathrm{d}x$.</div>
+<label class="done-wrap"><input type="checkbox" class="done-cb">完成</label>
+</div>
+
+<details><summary>查看过程解析</summary><div class="sol">$\int \frac{\arcsin x}{x^{2}}\,\mathrm{d}x=-\int \arcsin x\,\mathrm{d}\frac{1}{x}=-\frac{\arcsin x}{x}+\int \frac{1}{x}\cdot\frac{1}{\sqrt{1-x^{2}}}\,\mathrm{d}x=-\frac{\arcsin x}{x}-\ln\left|\frac{1}{x}+\sqrt{\frac{1}{x^{2}}-1}\right|+C$．</div></details>
+<details><summary>查看答案</summary><div class="sol">$-\frac{\arcsin x}{x}-\ln\left|\frac{1}{x}+\sqrt{\frac{1}{x^{2}}-1}\right|+C$</div></details>
+</article><article class="problem" id="q28" data-id="3.3-基础-29" data-sec="3.3">
+<div class="p-head">
+<span class="p-no">基础篇 第 29 题</span>
+<div class="stem">$\int x^{2}\arcsin x\,\mathrm{d}x$.</div>
+<label class="done-wrap"><input type="checkbox" class="done-cb">完成</label>
+</div>
+
+<details><summary>查看过程解析</summary><div class="sol">$\int x^{2}\arcsin x\,\mathrm{d}x=\frac{1}{3}\int \arcsin x\,\mathrm{d}(x^{3})=\frac{1}{3}\left(x^{3}\arcsin x-\int \frac{x^{3}}{\sqrt{1-x^{2}}}\,\mathrm{d}x\right)=\frac{1}{3}\left(x^{3}\arcsin x+\int x^{2}\,\mathrm{d}\sqrt{1-x^{2}}\right)=\frac{1}{3}\left[x^{3}\arcsin x+x^{2}\sqrt{1-x^{2}}+\frac{2}{3}(1-x^{2})^{\frac{3}{2}}\right]+C$．</div></details>
+<details><summary>查看答案</summary><div class="sol">$\frac{1}{3}\left[x^{3}\arcsin x+x^{2}\sqrt{1-x^{2}}+\frac{2}{3}(1-x^{2})^{\frac{3}{2}}\right]+C$</div></details>
+</article><article class="problem" id="q29" data-id="3.3-基础-30" data-sec="3.3">
+<div class="p-head">
+<span class="p-no">基础篇 第 30 题</span>
+<div class="stem">$\int \ln\left(x+\sqrt{1+x^{2}}\right)\mathrm{d}x$.</div>
+<label class="done-wrap"><input type="checkbox" class="done-cb">完成</label>
+</div>
+
+<details><summary>查看过程解析</summary><div class="sol">$\int \ln\left(x+\sqrt{1+x^{2}}\right)\mathrm{d}x=x\ln\left(x+\sqrt{1+x^{2}}\right)-\int \frac{x}{\sqrt{1+x^{2}}}\,\mathrm{d}x=x\ln\left(x+\sqrt{1+x^{2}}\right)-\sqrt{1+x^{2}}+C$．</div></details>
+<details><summary>查看答案</summary><div class="sol">$x\ln\left(x+\sqrt{1+x^{2}}\right)-\sqrt{1+x^{2}}+C$</div></details>
+</article><article class="problem" id="q30" data-id="3.3-基础-31" data-sec="3.3">
+<div class="p-head">
+<span class="p-no">基础篇 第 31 题</span>
+<div class="stem">$\int x^{5}e^{x^{3}}\,\mathrm{d}x$.</div>
+<label class="done-wrap"><input type="checkbox" class="done-cb">完成</label>
+</div>
+
+<details><summary>查看过程解析</summary><div class="sol">$\int x^{5}e^{x^{3}}\,\mathrm{d}x=\int x^{2}\cdot x^{3}\cdot e^{x^{3}}\,\mathrm{d}x=\frac{1}{3}\int x^{3}\,\mathrm{d}\left(e^{x^{3}}\right)=\frac{1}{3}\left(x^{3}e^{x^{3}}-e^{x^{3}}\right)+C$．</div></details>
+<details><summary>查看答案</summary><div class="sol">$\frac{1}{3}\left(x^{3}e^{x^{3}}-e^{x^{3}}\right)+C$</div></details>
+</article><article class="problem" id="q31" data-id="3.3-基础-32" data-sec="3.3">
+<div class="p-head">
+<span class="p-no">基础篇 第 32 题</span>
+<div class="stem">$\int x(\arctan x)^{2}\,\mathrm{d}x$.</div>
+<label class="done-wrap"><input type="checkbox" class="done-cb">完成</label>
+</div>
+
+<details><summary>查看过程解析</summary><div class="sol">$\int x(\arctan x)^{2}\,\mathrm{d}x=\frac{1}{2}\int(\arctan x)^{2}\,\mathrm{d}(x^{2})=\frac{1}{2}\left[x^{2}(\arctan x)^{2}-2\int \frac{x^{2}\arctan x}{1+x^{2}}\,\mathrm{d}x\right]=\frac{1}{2}\left[x^{2}(\arctan x)^{2}-2\int\left(1-\frac{1}{1+x^{2}}\right)\arctan x\,\mathrm{d}x\right]=\frac{1}{2}\left\{x^{2}\arctan^{2}x-2\left[x\arctan x-\frac{1}{2}\ln(1+x^{2})-\frac{1}{2}\arctan^{2}x\right]\right\}+C$．</div></details>
+<details><summary>查看答案</summary><div class="sol">$\frac{1}{2}\left\{x^{2}\arctan^{2}x-2\left[x\arctan x-\frac{1}{2}\ln(1+x^{2})-\frac{1}{2}\arctan^{2}x\right]\right\}+C$</div></details>
+</article><article class="problem" id="q32" data-id="3.3-基础-33" data-sec="3.3">
+<div class="p-head">
+<span class="p-no">基础篇 第 33 题</span>
+<div class="stem">$\int \sqrt{a^{2}-x^{2}}\,\mathrm{d}x$.</div>
+<label class="done-wrap"><input type="checkbox" class="done-cb">完成</label>
+</div>
+
+<details><summary>查看过程解析</summary><div class="sol">令 $x=a\sin t$，$\mathrm{d}x=a\cos t\,\mathrm{d}t$（原书旁绘辅助直角三角形），$\int \sqrt{a^{2}-x^{2}}\,\mathrm{d}x=\int a\cos t\cdot a\cos t\,\mathrm{d}t=a^{2}\cdot\frac{1}{2}\int(1+\cos 2t)\,\mathrm{d}t=\frac{a^{2}}{2}\left(t+\frac{1}{2}\sin 2t\right)+C=\frac{a^{2}}{2}\left(\arcsin\frac{x}{a}+\frac{x}{a}\cdot\frac{\sqrt{a^{2}-x^{2}}}{a}\right)+C=\frac{x}{2}\sqrt{a^{2}-x^{2}}+\frac{a^{2}}{2}\arcsin\frac{x}{a}+C$．</div></details>
+<details><summary>查看答案</summary><div class="sol">$\frac{x}{2}\sqrt{a^{2}-x^{2}}+\frac{a^{2}}{2}\arcsin\frac{x}{a}+C$</div></details>
+</article><article class="problem" id="q33" data-id="3.3-基础-34" data-sec="3.3">
+<div class="p-head">
+<span class="p-no">基础篇 第 34 题</span>
+<div class="stem">$\int \sqrt{x^{2}+a^{2}}\,\mathrm{d}x$.</div>
+<label class="done-wrap"><input type="checkbox" class="done-cb">完成</label>
+</div>
+
+<details><summary>查看过程解析</summary><div class="sol">令 $x=a\tan t$，$\mathrm{d}x=a\sec^{2}t\,\mathrm{d}t$（原书旁绘辅助直角三角形），$\int \sqrt{x^{2}+a^{2}}\,\mathrm{d}x=\int a\sec t\cdot a\sec^{2}t\,\mathrm{d}t=a^{2}\left(\frac{1}{2}\sec t\tan t+\frac{1}{2}\ln|\sec t+\tan t|\right)+C=a^{2}\left(\frac{1}{2}\cdot\frac{\sqrt{x^{2}+a^{2}}}{a}\cdot\frac{x}{a}+\frac{1}{2}\ln\left|\frac{\sqrt{x^{2}+a^{2}}}{a}+\frac{x}{a}\right|\right)+C=\frac{x}{2}\sqrt{x^{2}+a^{2}}+\frac{a^{2}}{2}\ln\left(x+\sqrt{x^{2}+a^{2}}\right)+C$．</div></details>
+<details><summary>查看答案</summary><div class="sol">$\frac{x}{2}\sqrt{x^{2}+a^{2}}+\frac{a^{2}}{2}\ln\left(x+\sqrt{x^{2}+a^{2}}\right)+C$</div></details>
+</article><article class="problem" id="q34" data-id="3.3-基础-35" data-sec="3.3">
+<div class="p-head">
+<span class="p-no">基础篇 第 35 题</span>
+<div class="stem">$\int \sqrt{x^{2}-a^{2}}\,\mathrm{d}x$.</div>
+<label class="done-wrap"><input type="checkbox" class="done-cb">完成</label>
+</div>
+
+<details><summary>查看过程解析</summary><div class="sol">令 $x=a\sec t$，$\mathrm{d}x=a\sec t\tan t\,\mathrm{d}t$（原书旁绘辅助直角三角形），$\int \sqrt{x^{2}-a^{2}}\,\mathrm{d}x=\int a\tan t\cdot a\sec t\tan t\,\mathrm{d}t=a^{2}\int \tan^{2}t\cdot\sec t\,\mathrm{d}t=a^{2}\int\left(\sec^{2}t-1\right)\sec t\,\mathrm{d}t=a^{2}\int\left(\sec^{3}t-\sec t\right)\mathrm{d}t=a^{2}\left(\frac{1}{2}\sec t\tan t-\frac{1}{2}\ln|\sec t+\tan t|\right)+C=a^{2}\left(\frac{1}{2}\cdot\frac{x}{a}\cdot\frac{\sqrt{x^{2}-a^{2}}}{a}-\frac{1}{2}\ln\left|\frac{x}{a}+\frac{\sqrt{x^{2}-a^{2}}}{a}\right|\right)+C=\frac{x}{2}\sqrt{x^{2}-a^{2}}-\frac{a^{2}}{2}\ln\left|x+\sqrt{x^{2}-a^{2}}\right|+C$．</div></details>
+<details><summary>查看答案</summary><div class="sol">$\frac{x}{2}\sqrt{x^{2}-a^{2}}-\frac{a^{2}}{2}\ln\left|x+\sqrt{x^{2}-a^{2}}\right|+C$</div></details>
+</article><article class="problem" id="q35" data-id="3.3-基础-36" data-sec="3.3">
+<div class="p-head">
+<span class="p-no">基础篇 第 36 题</span>
+<div class="stem">$\int \sqrt{x^{2}+a}\,\mathrm{d}x$.</div>
+<label class="done-wrap"><input type="checkbox" class="done-cb">完成</label>
+</div>
+
+<details><summary>查看过程解析</summary><div class="sol">由34题，$\int \sqrt{x^{2}+a}\,\mathrm{d}x=\frac{x}{2}\sqrt{x^{2}+a}+\frac{a}{2}\ln\left|x+\sqrt{x^{2}+a}\right|+C$．</div></details>
+<details><summary>查看答案</summary><div class="sol">$\frac{x}{2}\sqrt{x^{2}+a}+\frac{a}{2}\ln\left|x+\sqrt{x^{2}+a}\right|+C$</div></details>
+</article><article class="problem" id="q36" data-id="3.3-基础-37" data-sec="3.3">
+<div class="p-head">
+<span class="p-no">基础篇 第 37 题</span>
+<div class="stem">$\int e^{\sqrt{x}}\,\mathrm{d}x$.</div>
+<label class="done-wrap"><input type="checkbox" class="done-cb">完成</label>
+</div>
+
+<details><summary>查看过程解析</summary><div class="sol">令 $\sqrt{x}=t$，$x=t^{2}$，$\mathrm{d}x=2t\,\mathrm{d}t$，$\int e^{\sqrt{x}}\,\mathrm{d}x=\int e^{t}\cdot 2t\,\mathrm{d}t=2\left(te^{t}-e^{t}\right)+C=2\left(\sqrt{x}\,e^{\sqrt{x}}-e^{\sqrt{x}}\right)+C$．</div></details>
+<details><summary>查看答案</summary><div class="sol">$2\left(\sqrt{x}\,e^{\sqrt{x}}-e^{\sqrt{x}}\right)+C$</div></details>
+</article><article class="problem" id="q37" data-id="3.3-基础-38" data-sec="3.3">
+<div class="p-head">
+<span class="p-no">基础篇 第 38 题</span>
+<div class="stem">$\int x\sin\sqrt{x}\,\mathrm{d}x$.</div>
+<label class="done-wrap"><input type="checkbox" class="done-cb">完成</label>
+</div>
+
+<details><summary>查看过程解析</summary><div class="sol">令 $\sqrt{x}=t$，$x=t^{2}$，$\mathrm{d}x=2t\,\mathrm{d}t$，$\int x\sin\sqrt{x}\,\mathrm{d}x=\int t^{2}\sin t\cdot 2t\,\mathrm{d}t=2\int t^{3}\sin t\,\mathrm{d}t$．由表格计算法：上层 $t^{3}\to 3t^{2}\to 6t\to 6\to 0$，下层 $\sin t\to -\cos t\to -\sin t\to \cos t\to \sin t$，斜乘号依次为 $+, -, +, -$；原积分 $=2\left(-t^{3}\cos t+3t^{2}\sin t+6t\cos t-6\sin t\right)+C=2\left(-x^{\frac{3}{2}}\cos\sqrt{x}+3x\sin\sqrt{x}+6\sqrt{x}\cos\sqrt{x}-6\sin\sqrt{x}\right)+C$．</div></details>
+<details><summary>查看答案</summary><div class="sol">$2\left(-x^{\frac{3}{2}}\cos\sqrt{x}+3x\sin\sqrt{x}+6\sqrt{x}\cos\sqrt{x}-6\sin\sqrt{x}\right)+C$</div></details>
+</article><article class="problem" id="q38" data-id="3.3-基础-39" data-sec="3.3">
+<div class="p-head">
+<span class="p-no">基础篇 第 39 题</span>
+<div class="stem">$\int x\sin^{2}x\,\mathrm{d}x$.</div>
+<label class="done-wrap"><input type="checkbox" class="done-cb">完成</label>
+</div>
+
+<details><summary>查看过程解析</summary><div class="sol">$\int x\sin^{2}x\,\mathrm{d}x=\frac{1}{2}\int x(1-\cos 2x)\,\mathrm{d}x=\frac{1}{2}\left(\int x\,\mathrm{d}x-\int x\cos 2x\,\mathrm{d}x\right)=\frac{1}{2}\left[\frac{1}{2}x^{2}-\frac{1}{2}\left(x\sin 2x+\frac{1}{2}\cos 2x\right)\right]+C=\frac{1}{4}x^{2}-\frac{1}{4}x\sin 2x-\frac{1}{8}\cos 2x+C$．</div></details>
+<details><summary>查看答案</summary><div class="sol">$\frac{1}{4}x^{2}-\frac{1}{4}x\sin 2x-\frac{1}{8}\cos 2x+C$</div></details>
+</article><div class="part-h" data-sec="3.3" data-total="20"><h3>强化篇</h3><span class="cnt done-label"></span><div class="bar"><i style="width:0%"></i></div><span class="cnt">共 20 题</span></div><article class="problem" id="q0" data-id="3.3-强化-1" data-sec="3.3">
+<div class="p-head">
+<span class="p-no">强化篇 第 1 题</span>
+<div class="stem">$\int xe^{x}\cos x\,\mathrm{d}x$.</div>
+<label class="done-wrap"><input type="checkbox" class="done-cb">完成</label>
+</div>
+
+<details><summary>查看过程解析</summary><div class="sol">$\int xe^{x}\cos x\,\mathrm{d}x=\frac{1}{2}\int x\,\mathrm{d}\left(e^{x}\cos x+e^{x}\sin x\right)=\frac{1}{2}\left[x\left(e^{x}\cos x+e^{x}\sin x\right)-\int\left(e^{x}\cos x+e^{x}\sin x\right)\mathrm{d}x\right]=\frac{1}{2}\left[x\left(e^{x}\cos x+e^{x}\sin x\right)-\frac{1}{2}\left(e^{x}\cos x+e^{x}\sin x\right)-\frac{1}{2}\left(e^{x}\sin x-e^{x}\cos x\right)\right]+C=\frac{1}{2}\left[x\left(e^{x}\cos x+e^{x}\sin x\right)-e^{x}\sin x\right]+C$．</div></details>
+<details><summary>查看答案</summary><div class="sol">$\frac{1}{2}\left[x\left(e^{x}\cos x+e^{x}\sin x\right)-e^{x}\sin x\right]+C$</div></details>
+</article><article class="problem" id="q1" data-id="3.3-强化-2" data-sec="3.3">
+<div class="p-head">
+<span class="p-no">强化篇 第 2 题</span>
+<div class="stem">$\int e^{\sqrt[3]{x}}\,\mathrm{d}x$.</div>
+<label class="done-wrap"><input type="checkbox" class="done-cb">完成</label>
+</div>
+
+<details><summary>查看过程解析</summary><div class="sol">令 $\sqrt[3]{x}=t$，$x=t^{3}$，$\mathrm{d}x=3t^{2}\,\mathrm{d}t$，$\int e^{\sqrt[3]{x}}\,\mathrm{d}x=\int e^{t}\cdot 3t^{2}\,\mathrm{d}t=3\int t^{2}\cdot e^{t}\,\mathrm{d}t$．由表格计算法：上层 $t^{2}\to 2t\to 2\to 0$，下层 $e^{t}\to e^{t}\to e^{t}\to e^{t}$，斜乘号依次为 $+, -, +$；原积分 $=3\left(t^{2}e^{t}-2te^{t}+2e^{t}\right)+C=3\sqrt[3]{x^{2}}\,e^{\sqrt[3]{x}}-6\sqrt[3]{x}\,e^{\sqrt[3]{x}}+6e^{\sqrt[3]{x}}+C$．</div></details>
+<details><summary>查看答案</summary><div class="sol">$3\sqrt[3]{x^{2}}\,e^{\sqrt[3]{x}}-6\sqrt[3]{x}\,e^{\sqrt[3]{x}}+6e^{\sqrt[3]{x}}+C$</div></details>
+</article><article class="problem" id="q2" data-id="3.3-强化-3" data-sec="3.3">
+<div class="p-head">
+<span class="p-no">强化篇 第 3 题</span>
+<div class="stem">$\int \cos\ln x\,\mathrm{d}x$.</div>
+<label class="done-wrap"><input type="checkbox" class="done-cb">完成</label>
+</div>
+
+<details><summary>查看过程解析</summary><div class="sol">$\int \cos\ln x\,\mathrm{d}x=x\cos\ln x+\int x\sin\ln x\,\frac{1}{x}\,\mathrm{d}x=x\cos\ln x+x\sin\ln x-\int x\cos\ln x\,\frac{1}{x}\,\mathrm{d}x$，故原积分 $=\frac{1}{2}\left(x\cos\ln x+x\sin\ln x\right)+C$．</div></details>
+<details><summary>查看答案</summary><div class="sol">$\frac{1}{2}\left(x\cos\ln x+x\sin\ln x\right)+C$</div></details>
+</article><article class="problem" id="q3" data-id="3.3-强化-4" data-sec="3.3">
+<div class="p-head">
+<span class="p-no">强化篇 第 4 题</span>
+<div class="stem">$\int \sin\ln x\,\mathrm{d}x$.</div>
+<label class="done-wrap"><input type="checkbox" class="done-cb">完成</label>
+</div>
+
+<details><summary>查看过程解析</summary><div class="sol">$\int \sin\ln x\,\mathrm{d}x=x\sin\ln x-\int x\cos\ln x\,\frac{1}{x}\,\mathrm{d}x=x\sin\ln x-x\cos\ln x-\int x\sin\ln x\,\frac{1}{x}\,\mathrm{d}x$，故原积分 $=\frac{1}{2}\left(x\sin\ln x-x\cos\ln x\right)+C$．</div></details>
+<details><summary>查看答案</summary><div class="sol">$\frac{1}{2}\left(x\sin\ln x-x\cos\ln x\right)+C$</div></details>
+</article><article class="problem" id="q4" data-id="3.3-强化-5" data-sec="3.3">
+<div class="p-head">
+<span class="p-no">强化篇 第 5 题</span>
+<div class="stem">$\int e^{x}\sin^{2}x\,\mathrm{d}x$.</div>
+<label class="done-wrap"><input type="checkbox" class="done-cb">完成</label>
+</div>
+
+<details><summary>查看过程解析</summary><div class="sol">$\int e^{x}\sin^{2}x\,\mathrm{d}x=\frac{1}{2}\int e^{x}(1-\cos 2x)\,\mathrm{d}x=\frac{1}{2}\left[e^{x}-\frac{1}{5}\left(e^{x}\cos 2x+2e^{x}\sin 2x\right)\right]+C=\frac{1}{2}e^{x}-\frac{1}{10}\left(e^{x}\cos 2x+2e^{x}\sin 2x\right)+C$．</div></details>
+<details><summary>查看答案</summary><div class="sol">$\frac{1}{2}e^{x}-\frac{1}{10}\left(e^{x}\cos 2x+2e^{x}\sin 2x\right)+C$</div></details>
+</article><article class="problem" id="q5" data-id="3.3-强化-6" data-sec="3.3">
+<div class="p-head">
+<span class="p-no">强化篇 第 6 题</span>
+<div class="stem">$\int x^{n}\ln x\,\mathrm{d}x$.</div>
+<label class="done-wrap"><input type="checkbox" class="done-cb">完成</label>
+</div>
+
+<details><summary>查看过程解析</summary><div class="sol">$\int x^{n}\ln x\,\mathrm{d}x=\frac{1}{n+1}\int \ln x\,\mathrm{d}\left(x^{n+1}\right)=\frac{1}{n+1}\left(x^{n+1}\ln x-\frac{1}{n+1}x^{n+1}\right)+C$．</div></details>
+<details><summary>查看答案</summary><div class="sol">$\frac{1}{n+1}\left(x^{n+1}\ln x-\frac{1}{n+1}x^{n+1}\right)+C$</div></details>
+</article><article class="problem" id="q6" data-id="3.3-强化-7" data-sec="3.3">
+<div class="p-head">
+<span class="p-no">强化篇 第 7 题</span>
+<div class="stem">$\int x\ln\frac{1+x}{1-x}\,\mathrm{d}x$.</div>
+<label class="done-wrap"><input type="checkbox" class="done-cb">完成</label>
+</div>
+
+<details><summary>查看过程解析</summary><div class="sol">$\int x\ln\frac{1+x}{1-x}\,\mathrm{d}x=\frac{1}{2}\int \ln\frac{1+x}{1-x}\,\mathrm{d}(x^{2})=\frac{1}{2}\left(x^{2}\ln\frac{1+x}{1-x}-\int x^{2}\frac{2}{1-x^{2}}\,\mathrm{d}x\right)=\frac{1}{2}\left(x^{2}\ln\frac{1+x}{1-x}+2\int \frac{1-x^{2}-1}{1-x^{2}}\,\mathrm{d}x\right)=\frac{1}{2}\left[x^{2}\ln\frac{1+x}{1-x}+2\left(x-\frac{1}{2}\ln\left|\frac{1+x}{1-x}\right|\right)\right]+C=\frac{1}{2}x^{2}\ln\frac{1+x}{1-x}+x-\frac{1}{2}\ln\left|\frac{1+x}{1-x}\right|+C$．</div></details>
+<details><summary>查看答案</summary><div class="sol">$\frac{1}{2}x^{2}\ln\frac{1+x}{1-x}+x-\frac{1}{2}\ln\left|\frac{1+x}{1-x}\right|+C$</div></details>
+</article><article class="problem" id="q7" data-id="3.3-强化-8" data-sec="3.3">
+<div class="p-head">
+<span class="p-no">强化篇 第 8 题</span>
+<div class="stem">$\int \arctan\sqrt{x}\,\mathrm{d}x$.</div>
+<label class="done-wrap"><input type="checkbox" class="done-cb">完成</label>
+</div>
+
+<details><summary>查看过程解析</summary><div class="sol">$\int \arctan\sqrt{x}\,\mathrm{d}x=x\arctan\sqrt{x}-\int x\frac{1}{1+x}\frac{1}{2\sqrt{x}}\,\mathrm{d}x=x\arctan\sqrt{x}-\frac{1}{2}\int \frac{\sqrt{x}}{1+x}\,\mathrm{d}x$，令 $\sqrt{x}=t$（$x=t^{2}$，$\mathrm{d}x=2t\,\mathrm{d}t$），$=x\arctan\sqrt{x}-\frac{1}{2}\int \frac{t}{1+t^{2}}\cdot 2t\,\mathrm{d}t=x\arctan\sqrt{x}-t+\arctan t+C=x\arctan\sqrt{x}-\sqrt{x}+\arctan\sqrt{x}+C$．</div></details>
+<details><summary>查看答案</summary><div class="sol">$x\arctan\sqrt{x}-\sqrt{x}+\arctan\sqrt{x}+C$</div></details>
+</article><article class="problem" id="q8" data-id="3.3-强化-9" data-sec="3.3">
+<div class="p-head">
+<span class="p-no">强化篇 第 9 题</span>
+<div class="stem">$\int x^{2}\ln\frac{1-x}{1+x}\,\mathrm{d}x$.</div>
+<label class="done-wrap"><input type="checkbox" class="done-cb">完成</label>
+</div>
+
+<details><summary>查看过程解析</summary><div class="sol">$\int x^{2}\ln\frac{1-x}{1+x}\,\mathrm{d}x=\frac{1}{3}\int \ln\frac{1-x}{1+x}\,\mathrm{d}(x^{3})=-\frac{1}{3}\int \ln\frac{1+x}{1-x}\,\mathrm{d}(x^{3})=-\frac{1}{3}\left(x^{3}\ln\frac{1+x}{1-x}-\int x^{3}\cdot\frac{2}{1-x^{2}}\,\mathrm{d}x\right)=-\frac{1}{3}\left[x^{3}\ln\frac{1+x}{1-x}+\int \frac{1-x^{2}-1}{1-x^{2}}\,\mathrm{d}(x^{2})\right]=-\frac{1}{3}\left(x^{3}\ln\frac{1+x}{1-x}+x^{2}+\ln|1-x^{2}|\right)+C$．</div></details>
+<details><summary>查看答案</summary><div class="sol">$-\frac{1}{3}\left(x^{3}\ln\frac{1+x}{1-x}+x^{2}+\ln|1-x^{2}|\right)+C$</div></details>
+</article><article class="problem" id="q9" data-id="3.3-强化-10" data-sec="3.3">
+<div class="p-head">
+<span class="p-no">强化篇 第 10 题</span>
+<div class="stem">$\int \frac{x\ln\left(x+\sqrt{1+x^{2}}\right)}{\sqrt{1+x^{2}}}\,\mathrm{d}x$.</div>
+<label class="done-wrap"><input type="checkbox" class="done-cb">完成</label>
+</div>
+
+<details><summary>查看过程解析</summary><div class="sol">$\int \frac{x\ln\left(x+\sqrt{1+x^{2}}\right)}{\sqrt{1+x^{2}}}\,\mathrm{d}x=\int \ln\left(x+\sqrt{1+x^{2}}\right)\mathrm{d}\sqrt{1+x^{2}}=\sqrt{1+x^{2}}\ln\left(x+\sqrt{1+x^{2}}\right)-x+C$．</div></details>
+<details><summary>查看答案</summary><div class="sol">$\sqrt{1+x^{2}}\ln\left(x+\sqrt{1+x^{2}}\right)-x+C$</div></details>
+</article><article class="problem" id="q10" data-id="3.3-强化-11" data-sec="3.3">
+<div class="p-head">
+<span class="p-no">强化篇 第 11 题</span>
+<div class="stem">$\int \frac{x^{2}}{\left(1+x^{2}\right)^{2}}\mathrm{d}x$.</div>
+<label class="done-wrap"><input type="checkbox" class="done-cb">完成</label>
+</div>
+
+<details><summary>查看过程解析</summary><div class="sol">令 $x=\tan t$，$\mathrm{d}x=\sec^{2}t\,\mathrm{d}t$（原书旁绘辅助直角三角形），$\int \frac{x^{2}}{\left(1+x^{2}\right)^{2}}\mathrm{d}x=\int \frac{\tan^{2}t}{\sec^{4}t}\sec^{2}t\,\mathrm{d}t=\int \sin^{2}t\,\mathrm{d}t=\frac{1}{2}\int(1-\cos 2t)\,\mathrm{d}t=\frac{1}{2}\left(t-\frac{1}{2}\sin 2t\right)+C=\frac{1}{2}\left(\arctan x-\frac{x}{\sqrt{1+x^{2}}}\cdot\frac{1}{\sqrt{1+x^{2}}}\right)+C=\frac{1}{2}\left(\arctan x-\frac{x}{1+x^{2}}\right)+C=\frac{1}{2}\arctan x-\frac{1}{2}\cdot\frac{x}{1+x^{2}}+C$．</div></details>
+<details><summary>查看答案</summary><div class="sol">$\frac{1}{2}\arctan x-\frac{1}{2}\cdot\frac{x}{1+x^{2}}+C$</div></details>
+</article><article class="problem" id="q11" data-id="3.3-强化-12" data-sec="3.3">
+<div class="p-head">
+<span class="p-no">强化篇 第 12 题</span>
+<div class="stem">$\int \frac{1}{\left(1+x^{2}\right)^{2}}\mathrm{d}x$.</div>
+<label class="done-wrap"><input type="checkbox" class="done-cb">完成</label>
+</div>
+
+<details><summary>查看过程解析</summary><div class="sol">令 $x=\tan t$，$\mathrm{d}x=\sec^{2}t\,\mathrm{d}t$，$\int \frac{1}{\left(1+x^{2}\right)^{2}}\mathrm{d}x=\int \frac{\sec^{2}t}{\sec^{4}t}\,\mathrm{d}t=\int \cos^{2}t\,\mathrm{d}t=\frac{1}{2}\int(1+\cos 2t)\,\mathrm{d}t=\frac{1}{2}\left(t+\frac{1}{2}\sin 2t\right)+C=\frac{1}{2}\arctan x+\frac{1}{2}\cdot\frac{x}{1+x^{2}}+C$．</div></details>
+<details><summary>查看答案</summary><div class="sol">$\frac{1}{2}\arctan x+\frac{1}{2}\cdot\frac{x}{1+x^{2}}+C$</div></details>
+</article><article class="problem" id="q12" data-id="3.3-强化-13" data-sec="3.3">
+<div class="p-head">
+<span class="p-no">强化篇 第 13 题</span>
+<div class="stem">$\int \arctan\left(x^{2}\right)\mathrm{d}x$.</div>
+<label class="done-wrap"><input type="checkbox" class="done-cb">完成</label>
+</div>
+
+<details><summary>查看过程解析</summary><div class="sol">$\int \arctan\left(x^{2}\right)\mathrm{d}x=x\arctan\left(x^{2}\right)-\int \frac{2x^{2}}{1+x^{4}}\,\mathrm{d}x=x\arctan\left(x^{2}\right)-\int \frac{x^{2}+1+x^{2}-1}{1+x^{4}}\,\mathrm{d}x=x\arctan\left(x^{2}\right)-\left(\int \frac{1+\frac{1}{x^{2}}}{x^{2}+\frac{1}{x^{2}}}\,\mathrm{d}x+\int \frac{1-\frac{1}{x^{2}}}{x^{2}+\frac{1}{x^{2}}}\,\mathrm{d}x\right)=x\arctan\left(x^{2}\right)-\int \frac{\mathrm{d}\left(x-\frac{1}{x}\right)}{\left(x-\frac{1}{x}\right)^{2}+2}-\int \frac{\mathrm{d}\left(x+\frac{1}{x}\right)}{\left(x+\frac{1}{x}\right)^{2}-2}=x\arctan\left(x^{2}\right)-\frac{1}{\sqrt{2}}\arctan\frac{x-\frac{1}{x}}{\sqrt{2}}-\frac{1}{2\sqrt{2}}\ln\left(\frac{x+\frac{1}{x}-\sqrt{2}}{x+\frac{1}{x}+\sqrt{2}}\right)+C$．</div></details>
+<details><summary>查看答案</summary><div class="sol">$x\arctan\left(x^{2}\right)-\frac{1}{\sqrt{2}}\arctan\frac{x-\frac{1}{x}}{\sqrt{2}}-\frac{1}{2\sqrt{2}}\ln\left(\frac{x+\frac{1}{x}-\sqrt{2}}{x+\frac{1}{x}+\sqrt{2}}\right)+C$</div></details>
+</article><article class="problem" id="q13" data-id="3.3-强化-14" data-sec="3.3">
+<div class="p-head">
+<span class="p-no">强化篇 第 14 题</span>
+<div class="stem">$\int x^{2}\sqrt{x^{2}+a^{2}}\,\mathrm{d}x$.</div>
+<label class="done-wrap"><input type="checkbox" class="done-cb">完成</label>
+</div>
+
+<details><summary>查看过程解析</summary><div class="sol">$\int x^{2}\sqrt{x^{2}+a^{2}}\,\mathrm{d}x=\frac{1}{2}\times\frac{2}{3}\int x\,\mathrm{d}\left[\left(x^{2}+a^{2}\right)^{\frac{3}{2}}\right]=\frac{1}{3}\left[x\left(x^{2}+a^{2}\right)^{\frac{3}{2}}-\int\left(x^{2}+a^{2}\right)\sqrt{x^{2}+a^{2}}\,\mathrm{d}x\right]$，故原积分 $=\frac{3}{4}\times\frac{1}{3}\left[x\left(x^{2}+a^{2}\right)^{\frac{3}{2}}-a^{2}\int \sqrt{x^{2}+a^{2}}\,\mathrm{d}x\right]=\frac{1}{4}\left\{x\left(x^{2}+a^{2}\right)^{\frac{3}{2}}-a^{2}\left[\frac{x}{2}\sqrt{x^{2}+a^{2}}+\frac{a^{2}}{2}\ln\left(x+\sqrt{x^{2}+a^{2}}\right)\right]\right\}+C$．</div></details>
+<details><summary>查看答案</summary><div class="sol">$\frac{1}{4}\left\{x\left(x^{2}+a^{2}\right)^{\frac{3}{2}}-a^{2}\left[\frac{x}{2}\sqrt{x^{2}+a^{2}}+\frac{a^{2}}{2}\ln\left(x+\sqrt{x^{2}+a^{2}}\right)\right]\right\}+C$</div></details>
+</article><article class="problem" id="q14" data-id="3.3-强化-15" data-sec="3.3">
+<div class="p-head">
+<span class="p-no">强化篇 第 15 题</span>
+<div class="stem">$\int \frac{e^{\arctan x}}{\left(1+x^{2}\right)^{\frac{3}{2}}}\mathrm{d}x$.</div>
+<label class="done-wrap"><input type="checkbox" class="done-cb">完成</label>
+</div>
+
+<details><summary>查看过程解析</summary><div class="sol">令 $x=\tan t$，$\mathrm{d}x=\sec^{2}t\,\mathrm{d}t$（原书旁绘辅助直角三角形），$\int \frac{e^{\arctan x}}{\left(1+x^{2}\right)^{\frac{3}{2}}}\mathrm{d}x=\int \frac{e^{t}}{\sec^{3}t}\sec^{2}t\,\mathrm{d}t=\int \cos t\,e^{t}\,\mathrm{d}t=\frac{1}{2}\left(e^{t}\cos t+e^{t}\sin t\right)+C=\frac{1}{2}\left(e^{\arctan x}\frac{1}{\sqrt{1+x^{2}}}+e^{\arctan x}\frac{x}{\sqrt{1+x^{2}}}\right)+C=\frac{1}{2}e^{\arctan x}\frac{1+x}{\sqrt{1+x^{2}}}+C$．</div></details>
+<details><summary>查看答案</summary><div class="sol">$\frac{1}{2}e^{\arctan x}\frac{1+x}{\sqrt{1+x^{2}}}+C$</div></details>
+</article><article class="problem" id="q15" data-id="3.3-强化-16" data-sec="3.3">
+<div class="p-head">
+<span class="p-no">强化篇 第 16 题</span>
+<div class="stem">$\int e^{2x}\sin^{2}x\,\mathrm{d}x$.</div>
+<label class="done-wrap"><input type="checkbox" class="done-cb">完成</label>
+</div>
+
+<details><summary>查看过程解析</summary><div class="sol">$\int e^{2x}\sin^{2}x\,\mathrm{d}x=\frac{1}{2}\int e^{2x}(1-\cos 2x)\,\mathrm{d}x=\frac{1}{2}\left[\frac{1}{2}e^{2x}-\frac{1}{8}\left(2e^{2x}\cos 2x+2e^{2x}\sin 2x\right)\right]+C=\frac{1}{4}e^{2x}-\frac{1}{8}\left(e^{2x}\cos 2x+e^{2x}\sin 2x\right)+C$．</div></details>
+<details><summary>查看答案</summary><div class="sol">$\frac{1}{4}e^{2x}-\frac{1}{8}\left(e^{2x}\cos 2x+e^{2x}\sin 2x\right)+C$</div></details>
+</article><article class="problem" id="q16" data-id="3.3-强化-17" data-sec="3.3">
+<div class="p-head">
+<span class="p-no">强化篇 第 17 题</span>
+<div class="stem">$\int\left(e^{x}-\cos x\right)^{2}\mathrm{d}x$.</div>
+<label class="done-wrap"><input type="checkbox" class="done-cb">完成</label>
+</div>
+
+<details><summary>查看过程解析</summary><div class="sol">$\int\left(e^{x}-\cos x\right)^{2}\mathrm{d}x=\int\left(e^{2x}-2e^{x}\cos x+\cos^{2}x\right)\mathrm{d}x=\int e^{2x}\,\mathrm{d}x-2\int e^{x}\cos x\,\mathrm{d}x+\int \cos^{2}x\,\mathrm{d}x=\frac{1}{2}e^{2x}-\left(e^{x}\cos x+e^{x}\sin x\right)+\frac{1}{2}\left(x+\frac{1}{2}\sin 2x\right)+C$．</div></details>
+<details><summary>查看答案</summary><div class="sol">$\frac{1}{2}e^{2x}-\left(e^{x}\cos x+e^{x}\sin x\right)+\frac{1}{2}\left(x+\frac{1}{2}\sin 2x\right)+C$</div></details>
+</article><article class="problem" id="q17" data-id="3.3-强化-18" data-sec="3.3">
+<div class="p-head">
+<span class="p-no">强化篇 第 18 题</span>
+<div class="stem">$\int \frac{\arctan e^{x}}{e^{x}}\,\mathrm{d}x$.</div>
+<label class="done-wrap"><input type="checkbox" class="done-cb">完成</label>
+</div>
+
+<details><summary>查看过程解析</summary><div class="sol">$\int \frac{\arctan\left(e^{x}\right)}{e^{x}}\,\mathrm{d}x=-\int \arctan\left(e^{x}\right)\mathrm{d}\left(e^{-x}\right)=-\arctan\left(e^{x}\right)e^{-x}+\int e^{-x}\frac{e^{x}}{1+e^{2x}}\,\mathrm{d}x=-\frac{\arctan\left(e^{x}\right)}{e^{x}}+x-\frac{1}{2}\ln\left(1+e^{2x}\right)+C$．</div></details>
+<details><summary>查看答案</summary><div class="sol">$-\frac{\arctan\left(e^{x}\right)}{e^{x}}+x-\frac{1}{2}\ln\left(1+e^{2x}\right)+C$</div></details>
+</article><article class="problem" id="q18" data-id="3.3-强化-19" data-sec="3.3">
+<div class="p-head">
+<span class="p-no">强化篇 第 19 题</span>
+<div class="stem">$\int \frac{x}{\cos^{2}x}\,\mathrm{d}x$.</div>
+<label class="done-wrap"><input type="checkbox" class="done-cb">完成</label>
+</div>
+
+<details><summary>查看过程解析</summary><div class="sol">$\int \frac{x}{\cos^{2}x}\,\mathrm{d}x=\int x\,\mathrm{d}\tan x=x\tan x+\ln|\cos x|+C$．</div></details>
+<details><summary>查看答案</summary><div class="sol">$x\tan x+\ln|\cos x|+C$</div></details>
+</article><article class="problem" id="q19" data-id="3.3-强化-20" data-sec="3.3">
+<div class="p-head">
+<span class="p-no">强化篇 第 20 题</span>
+<div class="stem">$\int \frac{xe^{x}}{(x+1)^{2}}\,\mathrm{d}x$.</div>
+<label class="done-wrap"><input type="checkbox" class="done-cb">完成</label>
+</div>
+
+<details><summary>查看过程解析</summary><div class="sol">$\int \frac{xe^{x}}{(x+1)^{2}}\,\mathrm{d}x=\int xe^{x}\,\mathrm{d}\frac{1}{x+1}=-\frac{xe^{x}}{x+1}+e^{x}+C$．</div></details>
+<details><summary>查看答案</summary><div class="sol">$-\frac{xe^{x}}{x+1}+e^{x}+C$</div></details>
+</article><div class="part-h" data-sec="3.3" data-total="7"><h3>真题自测</h3><span class="cnt done-label"></span><div class="bar"><i style="width:0%"></i></div><span class="cnt">共 7 题</span></div><article class="problem" id="q0" data-id="3.3-真题-1990" data-sec="3.3">
+<div class="p-head">
+<span class="p-no">真题自测 第 1990 题</span>
+<div class="stem">计算 $\int \frac{\ln x}{(1-x)^{2}}\,\mathrm{d}x$.</div>
+<label class="done-wrap"><input type="checkbox" class="done-cb">完成</label>
+</div>
+
+<details><summary>查看过程解析</summary><div class="sol">$\int \frac{\ln x}{(1-x)^{2}}\,\mathrm{d}x=\int \ln x\,\mathrm{d}\frac{1}{1-x}=\frac{\ln x}{1-x}+\ln|1-x|-\ln|x|+C$．</div></details>
+<details><summary>查看答案</summary><div class="sol">$\frac{\ln x}{1-x}+\ln|1-x|-\ln|x|+C$</div></details>
+</article><article class="problem" id="q1" data-id="3.3-真题-1994" data-sec="3.3">
+<div class="p-head">
+<span class="p-no">真题自测 第 1994 题</span>
+<div class="stem">$\int x^{3}e^{x^{2}}\,\mathrm{d}x=$ ______.</div>
+<label class="done-wrap"><input type="checkbox" class="done-cb">完成</label>
+</div>
+
+<details><summary>查看过程解析</summary><div class="sol">$\int x^{3}e^{x^{2}}\,\mathrm{d}x=\frac{1}{2}\int x^{2}\,\mathrm{d}\left(e^{x^{2}}\right)=\frac{1}{2}\left(x^{2}e^{x^{2}}-e^{x^{2}}\right)+C$．</div></details>
+<details><summary>查看答案</summary><div class="sol">$\frac{1}{2}\left(x^{2}e^{x^{2}}-e^{x^{2}}\right)+C$</div></details>
+</article><article class="problem" id="q2" data-id="3.3-真题-1996" data-sec="3.3">
+<div class="p-head">
+<span class="p-no">真题自测 第 1996 题</span>
+<div class="stem">$\int \frac{\arctan x}{x^{2}(1+x^{2})}\,\mathrm{d}x=$ ______.</div>
+<label class="done-wrap"><input type="checkbox" class="done-cb">完成</label>
+</div>
+
+<details><summary>查看过程解析</summary><div class="sol">$\int \frac{\arctan x}{x^{2}(1+x^{2})}\,\mathrm{d}x=\int \arctan x\left(\frac{1}{x^{2}}-\frac{1}{1+x^{2}}\right)\mathrm{d}x=-\int \arctan x\,\mathrm{d}\frac{1}{x}-\int \arctan x\,\mathrm{d}\arctan x=-\frac{\arctan x}{x}+\frac{1}{2}\ln\left(\frac{x^{2}}{1+x^{2}}\right)-\frac{1}{2}(\arctan x)^{2}+C$．</div></details>
+<details><summary>查看答案</summary><div class="sol">$-\frac{\arctan x}{x}+\frac{1}{2}\ln\left(\frac{x^{2}}{1+x^{2}}\right)-\frac{1}{2}(\arctan x)^{2}+C$</div></details>
+</article><article class="problem" id="q3" data-id="3.3-真题-1997" data-sec="3.3">
+<div class="p-head">
+<span class="p-no">真题自测 第 1997 题</span>
+<div class="stem">$\int e^{2x}(\tan x+1)^{2}\,\mathrm{d}x$.</div>
+<label class="done-wrap"><input type="checkbox" class="done-cb">完成</label>
+</div>
+
+<details><summary>查看过程解析</summary><div class="sol">$\int e^{2x}(\tan x+1)^{2}\,\mathrm{d}x=\int e^{2x}\left(\tan^{2}x+2\tan x+1\right)\mathrm{d}x=\int e^{2x}\left(1+\tan^{2}x\right)\mathrm{d}x+2\int e^{2x}\tan x\,\mathrm{d}x=\int e^{2x}\,\mathrm{d}\tan x+2\int e^{2x}\tan x\,\mathrm{d}x=e^{2x}\tan x-2\int \tan x\,e^{2x}\,\mathrm{d}x+2\int e^{2x}\tan x\,\mathrm{d}x=e^{2x}\tan x+C$．</div></details>
+<details><summary>查看答案</summary><div class="sol">$e^{2x}\tan x+C$</div></details>
+</article><article class="problem" id="q4" data-id="3.3-真题-2001" data-sec="3.3">
+<div class="p-head">
+<span class="p-no">真题自测 第 2001 题</span>
+<div class="stem">$\int \frac{\arctan e^{x}}{e^{2x}}\,\mathrm{d}x$.</div>
+<label class="done-wrap"><input type="checkbox" class="done-cb">完成</label>
+</div>
+
+<details><summary>查看过程解析</summary><div class="sol">$\int \frac{\arctan\left(e^{x}\right)}{e^{2x}}\,\mathrm{d}x=-\frac{1}{2}\int \arctan\left(e^{x}\right)\mathrm{d}\left(e^{-2x}\right)=-\frac{1}{2}\left[\frac{\arctan\left(e^{x}\right)}{e^{2x}}-\int e^{-2x}\frac{e^{x}}{1+e^{2x}}\,\mathrm{d}x\right]=-\frac{1}{2}\left[\frac{\arctan\left(e^{x}\right)}{e^{2x}}-\int \frac{1}{e^{x}\left(1+e^{2x}\right)}\,\mathrm{d}x\right]=-\frac{1}{2}\left[\frac{\arctan\left(e^{x}\right)}{e^{2x}}-\int\left(\frac{1}{e^{2x}}-\frac{1}{1+e^{2x}}\right)\mathrm{d}\left(e^{x}\right)\right]=-\frac{1}{2}\left\{\frac{\arctan\left(e^{x}\right)}{e^{2x}}-\left[-\frac{1}{e^{x}}-\arctan\left(e^{x}\right)\right]\right\}+C=-\frac{1}{2}\left[\frac{\arctan\left(e^{x}\right)}{e^{2x}}+\frac{1}{e^{x}}+\arctan\left(e^{x}\right)\right]+C$．</div></details>
+<details><summary>查看答案</summary><div class="sol">$-\frac{1}{2}\left[\frac{\arctan\left(e^{x}\right)}{e^{2x}}+\frac{1}{e^{x}}+\arctan\left(e^{x}\right)\right]+C$</div></details>
+</article><article class="problem" id="q5" data-id="3.3-真题-2004" data-sec="3.3">
+<div class="p-head">
+<span class="p-no">真题自测 第 2004 题</span>
+<div class="stem">已知 $f'(e^{x})=xe^{-x}$，且 $f(1)=0$，则 $f(x)=$ ______.</div>
+<label class="done-wrap"><input type="checkbox" class="done-cb">完成</label>
+</div>
+
+<details><summary>查看过程解析</summary><div class="sol">令 $e^{x}=t$，$x=\ln t$，则 $f'(t)=\frac{\ln t}{t}$，即 $f'(x)=\frac{\ln x}{x}$，所以 $f(x)=\int \frac{\ln x}{x}\,\mathrm{d}x=\frac{1}{2}(\ln x)^{2}+C$．由初始条件，$f(1)=C=0$，故 $f(x)=\frac{1}{2}(\ln x)^{2}$，$x&gt;0$．</div></details>
+<details><summary>查看答案</summary><div class="sol">$f(x)=\frac{1}{2}(\ln x)^{2}$（$x&gt;0$）</div></details>
+</article><article class="problem" id="q6" data-id="3.3-真题-2000" data-sec="3.3">
+<div class="p-head">
+<span class="p-no">真题自测 第 2000 题</span>
+<div class="stem">设 $f(\ln x)=\frac{\ln(1+x)}{x}$，计算 $\int f(x)\,\mathrm{d}x$.</div>
+<label class="done-wrap"><input type="checkbox" class="done-cb">完成</label>
+</div>
+
+<details><summary>查看过程解析</summary><div class="sol">令 $\ln x=t$，$x=e^{t}$，则 $f(t)=\frac{\ln\left(1+e^{t}\right)}{e^{t}}$，则 $\int f(x)\,\mathrm{d}x=\int \frac{\ln\left(1+e^{x}\right)}{e^{x}}\,\mathrm{d}x=-\int \ln\left(1+e^{x}\right)\mathrm{d}\left(e^{-x}\right)=-\frac{\ln\left(1+e^{x}\right)}{e^{x}}+\int e^{-x}\frac{e^{x}}{1+e^{x}}\,\mathrm{d}x=-\frac{\ln\left(1+e^{x}\right)}{e^{x}}+x-\ln\left(1+e^{x}\right)+C$．</div></details>
+<details><summary>查看答案</summary><div class="sol">$-\frac{\ln\left(1+e^{x}\right)}{e^{x}}+x-\ln\left(1+e^{x}\right)+C$</div></details>
+</article>
+<div class="pager"><a href="sec-3-2.html">← 上一节 §3.2</a><a href="sec-3-4.html">下一节 §3.4 →</a></div>
+<p class="tiny" style="margin-top:18px">内容转录自杨超《考研数学三大计算》及配套参考答案，仅供个人学习使用。</p>
+</div>
+<script defer src="assets/katex/katex.min.js"></script>
+<script defer src="assets/katex/auto-render.min.js"></script>
+<script defer src="app.js"></script>
+<script defer src="math.js"></script>
+</body>
+</html>

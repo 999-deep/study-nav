@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>第9章 一元函数积分学的计算 · 2026张宇考研数学1000题 刷题版</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<link rel="stylesheet" href="../assets/style.css?v6">
+</head>
+<body data-page="chapter">
+<header class="topbar">
+  <button id="menu-toggle" class="menu-btn" title="打开目录">☰ 目录</button>
+  <a class="back-home" href="../index.html">← 总目录</a>
+  <div class="top-title">强化篇 · 第9章 一元函数积分学的计算<span class="top-count">（28题）</span></div>
+  <a class="lib-link" href="../collections.html">📚 收藏库</a>
+  <button id="theme-toggle" class="theme-btn" title="切换夜间模式">🌙</button>
+</header>
+<div class="layout">
+  <aside class="sidebar" id="sidebar">
+    <div class="side-brand">
+      <a class="side-brand-name" href="../index.html">张宇1000题</a>
+      <span class="side-brand-sub">数学一 · 1307题 · 71章</span>
+    </div>
+    <nav class="toc-nav"><div class="toc-l1 closed" data-target="toc-p0" style="--acc:#1a6fb8;--acc-12:rgba(26,111,184,.12);--acc-22:rgba(26,111,184,.22);--acc-35:rgba(26,111,184,.35)" role="button" tabindex="0"><span class="toc-caret">▾</span><span class="toc-part-icon">📘</span><span class="toc-l1-name">基础篇</span><span class="toc-l1-count">31</span></div><div class="toc-group" id="toc-p0" style="--acc:#1a6fb8;--acc-12:rgba(26,111,184,.12);--acc-22:rgba(26,111,184,.22);--acc-35:rgba(26,111,184,.35)"><div class="toc-group-inner"><div class="toc-l2 closed" data-target="toc-p0-s0" role="button" tabindex="0"><span class="toc-caret">▾</span>高等数学<span class="toc-l1-count">19</span></div><div class="toc-group toc-sub" id="toc-p0-s0" style="--acc:#1a6fb8;--acc-12:rgba(26,111,184,.12);--acc-22:rgba(26,111,184,.22);--acc-35:rgba(26,111,184,.35)"><div class="toc-group-inner"><a class="toc-l3" href="chapter-01.html" title="零基础（16题）"><span class="toc-num">0</span><span class="toc-name">零基础</span><span class="toc-qc">16</span></a><a class="toc-l3" href="chapter-02.html" title="第1章 函数极限与连续（23题）"><span class="toc-num">1</span><span class="toc-name">函数极限与连续</span><span class="toc-qc">23</span></a><a class="toc-l3" href="chapter-03.html" title="第2章 数列极限（12题）"><span class="toc-num">2</span><span class="toc-name">数列极限</span><span class="toc-qc">12</span></a><a class="toc-l3" href="chapter-04.html" title="第3章 一元函数微分学的概念（16题）"><span class="toc-num">3</span><span class="toc-name">一元函数微分学的概念</span><span class="toc-qc">16</span></a><a class="toc-l3" href="chapter-05.html" title="第4章 一元函数微分学的计算（16题）"><span class="toc-num">4</span><span class="toc-name">一元函数微分学的计算</span><span class="toc-qc">16</span></a><a class="toc-l3" href="chapter-06.html" title="第5章 一元函数微分学的应用(一)——几何应用（23题）"><span class="toc-num">5</span><span class="toc-name">一元函数微分学的应用(一)——几何应用</span><span class="toc-qc">23</span></a><a class="toc-l3" href="chapter-07.html" title="第6章 一元函数微分学的应用(二)——中值定理、微分等式与微分不等式（22题）"><span class="toc-num">6</span><span class="toc-name">一元函数微分学的应用(二)——中值定理、微分等式与微分不等式</span><span class="toc-qc">22</span></a><a class="toc-l3" href="chapter-08.html" title="第7章 一元函数微分学的应用(三)——物理应用（5题）"><span class="toc-num">7</span><span class="toc-name">一元函数微分学的应用(三)——物理应用</span><span class="toc-qc">5</span></a><a class="toc-l3" href="chapter-09.html" title="第8章 一元函数积分学的概念与性质（25题）"><span class="toc-num">8</span><span class="toc-name">一元函数积分学的概念与性质</span><span class="toc-qc">25</span></a><a class="toc-l3" href="chapter-10.html" title="第9章 一元函数积分学的计算（36题）"><span class="toc-num">9</span><span class="toc-name">一元函数积分学的计算</span><span class="toc-qc">36</span></a><a class="toc-l3" href="chapter-11.html" title="第10章 一元函数积分学的应用(一)——几何应用（20题）"><span class="toc-num">10</span><span class="toc-name">一元函数积分学的应用(一)——几何应用</span><span class="toc-qc">20</span></a><a class="toc-l3" href="chapter-12.html" title="第11章 一元函数积分学的应用(二)——积分等式与积分不等式（11题）"><span class="toc-num">11</span><span class="toc-name">一元函数积分学的应用(二)——积分等式与积分不等式</span><span class="toc-qc">11</span></a><a class="toc-l3" href="chapter-13.html" title="第12章 一元函数积分学的应用(三)——物理应用（8题）"><span class="toc-num">12</span><span class="toc-name">一元函数积分学的应用(三)——物理应用</span><span class="toc-qc">8</span></a><a class="toc-l3" href="chapter-14.html" title="第13章 多元函数微分学（27题）"><span class="toc-num">13</span><span class="toc-name">多元函数微分学</span><span class="toc-qc">27</span></a><a class="toc-l3" href="chapter-15.html" title="第14章 二重积分（24题）"><span class="toc-num">14</span><span class="toc-name">二重积分</span><span class="toc-qc">24</span></a><a class="toc-l3" href="chapter-16.html" title="第15章 微分方程（21题）"><span class="toc-num">15</span><span class="toc-name">微分方程</span><span class="toc-qc">21</span></a><a class="toc-l3" href="chapter-17.html" title="第16章 无穷级数（17题）"><span class="toc-num">16</span><span class="toc-name">无穷级数</span><span class="toc-qc">17</span></a><a class="toc-l3" href="chapter-18.html" title="第17章 多元函数积分学的预备知识（14题）"><span class="toc-num">17</span><span class="toc-name">多元函数积分学的预备知识</span><span class="toc-qc">14</span></a><a class="toc-l3" href="chapter-19.html" title="第18章 多元函数积分学（15题）"><span class="toc-num">18</span><span class="toc-name">多元函数积分学</span><span class="toc-qc">15</span></a></div></div><div class="toc-l2 closed" data-target="toc-p0-s1" role="button" tabindex="0"><span class="toc-caret">▾</span>线性代数<span class="toc-l1-count">6</span></div><div class="toc-group toc-sub" id="toc-p0-s1" style="--acc:#1a6fb8;--acc-12:rgba(26,111,184,.12);--acc-22:rgba(26,111,184,.22);--acc-35:rgba(26,111,184,.35)"><div class="toc-group-inner"><a class="toc-l3" href="chapter-20.html" title="第1章 行列式（10题）"><span class="toc-num">1</span><span class="toc-name">行列式</span><span class="toc-qc">10</span></a><a class="toc-l3" href="chapter-21.html" title="第2章 矩阵（17题）"><span class="toc-num">2</span><span class="toc-name">矩阵</span><span class="toc-qc">17</span></a><a class="toc-l3" href="chapter-22.html" title="第3章 向量组（11题）"><span class="toc-num">3</span><span class="toc-name">向量组</span><span class="toc-qc">11</span></a><a class="toc-l3" href="chapter-23.html" title="第4章 线性方程组（14题）"><span class="toc-num">4</span><span class="toc-name">线性方程组</span><span class="toc-qc">14</span></a><a class="toc-l3" href="chapter-24.html" title="第5章 特征值与特征向量（22题）"><span class="toc-num">5</span><span class="toc-name">特征值与特征向量</span><span class="toc-qc">22</span></a><a class="toc-l3" href="chapter-25.html" title="第6章 二次型（24题）"><span class="toc-num">6</span><span class="toc-name">二次型</span><span class="toc-qc">24</span></a></div></div><div class="toc-l2 closed" data-target="toc-p0-s2" role="button" tabindex="0"><span class="toc-caret">▾</span>概率论与数理统计<span class="toc-l1-count">6</span></div><div class="toc-group toc-sub" id="toc-p0-s2" style="--acc:#1a6fb8;--acc-12:rgba(26,111,184,.12);--acc-22:rgba(26,111,184,.22);--acc-35:rgba(26,111,184,.35)"><div class="toc-group-inner"><a class="toc-l3" href="chapter-26.html" title="第1章 随机事件与概率（13题）"><span class="toc-num">1</span><span class="toc-name">随机事件与概率</span><span class="toc-qc">13</span></a><a class="toc-l3" href="chapter-27.html" title="第2章 一维随机变量及其分布（11题）"><span class="toc-num">2</span><span class="toc-name">一维随机变量及其分布</span><span class="toc-qc">11</span></a><a class="toc-l3" href="chapter-28.html" title="第3章 多维随机变量及其分布（14题）"><span class="toc-num">3</span><span class="toc-name">多维随机变量及其分布</span><span class="toc-qc">14</span></a><a class="toc-l3" href="chapter-29.html" title="第4章 随机变量的数字特征（19题）"><span class="toc-num">4</span><span class="toc-name">随机变量的数字特征</span><span class="toc-qc">19</span></a><a class="toc-l3" href="chapter-30.html" title="第5章 大数定律与中心极限定理（6题）"><span class="toc-num">5</span><span class="toc-name">大数定律与中心极限定理</span><span class="toc-qc">6</span></a><a class="toc-l3" href="chapter-31.html" title="第6章 数理统计（24题）"><span class="toc-num">6</span><span class="toc-name">数理统计</span><span class="toc-qc">24</span></a></div></div></div></div><div class="toc-l1 has-cur" data-target="toc-p1" style="--acc:#e67e22;--acc-12:rgba(230,126,34,.12);--acc-22:rgba(230,126,34,.22);--acc-35:rgba(230,126,34,.35)" role="button" tabindex="0"><span class="toc-caret">▾</span><span class="toc-part-icon">🔥</span><span class="toc-l1-name">强化篇</span><span class="toc-l1-count">36</span></div><div class="toc-group open" id="toc-p1" style="--acc:#e67e22;--acc-12:rgba(230,126,34,.12);--acc-22:rgba(230,126,34,.22);--acc-35:rgba(230,126,34,.35)"><div class="toc-group-inner"><div class="toc-l2 has-cur" data-target="toc-p1-s0" role="button" tabindex="0"><span class="toc-caret">▾</span>高等数学<span class="toc-l1-count">18</span></div><div class="toc-group toc-sub open" id="toc-p1-s0" style="--acc:#e67e22;--acc-12:rgba(230,126,34,.12);--acc-22:rgba(230,126,34,.22);--acc-35:rgba(230,126,34,.35)"><div class="toc-group-inner"><a class="toc-l3" href="chapter-32.html" title="第1章 函数极限与连续（42题）"><span class="toc-num">1</span><span class="toc-name">函数极限与连续</span><span class="toc-qc">42</span></a><a class="toc-l3" href="chapter-33.html" title="第2章 数列极限（15题）"><span class="toc-num">2</span><span class="toc-name">数列极限</span><span class="toc-qc">15</span></a><a class="toc-l3" href="chapter-34.html" title="第3章 一元函数微分学的概念（25题）"><span class="toc-num">3</span><span class="toc-name">一元函数微分学的概念</span><span class="toc-qc">25</span></a><a class="toc-l3" href="chapter-35.html" title="第4章 一元函数微分学的计算（17题）"><span class="toc-num">4</span><span class="toc-name">一元函数微分学的计算</span><span class="toc-qc">17</span></a><a class="toc-l3" href="chapter-36.html" title="第5章 一元函数微分学的应用(一)——几何应用（43题）"><span class="toc-num">5</span><span class="toc-name">一元函数微分学的应用(一)——几何应用</span><span class="toc-qc">43</span></a><a class="toc-l3" href="chapter-37.html" title="第6章 一元函数微分学的应用(二)——中值定理、微分等式与微分不等式（28题）"><span class="toc-num">6</span><span class="toc-name">一元函数微分学的应用(二)——中值定理、微分等式与微分不等式</span><span class="toc-qc">28</span></a><a class="toc-l3" href="chapter-38.html" title="第7章 一元函数微分学的应用(三)——物理应用（2题）"><span class="toc-num">7</span><span class="toc-name">一元函数微分学的应用(三)——物理应用</span><span class="toc-qc">2</span></a><a class="toc-l3" href="chapter-39.html" title="第8章 一元函数积分学的概念与性质（19题）"><span class="toc-num">8</span><span class="toc-name">一元函数积分学的概念与性质</span><span class="toc-qc">19</span></a><a class="toc-l3 cur" href="chapter-40.html" aria-current="page" title="第9章 一元函数积分学的计算（28题）"><span class="toc-num">9</span><span class="toc-name">一元函数积分学的计算</span><span class="toc-qc">28</span></a><div class="toc-qs"><span class="toc-qs-label">本章题目</span><div class="toc-qs-grid"><a class="nav-no" href="#q1">1</a><a class="nav-no" href="#q2">2</a><a class="nav-no" href="#q3">3</a><a class="nav-no" href="#q4">4</a><a class="nav-no" href="#q5">5</a><a class="nav-no" href="#q6">6</a><a class="nav-no" href="#q7">7</a><a class="nav-no" href="#q8">8</a><a class="nav-no" href="#q9">9</a><a class="nav-no" href="#q10">10</a><a class="nav-no" href="#q11">11</a><a class="nav-no" href="#q12">12</a><a class="nav-no" href="#q13">13</a><a class="nav-no" href="#q14">14</a><a class="nav-no" href="#q15">15</a><a class="nav-no" href="#q16">16</a><a class="nav-no" href="#q17">17</a><a class="nav-no" href="#q18">18</a><a class="nav-no" href="#q19">19</a><a class="nav-no" href="#q20">20</a><a class="nav-no" href="#q21">21</a><a class="nav-no" href="#q22">22</a><a class="nav-no" href="#q23">23</a><a class="nav-no" href="#q24">24</a><a class="nav-no" href="#q25">25</a><a class="nav-no" href="#q26">26</a><a class="nav-no" href="#q27">27</a><a class="nav-no" href="#q28">28</a></div></div><a class="toc-l3" href="chapter-41.html" title="第10章 一元函数积分学的应用(一)——几何应用（26题）"><span class="toc-num">10</span><span class="toc-name">一元函数积分学的应用(一)——几何应用</span><span class="toc-qc">26</span></a><a class="toc-l3" href="chapter-42.html" title="第11章 一元函数积分学的应用(二)——积分等式与积分不等式（9题）"><span class="toc-num">11</span><span class="toc-name">一元函数积分学的应用(二)——积分等式与积分不等式</span><span class="toc-qc">9</span></a><a class="toc-l3" href="chapter-43.html" title="第12章 一元函数积分学的应用(三)——物理应用（5题）"><span class="toc-num">12</span><span class="toc-name">一元函数积分学的应用(三)——物理应用</span><span class="toc-qc">5</span></a><a class="toc-l3" href="chapter-44.html" title="第13章 多元函数微分学（52题）"><span class="toc-num">13</span><span class="toc-name">多元函数微分学</span><span class="toc-qc">52</span></a><a class="toc-l3" href="chapter-45.html" title="第14章 二重积分（41题）"><span class="toc-num">14</span><span class="toc-name">二重积分</span><span class="toc-qc">41</span></a><a class="toc-l3" href="chapter-46.html" title="第15章 微分方程（52题）"><span class="toc-num">15</span><span class="toc-name">微分方程</span><span class="toc-qc">52</span></a><a class="toc-l3" href="chapter-47.html" title="第16章 无穷级数（43题）"><span class="toc-num">16</span><span class="toc-name">无穷级数</span><span class="toc-qc">43</span></a><a class="toc-l3" href="chapter-48.html" title="第17章 多元函数积分学的预备知识（15题）"><span class="toc-num">17</span><span class="toc-name">多元函数积分学的预备知识</span><span class="toc-qc">15</span></a><a class="toc-l3" href="chapter-49.html" title="第18章 多元函数积分学（29题）"><span class="toc-num">18</span><span class="toc-name">多元函数积分学</span><span class="toc-qc">29</span></a></div></div><div class="toc-l2 closed" data-target="toc-p1-s1" role="button" tabindex="0"><span class="toc-caret">▾</span>线性代数<span class="toc-l1-count">9</span></div><div class="toc-group toc-sub" id="toc-p1-s1" style="--acc:#e67e22;--acc-12:rgba(230,126,34,.12);--acc-22:rgba(230,126,34,.22);--acc-35:rgba(230,126,34,.35)"><div class="toc-group-inner"><a class="toc-l3" href="chapter-50.html" title="第1章 行列式（8题）"><span class="toc-num">1</span><span class="toc-name">行列式</span><span class="toc-qc">8</span></a><a class="toc-l3" href="chapter-51.html" title="第2章 余子式和代数余子式的计算（3题）"><span class="toc-num">2</span><span class="toc-name">余子式和代数余子式的计算</span><span class="toc-qc">3</span></a><a class="toc-l3" href="chapter-52.html" title="第3章 矩阵运算（12题）"><span class="toc-num">3</span><span class="toc-name">矩阵运算</span><span class="toc-qc">12</span></a><a class="toc-l3" href="chapter-53.html" title="第4章 矩阵的秩（5题）"><span class="toc-num">4</span><span class="toc-name">矩阵的秩</span><span class="toc-qc">5</span></a><a class="toc-l3" href="chapter-54.html" title="第5章 线性方程组（10题）"><span class="toc-num">5</span><span class="toc-name">线性方程组</span><span class="toc-qc">10</span></a><a class="toc-l3" href="chapter-55.html" title="第6章 向量组（9题）"><span class="toc-num">6</span><span class="toc-name">向量组</span><span class="toc-qc">9</span></a><a class="toc-l3" href="chapter-56.html" title="第7章 特征值与特征向量（9题）"><span class="toc-num">7</span><span class="toc-name">特征值与特征向量</span><span class="toc-qc">9</span></a><a class="toc-l3" href="chapter-57.html" title="第8章 相似理论（22题）"><span class="toc-num">8</span><span class="toc-name">相似理论</span><span class="toc-qc">22</span></a><a class="toc-l3" href="chapter-58.html" title="第9章 二次型（24题）"><span class="toc-num">9</span><span class="toc-name">二次型</span><span class="toc-qc">24</span></a></div></div><div class="toc-l2 closed" data-target="toc-p1-s2" role="button" tabindex="0"><span class="toc-caret">▾</span>概率论与数理统计<span class="toc-l1-count">9</span></div><div class="toc-group toc-sub" id="toc-p1-s2" style="--acc:#e67e22;--acc-12:rgba(230,126,34,.12);--acc-22:rgba(230,126,34,.22);--acc-35:rgba(230,126,34,.35)"><div class="toc-group-inner"><a class="toc-l3" href="chapter-59.html" title="第1章 随机事件和概率（5题）"><span class="toc-num">1</span><span class="toc-name">随机事件和概率</span><span class="toc-qc">5</span></a><a class="toc-l3" href="chapter-60.html" title="第2章 一维随机变量及其分布（4题）"><span class="toc-num">2</span><span class="toc-name">一维随机变量及其分布</span><span class="toc-qc">4</span></a><a class="toc-l3" href="chapter-61.html" title="第3章 一维随机变量函数的分布（4题）"><span class="toc-num">3</span><span class="toc-name">一维随机变量函数的分布</span><span class="toc-qc">4</span></a><a class="toc-l3" href="chapter-62.html" title="第4章 多维随机变量及其分布（6题）"><span class="toc-num">4</span><span class="toc-name">多维随机变量及其分布</span><span class="toc-qc">6</span></a><a class="toc-l3" href="chapter-63.html" title="第5章 多维随机变量函数的分布（11题）"><span class="toc-num">5</span><span class="toc-name">多维随机变量函数的分布</span><span class="toc-qc">11</span></a><a class="toc-l3" href="chapter-64.html" title="第6章 数字特征（22题）"><span class="toc-num">6</span><span class="toc-name">数字特征</span><span class="toc-qc">22</span></a><a class="toc-l3" href="chapter-65.html" title="第7章 大数定律与中心极限定理（3题）"><span class="toc-num">7</span><span class="toc-name">大数定律与中心极限定理</span><span class="toc-qc">3</span></a><a class="toc-l3" href="chapter-66.html" title="第8章 统计量及其分布（7题）"><span class="toc-num">8</span><span class="toc-name">统计量及其分布</span><span class="toc-qc">7</span></a><a class="toc-l3" href="chapter-67.html" title="第9章 参数估计与假设检验（28题）"><span class="toc-num">9</span><span class="toc-name">参数估计与假设检验</span><span class="toc-qc">28</span></a></div></div></div></div><div class="toc-l1 closed" data-target="toc-p2" style="--acc:#8e44ad;--acc-12:rgba(142,68,173,.12);--acc-22:rgba(142,68,173,.22);--acc-35:rgba(142,68,173,.35)" role="button" tabindex="0"><span class="toc-caret">▾</span><span class="toc-part-icon">🧩</span><span class="toc-l1-name">综合篇</span><span class="toc-l1-count">4</span></div><div class="toc-group" id="toc-p2" style="--acc:#8e44ad;--acc-12:rgba(142,68,173,.12);--acc-22:rgba(142,68,173,.22);--acc-35:rgba(142,68,173,.35)"><div class="toc-group-inner"><a class="toc-l3" href="chapter-68.html" title="测试卷一（22题）"><span class="toc-num">一</span><span class="toc-name">测试卷</span><span class="toc-qc">22</span></a><a class="toc-l3" href="chapter-69.html" title="测试卷二（22题）"><span class="toc-num">二</span><span class="toc-name">测试卷</span><span class="toc-qc">22</span></a><a class="toc-l3" href="chapter-70.html" title="测试卷三（22题）"><span class="toc-num">三</span><span class="toc-name">测试卷</span><span class="toc-qc">22</span></a><a class="toc-l3" href="chapter-71.html" title="测试卷四（22题）"><span class="toc-num">四</span><span class="toc-name">测试卷</span><span class="toc-qc">22</span></a></div></div></nav>
+  </aside>
+  <main class="content" id="content">
+
+<article class="question" id="q1" data-no="1">
+  <header class="q-head">
+    <span class="q-no">1</span>
+    <span class="q-kind">填空题</span>
+    <span class="star-group">
+      <button class="star-btn wrong-btn" data-cid="40" data-no="1" data-type="wrong" title="收录进错题库">✗</button>
+      <button class="star-btn good-btn" data-cid="40" data-no="1" data-type="good" title="收录进好题库">★</button>
+    </span>
+    <button class="done-btn" data-cid="40" data-no="1" title="标记本题已做">已做</button>
+  </header>
+  <div class="q-stem">$\int_{0}^{1}\ln\dfrac{1}{1-x}\,\mathrm{d}x=$ ______.</div>
+  <div class="divider" aria-hidden="true"></div>
+  <section class="analysis" data-open="true">
+    <button class="fold-btn" aria-expanded="true">【解析】<span class="fold-text">收起解析</span></button>
+    <div class="analysis-wrap"><div class="analysis-inner"><div class="analysis-body">令 $t=\ln\frac{1}{1-x}$，则 $x=1-\mathrm{e}^{-t}$，故
+$$\text{原式}=\int_{0}^{+\infty}t\mathrm{d}(1-\mathrm{e}^{-t})=\int_{0}^{+\infty}t\cdot\mathrm{e}^{-t}\mathrm{d}t=1.$$</div><div class="answer-line"><span class="answer-label">最终答案</span><span class="answer-body">1</span></div></div></div>
+  </section>
+</article>
+<article class="question" id="q2" data-no="2">
+  <header class="q-head">
+    <span class="q-no">2</span>
+    <span class="q-kind">解答题</span>
+    <span class="star-group">
+      <button class="star-btn wrong-btn" data-cid="40" data-no="2" data-type="wrong" title="收录进错题库">✗</button>
+      <button class="star-btn good-btn" data-cid="40" data-no="2" data-type="good" title="收录进好题库">★</button>
+    </span>
+    <button class="done-btn" data-cid="40" data-no="2" title="标记本题已做">已做</button>
+  </header>
+  <div class="q-stem">求 $\displaystyle\int\frac{x+2}{(2x+1)(x^{2}+x+1)}\,\mathrm{d}x$.</div>
+  <div class="divider" aria-hidden="true"></div>
+  <section class="analysis" data-open="true">
+    <button class="fold-btn" aria-expanded="true">【解析】<span class="fold-text">收起解析</span></button>
+    <div class="analysis-wrap"><div class="analysis-inner"><div class="analysis-body">设 $\frac{x+2}{(2x+1)(x^2+x+1)}=\frac{A}{2x+1}+\frac{Bx+D}{x^2+x+1}$，通分后可得
+$$x+2=A(x^2+x+1)+(Bx+D)(2x+1),$$
+代入特值 $x=-\frac{1}{2}$，$x=0$，$x=1$，得 $A=2$，$D=0$，$B=-1$，故
+$$\begin{aligned}\text{原式}&amp;=\int\left(\frac{2}{2x+1}-\frac{x}{x^2+x+1}\right)\mathrm{d}x\\&amp;=\ln|2x+1|-\int\frac{x}{x^2+x+1}\mathrm{d}x\\&amp;=\ln|2x+1|-\frac{1}{2}\int\frac{(2x+1)-1}{x^2+x+1}\mathrm{d}x\\&amp;=\ln|2x+1|-\frac{1}{2}\int\frac{\mathrm{d}(x^2+x+1)}{x^2+x+1}+\frac{1}{2}\int\frac{\mathrm{d}x}{\left(x+\frac{1}{2}\right)^2+\left(\frac{\sqrt{3}}{2}\right)^2}\\&amp;=\ln|2x+1|-\frac{1}{2}\ln(x^2+x+1)+\frac{1}{\sqrt{3}}\arctan\frac{2x+1}{\sqrt{3}}+C.\end{aligned}$$</div></div></div>
+  </section>
+</article>
+<article class="question" id="q3" data-no="3">
+  <header class="q-head">
+    <span class="q-no">3</span>
+    <span class="q-kind">填空题</span>
+    <span class="star-group">
+      <button class="star-btn wrong-btn" data-cid="40" data-no="3" data-type="wrong" title="收录进错题库">✗</button>
+      <button class="star-btn good-btn" data-cid="40" data-no="3" data-type="good" title="收录进好题库">★</button>
+    </span>
+    <button class="done-btn" data-cid="40" data-no="3" title="标记本题已做">已做</button>
+  </header>
+  <div class="q-stem">$\int_{1}^{\mathrm{e}}\cos(\ln x)\,\mathrm{d}x=$ ______.</div>
+  <div class="divider" aria-hidden="true"></div>
+  <section class="analysis" data-open="true">
+    <button class="fold-btn" aria-expanded="true">【解析】<span class="fold-text">收起解析</span></button>
+    <div class="analysis-wrap"><div class="analysis-inner"><div class="analysis-body">令 $\ln x=t$，则 $x=\mathrm{e}^t$，故
+$$\begin{aligned}\text{原式}&amp;=\int_{0}^{1}\mathrm{e}^t\cos t\mathrm{d}t\\&amp;=\frac{1}{2}\left(\mathrm{e}^t\cos t+\mathrm{e}^t\sin t\right)\Big|_{0}^{1}\\&amp;=\frac{1}{2}\mathrm{e}(\cos 1+\sin 1)-\frac{1}{2}.\end{aligned}$$</div><div class="answer-line"><span class="answer-label">最终答案</span><span class="answer-body">$\frac{1}{2}\mathrm{e}(\cos 1+\sin 1)-\frac{1}{2}$</span></div></div></div>
+  </section>
+</article>
+<article class="question" id="q4" data-no="4">
+  <header class="q-head">
+    <span class="q-no">4</span>
+    <span class="q-kind">解答题</span>
+    <span class="star-group">
+      <button class="star-btn wrong-btn" data-cid="40" data-no="4" data-type="wrong" title="收录进错题库">✗</button>
+      <button class="star-btn good-btn" data-cid="40" data-no="4" data-type="good" title="收录进好题库">★</button>
+    </span>
+    <button class="done-btn" data-cid="40" data-no="4" title="标记本题已做">已做</button>
+  </header>
+  <div class="q-stem">设函数 $f(x)$ 满足方程 $xf(x)+f(1-x)=x^{2}$，求 $\int f(x)\,\mathrm{d}x$.</div>
+  <div class="divider" aria-hidden="true"></div>
+  <section class="analysis" data-open="true">
+    <button class="fold-btn" aria-expanded="true">【解析】<span class="fold-text">收起解析</span></button>
+    <div class="analysis-wrap"><div class="analysis-inner"><div class="analysis-body">以 $1-x$ 代换原方程中的 $x$，得 $(1-x)f(1-x)+f(x)=(1-x)^2$. 此方程与原方程联立，解得 $f(x)=\frac{x^3-2x+1}{x^2-x+1}$. 于是
+$$\begin{aligned}\int f(x)\mathrm{d}x&amp;=\int\frac{x^3-2x+1}{x^2-x+1}\mathrm{d}x=\int\left(x+1+\frac{-2x}{x^2-x+1}\right)\mathrm{d}x\\&amp;=\frac{1}{2}x^2+x+\int\frac{-(2x-1)-1}{x^2-x+1}\mathrm{d}x\\&amp;=\frac{1}{2}x^2+x-\int\frac{\mathrm{d}(x^2-x+1)}{x^2-x+1}-\int\frac{\mathrm{d}\left(x-\frac{1}{2}\right)}{\left(x-\frac{1}{2}\right)^2+\left(\frac{\sqrt{3}}{2}\right)^2}\\&amp;=\frac{1}{2}x^2+x-\ln(x^2-x+1)-\frac{2}{\sqrt{3}}\arctan\frac{2x-1}{\sqrt{3}}+C.\end{aligned}$$</div></div></div>
+  </section>
+</article>
+<article class="question" id="q5" data-no="5">
+  <header class="q-head">
+    <span class="q-no">5</span>
+    <span class="q-kind">填空题</span>
+    <span class="star-group">
+      <button class="star-btn wrong-btn" data-cid="40" data-no="5" data-type="wrong" title="收录进错题库">✗</button>
+      <button class="star-btn good-btn" data-cid="40" data-no="5" data-type="good" title="收录进好题库">★</button>
+    </span>
+    <button class="done-btn" data-cid="40" data-no="5" title="标记本题已做">已做</button>
+  </header>
+  <div class="q-stem">$\displaystyle\sum_{n=1}^{\infty}\int_{n}^{n+1}2^{-\sqrt{x}}\,\mathrm{d}x=$ ______.</div>
+  <div class="divider" aria-hidden="true"></div>
+  <section class="analysis" data-open="true">
+    <button class="fold-btn" aria-expanded="true">【解析】<span class="fold-text">收起解析</span></button>
+    <div class="analysis-wrap"><div class="analysis-inner"><div class="analysis-body">$$\begin{aligned}\text{原式}&amp;=\int_{1}^{+\infty}2^{-\sqrt{x}}\mathrm{d}x\xlongequal{\sqrt{x}=t}\int_{1}^{+\infty}2^{-t}\cdot 2t\mathrm{d}t\\&amp;=\frac{-2}{\ln 2}\int_{1}^{+\infty}t\mathrm{d}(2^{-t})=-\frac{2}{\ln 2}\left(t\cdot 2^{-t}\Big|_{1}^{+\infty}-\int_{1}^{+\infty}2^{-t}\mathrm{d}t\right)\\&amp;=-\frac{2}{\ln 2}\left(-\frac{1}{2}+\frac{2^{-t}}{\ln 2}\Big|_{1}^{+\infty}\right)\\&amp;=\frac{1}{\ln 2}+\frac{1}{(\ln 2)^2}.\end{aligned}$$</div><div class="answer-line"><span class="answer-label">最终答案</span><span class="answer-body">$\frac{1}{\ln 2}+\frac{1}{(\ln 2)^2}$</span></div></div></div>
+  </section>
+</article>
+<article class="question" id="q6" data-no="6">
+  <header class="q-head">
+    <span class="q-no">6</span>
+    <span class="q-kind">填空题</span>
+    <span class="star-group">
+      <button class="star-btn wrong-btn" data-cid="40" data-no="6" data-type="wrong" title="收录进错题库">✗</button>
+      <button class="star-btn good-btn" data-cid="40" data-no="6" data-type="good" title="收录进好题库">★</button>
+    </span>
+    <button class="done-btn" data-cid="40" data-no="6" title="标记本题已做">已做</button>
+  </header>
+  <div class="q-stem">已知 $f(x)$ 是连续的偶函数，且 $\int_{0}^{1}f(x)\,\mathrm{d}x=2$，则 $\int_{0}^{2}xf(1-x)\,\mathrm{d}x=$ ______.</div>
+  <div class="divider" aria-hidden="true"></div>
+  <section class="analysis" data-open="true">
+    <button class="fold-btn" aria-expanded="true">【解析】<span class="fold-text">收起解析</span></button>
+    <div class="analysis-wrap"><div class="analysis-inner"><div class="analysis-body">令 $x=1+t$，由 $f(x)$ 是连续的偶函数，且 $\int_{0}^{1}f(x)\mathrm{d}x=2$，得
+$$\int_{0}^{2}xf(1-x)\mathrm{d}x=\int_{-1}^{1}(1+t)f(-t)\mathrm{d}t=2\int_{0}^{1}f(t)\mathrm{d}t=4.$$</div><div class="answer-line"><span class="answer-label">最终答案</span><span class="answer-body">4</span></div></div></div>
+  </section>
+</article>
+<article class="question" id="q7" data-no="7">
+  <header class="q-head">
+    <span class="q-no">7</span>
+    <span class="q-kind">填空题</span>
+    <span class="star-group">
+      <button class="star-btn wrong-btn" data-cid="40" data-no="7" data-type="wrong" title="收录进错题库">✗</button>
+      <button class="star-btn good-btn" data-cid="40" data-no="7" data-type="good" title="收录进好题库">★</button>
+    </span>
+    <button class="done-btn" data-cid="40" data-no="7" title="标记本题已做">已做</button>
+  </header>
+  <div class="q-stem">已知 $f(x)$ 连续，$f(x^{2}+1)-f(x^{2})=x\,(x&gt;0)$，$\int_{0}^{1}f(x)\,\mathrm{d}x=1$，则 $\int_{1}^{2}f(x)\,\mathrm{d}x=$ ______.</div>
+  <div class="divider" aria-hidden="true"></div>
+  <section class="analysis" data-open="true">
+    <button class="fold-btn" aria-expanded="true">【解析】<span class="fold-text">收起解析</span></button>
+    <div class="analysis-wrap"><div class="analysis-inner"><div class="analysis-body">令 $F(x)=\int_{x^2}^{x^2+1}f(t)\mathrm{d}t\,(x&gt;0)$，则 $F'(x)=2x[f(x^2+1)-f(x^2)]=2x^{-1}$，则
+$$\int_{x^2}^{x^2+1}f(t)\mathrm{d}t=F(x)=\frac{2}{3}x^3+C.$$
+取极限 $x\to 0^+$，得 $\int_{0}^{1}f(t)\mathrm{d}t=C$，即 $C=1$，则 $F(x)=\frac{2}{3}x^3+1\,(x&gt;0)$，故
+$$\int_{1}^{2}f(x)\mathrm{d}x=F(1)=\frac{2}{3}+1=\frac{5}{3}.$$</div><div class="answer-line"><span class="answer-label">最终答案</span><span class="answer-body">$\frac{5}{3}$</span></div></div></div>
+  </section>
+</article>
+<article class="question" id="q8" data-no="8">
+  <header class="q-head">
+    <span class="q-no">8</span>
+    <span class="q-kind">解答题</span>
+    <span class="star-group">
+      <button class="star-btn wrong-btn" data-cid="40" data-no="8" data-type="wrong" title="收录进错题库">✗</button>
+      <button class="star-btn good-btn" data-cid="40" data-no="8" data-type="good" title="收录进好题库">★</button>
+    </span>
+    <button class="done-btn" data-cid="40" data-no="8" title="标记本题已做">已做</button>
+  </header>
+  <div class="q-stem">设 $f(t)=\displaystyle\int_{0}^{1}t\,|t-x|\,\mathrm{d}x$，求 $\int_{-1}^{2}f(t)\,\mathrm{d}t$.</div>
+  <div class="divider" aria-hidden="true"></div>
+  <section class="analysis" data-open="true">
+    <button class="fold-btn" aria-expanded="true">【解析】<span class="fold-text">收起解析</span></button>
+    <div class="analysis-wrap"><div class="analysis-inner"><div class="analysis-body">由 $f(t)=\int_{0}^{1}t\,|t-x|\,\mathrm{d}x\xlongequal[\mathrm{d}x=-\mathrm{d}u]{t-x=u}\int_{1}^{t-1}t\,|u|\,(-\mathrm{d}u)=t\int_{t-1}^{t}|u|\,\mathrm{d}u$，故
+当 $t\geqslant 1$ 时，$f(t)=t\cdot\left.\frac{1}{2}u^2\right|_{t-1}^{t}=t\cdot\left(t-\frac{1}{2}\right)=t^2-\frac{t}{2}$；
+当 $0&lt;t&lt;1$ 时，$f(t)=t\cdot\left.\frac{1}{2}u^2\right|_{t-1}^{0}+t\cdot\left.\frac{1}{2}u^2\right|_{0}^{t}=t^3-t^2+\frac{t}{2}$；
+当 $t\leqslant 0$ 时，$f(t)=t\cdot\left.\frac{1}{2}u^2\right|_{t}^{t-1}=-t^2+\frac{t}{2}$.
+所以有
+$$\begin{aligned}\int_{-1}^{2}f(t)\mathrm{d}t&amp;=\int_{-1}^{0}\left(\frac{t}{2}-t^2\right)\mathrm{d}t+\int_{0}^{1}\left(t^3-t^2+\frac{t}{2}\right)\mathrm{d}t+\int_{1}^{2}\left(t^2-\frac{t}{2}\right)\mathrm{d}t\\&amp;=\left.\left(\frac{1}{4}t^2-\frac{1}{3}t^3\right)\right|_{-1}^{0}+\left.\left(\frac{1}{4}t^4-\frac{1}{3}t^3+\frac{1}{4}t^2\right)\right|_{0}^{1}+\left.\left(\frac{1}{3}t^3-\frac{1}{4}t^2\right)\right|_{1}^{2}\\&amp;=-\frac{7}{12}+\frac{1}{6}+\frac{19}{12}=\frac{7}{6}.\end{aligned}$$</div></div></div>
+  </section>
+</article>
+<article class="question" id="q9" data-no="9">
+  <header class="q-head">
+    <span class="q-no">9</span>
+    <span class="q-kind">选择题</span>
+    <span class="star-group">
+      <button class="star-btn wrong-btn" data-cid="40" data-no="9" data-type="wrong" title="收录进错题库">✗</button>
+      <button class="star-btn good-btn" data-cid="40" data-no="9" data-type="good" title="收录进好题库">★</button>
+    </span>
+    <button class="done-btn" data-cid="40" data-no="9" title="标记本题已做">已做</button>
+  </header>
+  <div class="q-stem">设 $f(x)$ 是以 2 为周期的连续函数，$\int_{0}^{2}f(x)\,\mathrm{d}x=1$，$g(x)$ 是过点 $\left(-\dfrac{1}{2},0\right)$ 和 $(0,1)$ 的直线，则 $\int_{0}^{2}f[g(x)]\,\mathrm{d}x=（\quad）$.<div class="options"><span class="opt"><b class="opt-key">(A)</b><span class="opt-val">$-2$</span></span><span class="opt"><b class="opt-key">(B)</b><span class="opt-val">$-1$</span></span><span class="opt"><b class="opt-key">(C)</b><span class="opt-val">$1$</span></span><span class="opt"><b class="opt-key">(D)</b><span class="opt-val">$2$</span></span></div></div>
+  <div class="divider" aria-hidden="true"></div>
+  <section class="analysis" data-open="true">
+    <button class="fold-btn" aria-expanded="true">【解析】<span class="fold-text">收起解析</span></button>
+    <div class="analysis-wrap"><div class="analysis-inner"><div class="analysis-body">由 $g(x)$ 是过点 $\left(-\frac{1}{2},0\right)$ 和 $(0,1)$ 的直线，可得 $g(x)=2x+1$，故
+$$\begin{aligned}\int_{0}^{2}f[g(x)]\mathrm{d}x&amp;=\int_{0}^{2}f(2x+1)\mathrm{d}x\xlongequal{2x+1=t}\int_{1}^{5}f(t)\,\mathrm{d}\left(\frac{t-1}{2}\right)\\&amp;=\frac{1}{2}\int_{1}^{5}f(t)\mathrm{d}t=\frac{1}{2}\cdot 2\int_{0}^{2}f(t)\mathrm{d}t=1.\end{aligned}$$</div><div class="answer-line"><span class="answer-label">最终答案</span><span class="answer-body">(C)</span></div></div></div>
+  </section>
+</article>
+<article class="question" id="q10" data-no="10">
+  <header class="q-head">
+    <span class="q-no">10</span>
+    <span class="q-kind">填空题</span>
+    <span class="star-group">
+      <button class="star-btn wrong-btn" data-cid="40" data-no="10" data-type="wrong" title="收录进错题库">✗</button>
+      <button class="star-btn good-btn" data-cid="40" data-no="10" data-type="good" title="收录进好题库">★</button>
+    </span>
+    <button class="done-btn" data-cid="40" data-no="10" title="标记本题已做">已做</button>
+  </header>
+  <div class="q-stem">已知 $f'(x)=\arctan(x-1)^{2}$，$f(0)=0$，则 $\int_{0}^{1}f(x)\,\mathrm{d}x=$ ______.</div>
+  <div class="divider" aria-hidden="true"></div>
+  <section class="analysis" data-open="true">
+    <button class="fold-btn" aria-expanded="true">【解析】<span class="fold-text">收起解析</span></button>
+    <div class="analysis-wrap"><div class="analysis-inner"><div class="analysis-body">$$\begin{aligned}f(x)&amp;=\int_{0}^{x}f'(t)\mathrm{d}t+f(0)=\int_{0}^{x}\arctan(t-1)^2\mathrm{d}t,\\\int_{0}^{1}f(x)\mathrm{d}x&amp;=\int_{0}^{1}\mathrm{d}x\int_{0}^{x}\arctan(t-1)^2\mathrm{d}t\\&amp;\xlongequal{\text{交换次序}}\int_{0}^{1}\mathrm{d}t\int_{t}^{1}\arctan(t-1)^2\mathrm{d}x\\&amp;=\int_{0}^{1}(1-t)\arctan(t-1)^2\mathrm{d}t\\&amp;\xlongequal{(1-t)^2=u}\frac{1}{2}\int_{0}^{1}\arctan u\,\mathrm{d}u=\frac{\pi}{8}-\frac{1}{4}\ln 2.\end{aligned}$$</div><div class="answer-line"><span class="answer-label">最终答案</span><span class="answer-body">$\frac{\pi}{8}-\frac{1}{4}\ln 2$</span></div></div></div>
+  </section>
+</article>
+<article class="question" id="q11" data-no="11">
+  <header class="q-head">
+    <span class="q-no">11</span>
+    <span class="q-kind">填空题</span>
+    <span class="star-group">
+      <button class="star-btn wrong-btn" data-cid="40" data-no="11" data-type="wrong" title="收录进错题库">✗</button>
+      <button class="star-btn good-btn" data-cid="40" data-no="11" data-type="good" title="收录进好题库">★</button>
+    </span>
+    <button class="done-btn" data-cid="40" data-no="11" title="标记本题已做">已做</button>
+  </header>
+  <div class="q-stem">设 $g(x)=x^{2}$，$g[f(x)]=-x^{2}+2x+3$，且 $f(x)&gt;0$，则 $\int_{0}^{1}\dfrac{1}{f(x)}\,\mathrm{d}x=$ ______.</div>
+  <div class="divider" aria-hidden="true"></div>
+  <section class="analysis" data-open="true">
+    <button class="fold-btn" aria-expanded="true">【解析】<span class="fold-text">收起解析</span></button>
+    <div class="analysis-wrap"><div class="analysis-inner"><div class="analysis-body">由题意，$f^2(x)=-x^2+2x+3$，且 $f(x)&gt;0$，所以
+$$f(x)=\sqrt{-x^2+2x+3}=\sqrt{4-(x-1)^2},$$
+$$\int_{0}^{1}\frac{1}{f(x)}\,\mathrm{d}x=\int_{0}^{1}\frac{1}{\sqrt{4-(x-1)^2}}\,\mathrm{d}x\xlongequal{x-1=t}\int_{-1}^{0}\frac{1}{\sqrt{2^2-t^2}}\,\mathrm{d}t=\left.\arcsin\frac{t}{2}\right|_{-1}^{0}=\frac{\pi}{6}.$$</div><div class="answer-line"><span class="answer-label">最终答案</span><span class="answer-body">$\frac{\pi}{6}$</span></div></div></div>
+  </section>
+</article>
+<article class="question" id="q12" data-no="12">
+  <header class="q-head">
+    <span class="q-no">12</span>
+    <span class="q-kind">解答题</span>
+    <span class="star-group">
+      <button class="star-btn wrong-btn" data-cid="40" data-no="12" data-type="wrong" title="收录进错题库">✗</button>
+      <button class="star-btn good-btn" data-cid="40" data-no="12" data-type="good" title="收录进好题库">★</button>
+    </span>
+    <button class="done-btn" data-cid="40" data-no="12" title="标记本题已做">已做</button>
+  </header>
+  <div class="q-stem">求 $\int_{-1}^{1}x\ln(1+\mathrm{e}^{x})\,\mathrm{d}x$.</div>
+  <div class="divider" aria-hidden="true"></div>
+  <section class="analysis" data-open="true">
+    <button class="fold-btn" aria-expanded="true">【解析】<span class="fold-text">收起解析</span></button>
+    <div class="analysis-wrap"><div class="analysis-inner"><div class="analysis-body">$$\begin{aligned}\int_{-1}^{1}x\ln(1+\mathrm{e}^x)\,\mathrm{d}x&amp;=\int_{-1}^{0}x\ln(1+\mathrm{e}^x)\,\mathrm{d}x+\int_{0}^{1}x\ln(1+\mathrm{e}^x)\,\mathrm{d}x\\&amp;=\int_{1}^{0}(-x)\ln(1+\mathrm{e}^{-x})(-\mathrm{d}x)+\int_{0}^{1}x\ln(1+\mathrm{e}^x)\,\mathrm{d}x\\&amp;=-\int_{0}^{1}x\ln(1+\mathrm{e}^{-x})\,\mathrm{d}x+\int_{0}^{1}x\ln(1+\mathrm{e}^x)\,\mathrm{d}x\\&amp;=\int_{0}^{1}x\ln\frac{1+\mathrm{e}^x}{1+\mathrm{e}^{-x}}\,\mathrm{d}x=\int_{0}^{1}x\ln\mathrm{e}^x\,\mathrm{d}x=\int_{0}^{1}x^2\mathrm{d}x=\frac{1}{3}.\end{aligned}$$
+【注】原函数不易求的非奇非偶函数在对称区间上的积分，可采用此题方法处理.</div></div></div>
+  </section>
+</article>
+<article class="question" id="q13" data-no="13">
+  <header class="q-head">
+    <span class="q-no">13</span>
+    <span class="q-kind">解答题</span>
+    <span class="star-group">
+      <button class="star-btn wrong-btn" data-cid="40" data-no="13" data-type="wrong" title="收录进错题库">✗</button>
+      <button class="star-btn good-btn" data-cid="40" data-no="13" data-type="good" title="收录进好题库">★</button>
+    </span>
+    <button class="done-btn" data-cid="40" data-no="13" title="标记本题已做">已做</button>
+  </header>
+  <div class="q-stem">求 $\displaystyle\int_{0}^{1}\frac{\mathrm{d}x}{(x+1)(x^{2}+1)}$.</div>
+  <div class="divider" aria-hidden="true"></div>
+  <section class="analysis" data-open="true">
+    <button class="fold-btn" aria-expanded="true">【解析】<span class="fold-text">收起解析</span></button>
+    <div class="analysis-wrap"><div class="analysis-inner"><div class="analysis-body">注意到 $\frac{1}{(x+1)(x^2+1)}=\frac{1}{2(x+1)}-\frac{x-1}{2(x^2+1)}$，故
+$$\begin{aligned}\int_{0}^{1}\frac{\mathrm{d}x}{(x+1)(x^2+1)}&amp;=\frac{1}{2}\int_{0}^{1}\frac{\mathrm{d}x}{x+1}-\frac{1}{4}\int_{0}^{1}\frac{\mathrm{d}(x^2+1)}{x^2+1}+\frac{1}{2}\int_{0}^{1}\frac{\mathrm{d}x}{x^2+1}\\&amp;=\left.\frac{1}{2}\ln(x+1)\right|_{0}^{1}-\left.\frac{1}{4}\ln(x^2+1)\right|_{0}^{1}+\left.\frac{1}{2}\arctan x\right|_{0}^{1}\\&amp;=\frac{\pi}{8}+\frac{1}{4}\ln 2.\end{aligned}$$</div></div></div>
+  </section>
+</article>
+<article class="question" id="q14" data-no="14">
+  <header class="q-head">
+    <span class="q-no">14</span>
+    <span class="q-kind">解答题</span>
+    <span class="star-group">
+      <button class="star-btn wrong-btn" data-cid="40" data-no="14" data-type="wrong" title="收录进错题库">✗</button>
+      <button class="star-btn good-btn" data-cid="40" data-no="14" data-type="good" title="收录进好题库">★</button>
+    </span>
+    <button class="done-btn" data-cid="40" data-no="14" title="标记本题已做">已做</button>
+  </header>
+  <div class="q-stem">设 $F(x)&gt;0$ 为 $\mathbf{R}$ 上的连续可导函数，$F(0)=\sqrt{\pi}$，且 $F(x)F'(x)=\dfrac{\cos x}{2\sin^{2}x+\cos^{2}x}$，求 $F(x)$.</div>
+  <div class="divider" aria-hidden="true"></div>
+  <section class="analysis" data-open="true">
+    <button class="fold-btn" aria-expanded="true">【解析】<span class="fold-text">收起解析</span></button>
+    <div class="analysis-wrap"><div class="analysis-inner"><div class="analysis-body">分离变量得 $F(x)\mathrm{d}[F(x)]=\frac{\mathrm{d}(\sin x)}{1+\sin^2 x}$，故 $F^2(x)=2\arctan(\sin x)+C$. 将 $F(0)=\sqrt{\pi}$ 代入得 $C=\pi$，又 $F(x)&gt;0$，故 $F(x)=\sqrt{2\arctan(\sin x)+\pi}$.</div></div></div>
+  </section>
+</article>
+<article class="question" id="q15" data-no="15">
+  <header class="q-head">
+    <span class="q-no">15</span>
+    <span class="q-kind">解答题</span>
+    <span class="star-group">
+      <button class="star-btn wrong-btn" data-cid="40" data-no="15" data-type="wrong" title="收录进错题库">✗</button>
+      <button class="star-btn good-btn" data-cid="40" data-no="15" data-type="good" title="收录进好题库">★</button>
+    </span>
+    <button class="done-btn" data-cid="40" data-no="15" title="标记本题已做">已做</button>
+  </header>
+  <div class="q-stem">求 $\displaystyle\int_{0}^{1}\frac{\arcsin\sqrt{x}}{\sqrt{x(1-x)}}\,\mathrm{d}x$.</div>
+  <div class="divider" aria-hidden="true"></div>
+  <section class="analysis" data-open="true">
+    <button class="fold-btn" aria-expanded="true">【解析】<span class="fold-text">收起解析</span></button>
+    <div class="analysis-wrap"><div class="analysis-inner"><div class="analysis-body">$$\int_{0}^{1}\frac{\arcsin\sqrt{x}}{\sqrt{x(1-x)}}\,\mathrm{d}x=2\int_{0}^{1}\frac{\arcsin\sqrt{x}}{\sqrt{1-x}}\,\mathrm{d}(\sqrt{x})=2\int_{0}^{1}\arcsin\sqrt{x}\,\mathrm{d}(\arcsin\sqrt{x})=\frac{\pi^2}{4}.$$</div></div></div>
+  </section>
+</article>
+<article class="question" id="q16" data-no="16">
+  <header class="q-head">
+    <span class="q-no">16</span>
+    <span class="q-kind">解答题</span>
+    <span class="star-group">
+      <button class="star-btn wrong-btn" data-cid="40" data-no="16" data-type="wrong" title="收录进错题库">✗</button>
+      <button class="star-btn good-btn" data-cid="40" data-no="16" data-type="good" title="收录进好题库">★</button>
+    </span>
+    <button class="done-btn" data-cid="40" data-no="16" title="标记本题已做">已做</button>
+  </header>
+  <div class="q-stem">求 $\displaystyle\int_{0}^{\frac{\pi}{2}}\frac{\mathrm{d}x}{\sin^{2}x+3\cos^{2}x}$.</div>
+  <div class="divider" aria-hidden="true"></div>
+  <section class="analysis" data-open="true">
+    <button class="fold-btn" aria-expanded="true">【解析】<span class="fold-text">收起解析</span></button>
+    <div class="analysis-wrap"><div class="analysis-inner"><div class="analysis-body">$$\begin{aligned}\int_{0}^{\frac{\pi}{4}}\frac{\mathrm{d}x}{\sin^2 x+3\cos^2 x}&amp;=\int_{0}^{\frac{\pi}{4}}\frac{\mathrm{d}x}{\cos^2 x(3+\tan^2 x)}\xlongequal{t=\tan x}\int_{0}^{1}\frac{\mathrm{d}t}{3+t^2}\\&amp;=\left.\frac{1}{\sqrt{3}}\arctan\frac{t}{\sqrt{3}}\right|_{0}^{1}=\frac{\pi}{6\sqrt{3}}.\end{aligned}$$</div></div></div>
+  </section>
+</article>
+<article class="question" id="q17" data-no="17">
+  <header class="q-head">
+    <span class="q-no">17</span>
+    <span class="q-kind">解答题</span>
+    <span class="star-group">
+      <button class="star-btn wrong-btn" data-cid="40" data-no="17" data-type="wrong" title="收录进错题库">✗</button>
+      <button class="star-btn good-btn" data-cid="40" data-no="17" data-type="good" title="收录进好题库">★</button>
+    </span>
+    <button class="done-btn" data-cid="40" data-no="17" title="标记本题已做">已做</button>
+  </header>
+  <div class="q-stem">求 $\displaystyle\int_{1}^{3}\frac{\mathrm{d}x}{\sqrt{\left|2x-x^{2}\right|}}$.</div>
+  <div class="divider" aria-hidden="true"></div>
+  <section class="analysis" data-open="true">
+    <button class="fold-btn" aria-expanded="true">【解析】<span class="fold-text">收起解析</span></button>
+    <div class="analysis-wrap"><div class="analysis-inner"><div class="analysis-body">$x=2$ 为奇点，应将积分区间分为两部分，即
+$$\begin{aligned}\int_{1}^{3}\frac{\mathrm{d}x}{\sqrt{|2x-x^2|}}&amp;=\int_{1}^{2}\frac{\mathrm{d}x}{\sqrt{2x-x^2}}+\int_{2}^{3}\frac{\mathrm{d}x}{\sqrt{x^2-2x}}\\&amp;=\int_{1}^{2}\frac{\mathrm{d}x}{\sqrt{1-(x-1)^2}}+\int_{2}^{3}\frac{\mathrm{d}x}{\sqrt{(x-1)^2-1}}\\&amp;=\left.\arcsin(x-1)\right|_{1}^{2}+\left.\ln[x-1+\sqrt{(x-1)^2-1}]\right|_{2}^{3}\\&amp;=\frac{\pi}{2}+\ln(2+\sqrt{3}).\end{aligned}$$</div></div></div>
+  </section>
+</article>
+<article class="question" id="q18" data-no="18">
+  <header class="q-head">
+    <span class="q-no">18</span>
+    <span class="q-kind">填空题</span>
+    <span class="star-group">
+      <button class="star-btn wrong-btn" data-cid="40" data-no="18" data-type="wrong" title="收录进错题库">✗</button>
+      <button class="star-btn good-btn" data-cid="40" data-no="18" data-type="good" title="收录进好题库">★</button>
+    </span>
+    <button class="done-btn" data-cid="40" data-no="18" title="标记本题已做">已做</button>
+  </header>
+  <div class="q-stem">设 $n$ 为非负整数，则 $\int_{0}^{1}x^{2}\ln^{n}x\,\mathrm{d}x=$ ______.</div>
+  <div class="divider" aria-hidden="true"></div>
+  <section class="analysis" data-open="true">
+    <button class="fold-btn" aria-expanded="true">【解析】<span class="fold-text">收起解析</span></button>
+    <div class="analysis-wrap"><div class="analysis-inner"><div class="analysis-body">记
+$$\begin{aligned}a_n&amp;=\int_{0}^{1}x^2\ln^n x\,\mathrm{d}x=\int_{0}^{1}\ln^n x\,\mathrm{d}\left(\frac{1}{3}x^3\right)\\&amp;=\left.\frac{1}{3}x^3\ln^n x\right|_{0}^{1}-\int_{0}^{1}\frac{1}{3}x^3\cdot n\ln^{n-1}x\cdot\frac{1}{x}\,\mathrm{d}x\\&amp;=-\frac{n}{3}\int_{0}^{1}x^2\ln^{n-1}x\,\mathrm{d}x=-\frac{n}{3}a_{n-1},n=1,2,\cdots,
+\end{aligned}$$
+于是 $a_n=-\frac{n}{3}a_{n-1}=\left(-\frac{n}{3}\right)\left(-\frac{n-1}{3}\right)a_{n-2}=\cdots=\left(-\frac{n}{3}\right)\left(-\frac{n-1}{3}\right)\cdots\left(-\frac{1}{3}\right)a_0$，又 $a_0=\int_{0}^{1}x^2\mathrm{d}x=\frac{1}{3}$，故 $a_n=\frac{(-1)^n}{3^{n+1}}n!$.</div><div class="answer-line"><span class="answer-label">最终答案</span><span class="answer-body">$\frac{(-1)^n}{3^{n+1}}n!$</span></div></div></div>
+  </section>
+</article>
+<article class="question" id="q19" data-no="19">
+  <header class="q-head">
+    <span class="q-no">19</span>
+    <span class="q-kind">选择题</span>
+    <span class="star-group">
+      <button class="star-btn wrong-btn" data-cid="40" data-no="19" data-type="wrong" title="收录进错题库">✗</button>
+      <button class="star-btn good-btn" data-cid="40" data-no="19" data-type="good" title="收录进好题库">★</button>
+    </span>
+    <button class="done-btn" data-cid="40" data-no="19" title="标记本题已做">已做</button>
+  </header>
+  <div class="q-stem">设 $f(x)=\displaystyle\int_{0}^{1}\ln\sqrt{x^{2}+y^{2}}\,\mathrm{d}y$，$0\leqslant x\leqslant 1$，则 $f_{+}(0)=（\quad）$.<div class="options"><span class="opt"><b class="opt-key">(A)</b><span class="opt-val">$-\dfrac{\pi}{2}$</span></span><span class="opt"><b class="opt-key">(B)</b><span class="opt-val">$\dfrac{\pi}{2}$</span></span><span class="opt"><b class="opt-key">(C)</b><span class="opt-val">$-\pi$</span></span><span class="opt"><b class="opt-key">(D)</b><span class="opt-val">$\pi$</span></span></div></div>
+  <div class="divider" aria-hidden="true"></div>
+  <section class="analysis" data-open="true">
+    <button class="fold-btn" aria-expanded="true">【解析】<span class="fold-text">收起解析</span></button>
+    <div class="analysis-wrap"><div class="analysis-inner"><div class="analysis-body">当 $0&lt;x\leqslant 1$ 时，
+$$\begin{aligned}f(x)&amp;=\left.y\ln\sqrt{x^2+y^2}\,\right|_{y=0}^{y=1}-\int_{0}^{1}y\cdot\frac{1}{\sqrt{x^2+y^2}}\cdot\frac{2y}{2\sqrt{x^2+y^2}}\,\mathrm{d}y\\&amp;=\ln\sqrt{x^2+1}-\int_{0}^{1}\frac{y^2}{x^2+y^2}\,\mathrm{d}y\\&amp;=\ln\sqrt{x^2+1}-\int_{0}^{1}\frac{x^2+y^2-x^2}{x^2+y^2}\,\mathrm{d}y\\&amp;=\ln\sqrt{x^2+1}-1+\int_{0}^{1}\frac{x^2}{x^2+y^2}\,\mathrm{d}y\\&amp;=\ln\sqrt{x^2+1}-1+x\int_{0}^{1}\frac{1}{1+\left(\dfrac{y}{x}\right)^2}\,\mathrm{d}\left(\frac{y}{x}\right)\\&amp;=\ln\sqrt{x^2+1}-1+x\arctan\frac{1}{x},
+\end{aligned}$$
+又 $f(0)=\int_{0}^{1}\ln y\,\mathrm{d}y=-1$，故
+$$f_{+}'(0)=\lim_{x\to 0^+}\frac{f(x)-f(0)}{x-0}=\lim_{x\to 0^+}\frac{\ln\sqrt{x^2+1}-1+x\arctan\dfrac{1}{x}+1}{x}$$
+$$\begin{aligned}&amp;=\lim_{x\to 0^+}\frac{\ln\sqrt{x^2+1}}{x}+\lim_{x\to 0^+}\arctan\frac{1}{x}\\&amp;=\lim_{x\to 0^+}\frac{\sqrt{x^2+1}-1}{x}+\frac{\pi}{2}=0+\frac{\pi}{2}=\frac{\pi}{2}.\end{aligned}$$</div><div class="answer-line"><span class="answer-label">最终答案</span><span class="answer-body">(B)</span></div></div></div>
+  </section>
+</article>
+<article class="question" id="q20" data-no="20">
+  <header class="q-head">
+    <span class="q-no">20</span>
+    <span class="q-kind">解答题</span>
+    <span class="star-group">
+      <button class="star-btn wrong-btn" data-cid="40" data-no="20" data-type="wrong" title="收录进错题库">✗</button>
+      <button class="star-btn good-btn" data-cid="40" data-no="20" data-type="good" title="收录进好题库">★</button>
+    </span>
+    <button class="done-btn" data-cid="40" data-no="20" title="标记本题已做">已做</button>
+  </header>
+  <div class="q-stem">设 $|x|\leqslant 1$，求积分 $I(x)=\displaystyle\int_{-1}^{1}|t-x|\,\mathrm{e}^{t^{2}}\mathrm{d}t$ 的最大值.</div>
+  <div class="divider" aria-hidden="true"></div>
+  <section class="analysis" data-open="true">
+    <button class="fold-btn" aria-expanded="true">【解析】<span class="fold-text">收起解析</span></button>
+    <div class="analysis-wrap"><div class="analysis-inner"><div class="analysis-body">由题设知，积分变量 $t$ 与求导变量 $x$ 的取值在同一区间，不需要分情况讨论，故
+$$\begin{aligned}I(x)&amp;=\int_{-1}^{1}|t-x|\,\mathrm{e}^{2t}\,\mathrm{d}t\\&amp;=\int_{-1}^{x}(x-t)\mathrm{e}^{2t}\,\mathrm{d}t+\int_{x}^{1}(t-x)\mathrm{e}^{2t}\,\mathrm{d}t\\&amp;=x\int_{-1}^{x}\mathrm{e}^{2t}\,\mathrm{d}t-\int_{-1}^{x}t\mathrm{e}^{2t}\,\mathrm{d}t+\int_{x}^{1}t\mathrm{e}^{2t}\,\mathrm{d}t-x\int_{x}^{1}\mathrm{e}^{2t}\,\mathrm{d}t,
+\end{aligned}$$
+$$\begin{aligned}I'(x)&amp;=\int_{-1}^{x}\mathrm{e}^{2t}\,\mathrm{d}t+x\mathrm{e}^{2x}-x\mathrm{e}^{2x}-x\mathrm{e}^{2x}-\int_{x}^{1}\mathrm{e}^{2t}\,\mathrm{d}t+x\mathrm{e}^{2x}=\int_{-1}^{x}\mathrm{e}^{2t}\,\mathrm{d}t-\int_{x}^{1}\mathrm{e}^{2t}\,\mathrm{d}t\\&amp;=\mathrm{e}^{2x}-\frac{1}{2}(\mathrm{e}^2+\mathrm{e}^{-2})\xlongequal{\text{令}}0,
+\end{aligned}$$
+得 $x_0=\frac{1}{2}\ln\dfrac{\mathrm{e}^t+\mathrm{e}^{-t}}{2}$ 为唯一驻点，$I''(x)=2\mathrm{e}^{2x}&gt;0$，故 $x_0=\frac{1}{2}\ln\dfrac{\mathrm{e}^2+\mathrm{e}^{-2}}{2}$ 为 $I(x)$ 在 $[-1,1]$ 上的最小值点，最大值只能在端点 $x=-1$，$x=1$ 处取得. 又
+$$I(-1)=\frac{3}{4}\mathrm{e}^2+\frac{1}{4}\mathrm{e}^{-2},\,I(1)=\frac{1}{4}\mathrm{e}^2-\frac{5}{4}\mathrm{e}^{-2},$$
+所以 $[I(x)]_{\max}=I(-1)=\frac{3}{4}\mathrm{e}^2+\frac{1}{4}\mathrm{e}^{-2}$.</div></div></div>
+  </section>
+</article>
+<article class="question" id="q21" data-no="21">
+  <header class="q-head">
+    <span class="q-no">21</span>
+    <span class="q-kind">解答题</span>
+    <span class="star-group">
+      <button class="star-btn wrong-btn" data-cid="40" data-no="21" data-type="wrong" title="收录进错题库">✗</button>
+      <button class="star-btn good-btn" data-cid="40" data-no="21" data-type="good" title="收录进好题库">★</button>
+    </span>
+    <button class="done-btn" data-cid="40" data-no="21" title="标记本题已做">已做</button>
+  </header>
+  <div class="q-stem">设函数 $f(x)=\displaystyle\int_{0}^{1}|t^{2}-x^{2}|\,\mathrm{d}t\,(x&gt;0)$，求 $f'(x)$，并求 $f(x)$ 的最小值.</div>
+  <div class="divider" aria-hidden="true"></div>
+  <section class="analysis" data-open="true">
+    <button class="fold-btn" aria-expanded="true">【解析】<span class="fold-text">收起解析</span></button>
+    <div class="analysis-wrap"><div class="analysis-inner"><div class="analysis-body">由题设知，积分变量 $t$ 与求导变量 $x$ 的取值不在同一区间，需要分情况讨论.
+当 $0&lt;x\leqslant 1$ 时，$f(x)=\int_{0}^{x}|t^2-x^2|\,\mathrm{d}t+\int_{x}^{1}|t^2-x^2|\,\mathrm{d}t$
+$$=\int_{0}^{x}(x^2-t^2)\,\mathrm{d}t+\int_{x}^{1}(t^2-x^2)\,\mathrm{d}t=\frac{4}{3}x^3-x^2+\frac{1}{3};$$
+当 $x&gt;1$ 时，$f(x)=\int_{0}^{1}(x^2-t^2)\,\mathrm{d}t=x^2-\frac{1}{3}.$
+所以
+$$f(x)=\begin{cases}\dfrac{4}{3}x^3-x^2+\dfrac{1}{3}, &amp; 0&lt;x\leqslant 1,\\[2mm]x^2-\dfrac{1}{3}, &amp; x&gt;1.\end{cases}$$
+而
+$$f_{-}'(1)=\lim_{x\to 1^-}\frac{\dfrac{4}{3}x^3-x^2+\dfrac{1}{3}-\dfrac{2}{3}}{x-1}=2,\,f_{+}'(1)=\lim_{x\to 1^+}\dfrac{x^2-\dfrac{1}{3}-\dfrac{2}{3}}{x-1}=2,$$
+故
+$$f'(x)=\begin{cases}4x^2-2x, &amp; 0&lt;x\leqslant 1,\\[1mm]2x, &amp; x&gt;1.\end{cases}$$
+由 $f'(x)=0$ 得唯一驻点 $x=\frac{1}{2}$，又 $f'\left(\frac{1}{2}\right)&gt;0$，从而 $x=\frac{1}{2}$ 为 $f(x)$ 的极小值点，即为最小值点，最小值为 $f\left(\frac{1}{2}\right)=\frac{1}{4}$.</div></div></div>
+  </section>
+</article>
+<article class="question" id="q22" data-no="22">
+  <header class="q-head">
+    <span class="q-no">22</span>
+    <span class="q-kind">解答题</span>
+    <span class="star-group">
+      <button class="star-btn wrong-btn" data-cid="40" data-no="22" data-type="wrong" title="收录进错题库">✗</button>
+      <button class="star-btn good-btn" data-cid="40" data-no="22" data-type="good" title="收录进好题库">★</button>
+    </span>
+    <button class="done-btn" data-cid="40" data-no="22" title="标记本题已做">已做</button>
+  </header>
+  <div class="q-stem">设 $f(x)=x$，$g(x)=\begin{cases}\cos x, &amp; x\leqslant\pi,\\ 0, &amp; x&gt;\pi,\end{cases}$ 求 $F(x)=\displaystyle\int_{0}^{x}f(t)g(x-t)\,\mathrm{d}t\;(x\geqslant 0)$.</div>
+  <div class="divider" aria-hidden="true"></div>
+  <section class="analysis" data-open="true">
+    <button class="fold-btn" aria-expanded="true">【解析】<span class="fold-text">收起解析</span></button>
+    <div class="analysis-wrap"><div class="analysis-inner"><div class="analysis-body">$$F(x)=\int_{0}^{x}f(t)g(x-t)\mathrm{d}t \xrightarrow{x-t=u} \int_{0}^{x}f(x-u)g(u)\mathrm{d}u=x\int_{0}^{x}g(u)\mathrm{d}u-\int_{0}^{x}ug(u)\mathrm{d}u.$$当 $0\leqslant x\leqslant \pi$ 时，$$F(x)=x\int_{0}^{x}\cos u\,\mathrm{d}u-\int_{0}^{x}u\cos u\,\mathrm{d}u=x\sin x-\int_{0}^{x}u\,\mathrm{d}(\sin u)=1-\cos x.$$当 $x&gt;\pi$ 时，$$F(x)=x\Big[\int_{0}^{\pi}g(u)\mathrm{d}u+\int_{\pi}^{x}g(u)\mathrm{d}u\Big]-\Big[\int_{0}^{\pi}ug(u)\mathrm{d}u+\int_{\pi}^{x}ug(u)\mathrm{d}u\Big]=x\Big(\int_{0}^{\pi}\cos u\,\mathrm{d}u+\int_{\pi}^{x}0\,\mathrm{d}u\Big)-\Big(\int_{0}^{\pi}u\cos u\,\mathrm{d}u+\int_{\pi}^{x}0\,\mathrm{d}u\Big)=2.$$于是，$$F(x)=\begin{cases}1-\cos x, &amp; 0\leqslant x\leqslant \pi,\\2, &amp; x&gt;\pi.\end{cases}$$</div></div></div>
+  </section>
+</article>
+<article class="question" id="q23" data-no="23">
+  <header class="q-head">
+    <span class="q-no">23</span>
+    <span class="q-kind">填空题</span>
+    <span class="star-group">
+      <button class="star-btn wrong-btn" data-cid="40" data-no="23" data-type="wrong" title="收录进错题库">✗</button>
+      <button class="star-btn good-btn" data-cid="40" data-no="23" data-type="good" title="收录进好题库">★</button>
+    </span>
+    <button class="done-btn" data-cid="40" data-no="23" title="标记本题已做">已做</button>
+  </header>
+  <div class="q-stem">设 $y=f(x)=x\displaystyle\int_{0}^{2}\mathrm{e}^{-(xt)^{2}}\mathrm{d}t+x^{2}$，其在 $x=0$ 的某邻域内与 $x=g(y)$ 互为反函数，则 $g''(0)=$ ______.</div>
+  <div class="divider" aria-hidden="true"></div>
+  <section class="analysis" data-open="true">
+    <button class="fold-btn" aria-expanded="true">【解析】<span class="fold-text">收起解析</span></button>
+    <div class="analysis-wrap"><div class="analysis-inner"><div class="analysis-body">由 $$x\int_{0}^{2}\mathrm{e}^{-(xt)^{2}}\mathrm{d}t \xrightarrow{\text{令 } xt=u} \int_{0}^{2x}\mathrm{e}^{-u^{2}}\mathrm{d}u,$$得 $$f(x)=\int_{0}^{2x}\mathrm{e}^{-u^{2}}\mathrm{d}u+x^{2},$$于是 $f'(x)=2\mathrm{e}^{-4x^{2}}+2x$，$f''(x)=-16x\mathrm{e}^{-4x^{2}}+2$，$f'(0)=2$，$f''(0)=2$，且 $f(0)=0$，故 $$g''(0)=\frac{-f''(0)}{[f'(0)]^{3}}=-\frac{1}{4}.$$</div><div class="answer-line"><span class="answer-label">最终答案</span><span class="answer-body">$-\dfrac{1}{4}$</span></div></div></div>
+  </section>
+</article>
+<article class="question" id="q24" data-no="24">
+  <header class="q-head">
+    <span class="q-no">24</span>
+    <span class="q-kind">解答题</span>
+    <span class="star-group">
+      <button class="star-btn wrong-btn" data-cid="40" data-no="24" data-type="wrong" title="收录进错题库">✗</button>
+      <button class="star-btn good-btn" data-cid="40" data-no="24" data-type="good" title="收录进好题库">★</button>
+    </span>
+    <button class="done-btn" data-cid="40" data-no="24" title="标记本题已做">已做</button>
+  </header>
+  <div class="q-stem">$F(x)=\displaystyle\int_{0}^{\frac{\pi}{2}}|\sin x-\sin t|\,\mathrm{d}t\;(x\geqslant 0)$ 在 $x\to 0^{+}$ 处的 2 次泰勒多项式为 $a+bx+cx^{2}$，求 $a$，$b$，$c$ 的值.</div>
+  <div class="divider" aria-hidden="true"></div>
+  <section class="analysis" data-open="true">
+    <button class="fold-btn" aria-expanded="true">【解析】<span class="fold-text">收起解析</span></button>
+    <div class="analysis-wrap"><div class="analysis-inner"><div class="analysis-body">当 $x\to 0^{+}$ 时，$$F(x)=\int_{0}^{x}(\sin x-\sin t)\mathrm{d}t+\int_{x}^{\frac{\pi}{2}}(\sin t-\sin x)\mathrm{d}t=x\sin x+\cos x-1+\cos x-\sin x\cdot\Big(\frac{\pi}{2}-x\Big)=\Big(2x-\frac{\pi}{2}\Big)\sin x+2\cos x-1.$$方法一 直接展开. $\sin x=x+o(x^{2})$，$\cos x=1-\dfrac{1}{2}x^{2}+o(x^{2})$，则 $$F(x)=\Big(2x-\frac{\pi}{2}\Big)[x+o(x^{2})]+2\Big[1-\frac{1}{2}x^{2}+o(x^{2})\Big]-1=1-\frac{\pi}{2}x+x^{2}+o(x^{2}).$$因此 $a=1$，$b=-\dfrac{\pi}{2}$，$c=1$.方法二 由 $F'(x)=2\sin x+\Big(2x-\dfrac{\pi}{2}\Big)\cos x-2\sin x=\Big(2x-\dfrac{\pi}{2}\Big)\cos x$，$F''(x)=2\cos x-\Big(2x-\dfrac{\pi}{2}\Big)\sin x$，故 $F(0)=1$，$F'_{+}(0)=-\dfrac{\pi}{2}$，$F''_{+}(0)=2$，$$F(x)=F(0)+F'_{+}(0)x+\frac{F''_{+}(0)}{2!}x^{2}+\cdots=1-\frac{\pi}{2}x+x^{2}+\cdots,$$即 $a=1$，$b=-\dfrac{\pi}{2}$，$c=1$.</div></div></div>
+  </section>
+</article>
+<article class="question" id="q25" data-no="25">
+  <header class="q-head">
+    <span class="q-no">25</span>
+    <span class="q-kind">解答题</span>
+    <span class="star-group">
+      <button class="star-btn wrong-btn" data-cid="40" data-no="25" data-type="wrong" title="收录进错题库">✗</button>
+      <button class="star-btn good-btn" data-cid="40" data-no="25" data-type="good" title="收录进好题库">★</button>
+    </span>
+    <button class="done-btn" data-cid="40" data-no="25" title="标记本题已做">已做</button>
+  </header>
+  <div class="q-stem">求定积分 $\displaystyle\int_{1}^{2}\frac{\mathrm{d}x}{x\sqrt{3x^{2}-2x-1}}$.</div>
+  <div class="divider" aria-hidden="true"></div>
+  <section class="analysis" data-open="true">
+    <button class="fold-btn" aria-expanded="true">【解析】<span class="fold-text">收起解析</span></button>
+    <div class="analysis-wrap"><div class="analysis-inner"><div class="analysis-body">当 $x\in(1,2)$ 时，$$x\sqrt{3x^{2}-2x-1}=x\sqrt{(3x+1)(x-1)}=x(x-1)\sqrt{\frac{3x+1}{x-1}},$$令 $t=\sqrt{\dfrac{3x+1}{x-1}}$，有 $\dfrac{3x+1}{x-1}=t^{2}$，解得 $x=\dfrac{t^{2}+1}{t^{2}-3}=1+\dfrac{4}{t^{2}-3}$，则 $\mathrm{d}x=-\dfrac{8t}{(t^{2}-3)^{2}}\mathrm{d}t$.于是 $$\int_{1}^{2}\frac{\mathrm{d}x}{x\sqrt{3x^{2}-2x-1}}=\int_{1}^{2}\frac{1}{x(x-1)\sqrt{\dfrac{3x+1}{x-1}}}\,\mathrm{d}x=\int_{\sqrt{7}}^{+\infty}\frac{1}{\dfrac{t^{2}+1}{t^{2}-3}\cdot\dfrac{4}{t^{2}-3}\cdot t}\cdot\Big(-\frac{8t}{(t^{2}-3)^{2}}\Big)\mathrm{d}t=\int_{\sqrt{7}}^{+\infty}\frac{2}{1+t^{2}}\,\mathrm{d}t=2\arctan t\Big|_{\sqrt{7}}^{+\infty}=\pi-2\arctan\sqrt{7}.$$</div></div></div>
+  </section>
+</article>
+<article class="question" id="q26" data-no="26">
+  <header class="q-head">
+    <span class="q-no">26</span>
+    <span class="q-kind">选择题</span>
+    <span class="star-group">
+      <button class="star-btn wrong-btn" data-cid="40" data-no="26" data-type="wrong" title="收录进错题库">✗</button>
+      <button class="star-btn good-btn" data-cid="40" data-no="26" data-type="good" title="收录进好题库">★</button>
+    </span>
+    <button class="done-btn" data-cid="40" data-no="26" title="标记本题已做">已做</button>
+  </header>
+  <div class="q-stem">反常积分 $\displaystyle\int_{-\frac{\pi}{2}}^{+\infty}\mathrm{e}^{-x}\cos x\,\mathrm{d}x（\quad）$.<div class="options"><span class="opt"><b class="opt-key">(A)</b><span class="opt-val">取值为正</span></span><span class="opt"><b class="opt-key">(B)</b><span class="opt-val">取值为负</span></span><span class="opt"><b class="opt-key">(C)</b><span class="opt-val">取值为 0</span></span><span class="opt"><b class="opt-key">(D)</b><span class="opt-val">发散</span></span></div></div>
+  <div class="divider" aria-hidden="true"></div>
+  <section class="analysis" data-open="true">
+    <button class="fold-btn" aria-expanded="true">【解析】<span class="fold-text">收起解析</span></button>
+    <div class="analysis-wrap"><div class="analysis-inner"><div class="analysis-body">可利用分部积分法直接计算积分，因为 $\lim\limits_{x\to+\infty}\mathrm{e}^{-x}\sin x=\lim\limits_{x\to+\infty}\mathrm{e}^{-x}\cos x=0$，有 $$I=\int_{-\frac{\pi}{2}}^{+\infty}\mathrm{e}^{-x}\cos x\,\mathrm{d}x=\int_{-\frac{\pi}{2}}^{+\infty}\mathrm{e}^{-x}\mathrm{d}(\sin x)=\mathrm{e}^{-x}\sin x\Big|_{-\frac{\pi}{2}}^{+\infty}+\int_{-\frac{\pi}{2}}^{+\infty}\sin x\cdot\mathrm{e}^{-x}\,\mathrm{d}x=0-\mathrm{e}^{\frac{\pi}{2}}\cdot(-1)-\int_{-\frac{\pi}{2}}^{+\infty}\mathrm{e}^{-x}\mathrm{d}(\cos x)=\mathrm{e}^{\frac{\pi}{2}}-\mathrm{e}^{-x}\cos x\Big|_{-\frac{\pi}{2}}^{+\infty}-\int_{-\frac{\pi}{2}}^{+\infty}\cos x\cdot\mathrm{e}^{-x}\,\mathrm{d}x=\mathrm{e}^{\frac{\pi}{2}}-I,$$得 $I=\dfrac{1}{2}\mathrm{e}^{\frac{\pi}{2}}&gt;0$，故选(A).</div><div class="answer-line"><span class="answer-label">最终答案</span><span class="answer-body">(A)</span></div></div></div>
+  </section>
+</article>
+<article class="question" id="q27" data-no="27">
+  <header class="q-head">
+    <span class="q-no">27</span>
+    <span class="q-kind">选择题</span>
+    <span class="star-group">
+      <button class="star-btn wrong-btn" data-cid="40" data-no="27" data-type="wrong" title="收录进错题库">✗</button>
+      <button class="star-btn good-btn" data-cid="40" data-no="27" data-type="good" title="收录进好题库">★</button>
+    </span>
+    <button class="done-btn" data-cid="40" data-no="27" title="标记本题已做">已做</button>
+  </header>
+  <div class="q-stem">设 $f(x)=\begin{cases}x, &amp; 0\leqslant x\leqslant 1,\\ 0, &amp; \text{其他},\end{cases}$ $g(x)=\begin{cases}1, &amp; 0\leqslant x\leqslant 1,\\ 0, &amp; \text{其他},\end{cases}$ 则 $\displaystyle\int_{-\infty}^{+\infty}f(t-x)g(t)\,\mathrm{d}t=（\quad）$.<div class="options"><span class="opt"><b class="opt-key">(A)</b><span class="opt-val">$\begin{cases}\dfrac{(x-1)^{2}}{2}, &amp; -1\leqslant x\leqslant 0,\\ \dfrac{x^{2}-1}{2}, &amp; 0&lt;x\leqslant 1,\\ 0, &amp; |x|&gt;1\end{cases}$</span></span><span class="opt"><b class="opt-key">(B)</b><span class="opt-val">$\begin{cases}\dfrac{(1-x)^{2}}{2}, &amp; -1\leqslant x\leqslant 0,\\ \dfrac{1-x^{2}}{2}, &amp; 0&lt;x\leqslant 1,\\ 0, &amp; |x|&gt;1\end{cases}$</span></span><span class="opt"><b class="opt-key">(C)</b><span class="opt-val">$\begin{cases}\dfrac{x^{2}-1}{2}, &amp; -1\leqslant x\leqslant 0,\\ \dfrac{(x-1)^{2}}{2}, &amp; 0&lt;x\leqslant 1,\\ 0, &amp; |x|&gt;1\end{cases}$</span></span><span class="opt"><b class="opt-key">(D)</b><span class="opt-val">$\begin{cases}\dfrac{1-x^{2}}{2}, &amp; -1\leqslant x\leqslant 0,\\ \dfrac{(1-x)^{2}}{2}, &amp; 0&lt;x\leqslant 1,\\ 0, &amp; |x|&gt;1\end{cases}$</span></span></div></div>
+  <div class="divider" aria-hidden="true"></div>
+  <section class="analysis" data-open="true">
+    <button class="fold-btn" aria-expanded="true">【解析】<span class="fold-text">收起解析</span></button>
+    <div class="analysis-wrap"><div class="analysis-inner"><div class="analysis-body">$I=\int_{-\infty}^{+\infty}f(t-x)g(t)\mathrm{d}t=\int_{0}^{1}f(t-x)\mathrm{d}t \xrightarrow{t-x=u} \int_{-x}^{1-x}f(u)\mathrm{d}u.$当 $-x&gt;1$，即 $x&lt;-1$ 时，$I=0$；当 $-x+1&lt;0$，即 $x&gt;1$ 时，$I=0$；当 $0\leqslant -x\leqslant 1$，即 $-1\leqslant x\leqslant 0$ 时，$I=\int_{-x}^{1}u\,\mathrm{d}u=\dfrac{1-x^{2}}{2}$；当 $0\leqslant -x+1&lt;1$，即 $0&lt;x\leqslant 1$ 时，$I=\int_{0}^{-x+1}u\,\mathrm{d}u=\dfrac{(1-x)^{2}}{2}$.故 $$\int_{-\infty}^{+\infty}f(t-x)g(t)\mathrm{d}t=\begin{cases}\dfrac{1-x^{2}}{2}, &amp; -1\leqslant x\leqslant 0,\\[2mm]\dfrac{(1-x)^{2}}{2}, &amp; 0&lt;x\leqslant 1,\\[2mm]0, &amp; |x|&gt;1.\end{cases}$$</div><div class="answer-line"><span class="answer-label">最终答案</span><span class="answer-body">(D)</span></div></div></div>
+  </section>
+</article>
+<article class="question" id="q28" data-no="28">
+  <header class="q-head">
+    <span class="q-no">28</span>
+    <span class="q-kind">填空题</span>
+    <span class="star-group">
+      <button class="star-btn wrong-btn" data-cid="40" data-no="28" data-type="wrong" title="收录进错题库">✗</button>
+      <button class="star-btn good-btn" data-cid="40" data-no="28" data-type="good" title="收录进好题库">★</button>
+    </span>
+    <button class="done-btn" data-cid="40" data-no="28" title="标记本题已做">已做</button>
+  </header>
+  <div class="q-stem">$\displaystyle\int_{0}^{+\infty}\frac{x\ln x}{1+x^{4}}\,\mathrm{d}x=$ ______.</div>
+  <div class="divider" aria-hidden="true"></div>
+  <section class="analysis" data-open="true">
+    <button class="fold-btn" aria-expanded="true">【解析】<span class="fold-text">收起解析</span></button>
+    <div class="analysis-wrap"><div class="analysis-inner"><div class="analysis-body">$$\int_{0}^{+\infty}\frac{x\ln x}{1+x^{4}}\,\mathrm{d}x=\int_{0}^{1}\frac{x\ln x}{1+x^{4}}\,\mathrm{d}x+\int_{1}^{+\infty}\frac{x\ln x}{1+x^{4}}\,\mathrm{d}x\xlongequal{\text{记}}I_{1}+I_{2},$$其中 $I_{1},I_{2}$ 收敛.而 $$I_{1}\xlongequal{x=\frac{1}{t}}\int_{+\infty}^{1}\frac{\dfrac{1}{t}(-\ln t)}{1+\dfrac{1}{t^{4}}}\cdot\Big(-\frac{1}{t^{2}}\Big)\mathrm{d}t=-\int_{1}^{+\infty}\frac{t\ln t}{1+t^{4}}\,\mathrm{d}t=-I_{2},$$故原式 $=I_{1}+I_{2}=0$.</div><div class="answer-line"><span class="answer-label">最终答案</span><span class="answer-body">0</span></div></div></div>
+  </section>
+</article>
+    <div class="chapter-footer">
+      <a class="chapter-link" href="chapter-39.html">上一章：第8章 一元函数积分学的概念与性质</a>
+      <a class="chapter-link" href="chapter-41.html">下一章：第10章 一元函数积分学的应用(一)——几何应用</a>
+    </div>
+    <button id="to-top" title="回到顶部">↑</button>
+  </main>
+</div>
+<script>window.CHAPTER_META = {"cid": 40, "total": 28, "lazy": false};</script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script defer src="../assets/script.js?v6"></script>
+</body>
+</html>

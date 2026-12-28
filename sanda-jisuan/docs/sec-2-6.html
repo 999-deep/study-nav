@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>§2.6 分段函数求导 · 考研数学三大计算 · 自学站</title>
+<link rel="stylesheet" href="assets/katex/katex.min.css">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="data:,">
+</head>
+<body>
+<header class="top"><div class="wrap"><h1>考研数学三大计算 · 自学站</h1><p>杨超《考研数学三大计算》题目 / 过程解析 / 答案 三段式自学</p></div></header>
+<nav class="crumbs wrap"><a href="index.html">← 目录</a></nav>
+<div class="wrap">
+<h2 class="ch">第2章 · 求导数 §2.6 分段函数求导</h2>
+<p class="meta">共 14 题 · 先自做，再展开解析与答案 · 勾选"完成"记录进度</p>
+<div class="btns"><button id="btn-expand">全部展开</button><button id="btn-collapse">全部收起</button></div>
+<div class="part-h" data-sec="2.6" data-total="7"><h3>基础篇</h3><span class="cnt done-label"></span><div class="bar"><i style="width:0%"></i></div><span class="cnt">共 7 题</span></div><article class="problem" id="q0" data-id="2.6-基础-1" data-sec="2.6">
+<div class="p-head">
+<span class="p-no">基础篇 第 1 题</span>
+<div class="stem">讨论 $y=\mathrm{e}^{|x|}$ 在 $x=0$ 的可导性.</div>
+<label class="done-wrap"><input type="checkbox" class="done-cb">完成</label>
+</div>
+
+<details><summary>查看过程解析</summary><div class="sol">$y=\mathrm{e}^{|x|}=\begin{cases}\mathrm{e}^{x}, &amp; x\geqslant 0,\\ \mathrm{e}^{-x}, &amp; x&lt;0,\end{cases}$ 则 $y=f(x)$ 在 $x=0$ 处: $f'_{+}(0)=\lim\limits_{x\to 0^{+}}\dfrac{f(x)-f(0)}{x-0}=\lim\limits_{x\to 0^{+}}\dfrac{\mathrm{e}^{x}-1}{x}=1$, $f'_{-}(0)=\lim\limits_{x\to 0^{-}}\dfrac{f(x)-f(0)}{x-0}=\lim\limits_{x\to 0^{-}}\dfrac{\mathrm{e}^{-x}-1}{x}=-1$, 故 $y=\mathrm{e}^{|x|}$ 在 $x=0$ 处不可导.</div></details>
+<details><summary>查看答案</summary><div class="sol">$y=\mathrm{e}^{|x|}$ 在 $x=0$ 处不可导（$f'_{+}(0)=1\neq f'_{-}(0)=-1$）.</div></details>
+</article><article class="problem" id="q1" data-id="2.6-基础-2" data-sec="2.6">
+<div class="p-head">
+<span class="p-no">基础篇 第 2 题</span>
+<div class="stem">求函数 $$f(x)=\begin{cases}\ln(1+x), &amp; x\geqslant 0,\\ x, &amp; x&lt;0\end{cases}$$ 的导数.</div>
+<label class="done-wrap"><input type="checkbox" class="done-cb">完成</label>
+</div>
+
+<details><summary>查看过程解析</summary><div class="sol">当 $x&gt;0$ 时, $f'(x)=\dfrac{1}{1+x}$; 当 $x&lt;0$ 时, $f'(x)=1$; 当 $x=0$ 时, $f'_{+}(0)=\lim\limits_{x\to 0^{+}}\dfrac{f(x)-f(0)}{x-0}=\lim\limits_{x\to 0^{+}}\dfrac{\ln(1+x)-0}{x}=1$, $f'_{-}(0)=\lim\limits_{x\to 0^{-}}\dfrac{f(x)-f(0)}{x-0}=\lim\limits_{x\to 0^{-}}\dfrac{x-0}{x}=1$. 故 $f'(x)=\begin{cases}\dfrac{1}{1+x}, &amp; x&gt;0,\\ 1, &amp; x=0,\\ 1, &amp; x&lt;0,\end{cases}$ 即 $f'(x)=\begin{cases}\dfrac{1}{1+x}, &amp; x&gt;0,\\ 1, &amp; x\leqslant 0.\end{cases}$</div></details>
+<details><summary>查看答案</summary><div class="sol">$f'(x)=\begin{cases}\dfrac{1}{1+x}, &amp; x&gt;0,\\ 1, &amp; x\leqslant 0.\end{cases}$</div></details>
+</article><article class="problem" id="q2" data-id="2.6-基础-3" data-sec="2.6">
+<div class="p-head">
+<span class="p-no">基础篇 第 3 题</span>
+<div class="stem">设 $$f(x)=\begin{cases}x^{2}\sin\dfrac{1}{x}, &amp; x\neq 0,\\ 0, &amp; x=0,\end{cases}$$ 讨论 $f(x)$ 在 $x=0$ 处的连续性与可导性.</div>
+<label class="done-wrap"><input type="checkbox" class="done-cb">完成</label>
+</div>
+
+<details><summary>查看过程解析</summary><div class="sol">连续性: $\lim\limits_{x\to 0}f(x)=\lim\limits_{x\to 0}x^{2}\sin\dfrac{1}{x}=0=f(0)$, 则 $f(x)$ 在 $x=0$ 处连续. 可导性: $f'(0)=\lim\limits_{x\to 0}\dfrac{f(x)-f(0)}{x-0}=\lim\limits_{x\to 0}\dfrac{x^{2}\sin\dfrac{1}{x}-0}{x}=0$, 故 $f(x)$ 在 $x=0$ 处连续且可导.</div></details>
+<details><summary>查看答案</summary><div class="sol">$f(x)$ 在 $x=0$ 处连续且可导（$f'(0)=0$）.</div></details>
+</article><article class="problem" id="q3" data-id="2.6-基础-4" data-sec="2.6">
+<div class="p-head">
+<span class="p-no">基础篇 第 4 题</span>
+<div class="stem">设 $f(x)=x|x(x-2)|$, 求 $f'(x)$.</div>
+<label class="done-wrap"><input type="checkbox" class="done-cb">完成</label>
+</div>
+<div class="flag"><b>转录备注</b>：不一致:答案册"综上所述"后印为 f(x)，系原书漏印导数记号（该处为求导结果），转录按 f'(x) 转写</div>
+<details><summary>查看过程解析</summary><div class="sol">由 $f(x)=x|x(x-2)|$ 知, $f(x)$ 在 $x=2$ 不可导. $$f(x)=\begin{cases}x^{2}(x-2), &amp; x&lt;0,\\ x^{2}(2-x), &amp; 0\leqslant x&lt;2,\\ x^{2}(x-2), &amp; x\geqslant 2.\end{cases}$$ 则当 $x&lt;0$ 时, $f'(x)=3x^{2}-4x$; 当 $0&lt;x&lt;2$ 时, $f'(x)=4x-3x^{2}$; 当 $x&gt;2$ 时, $f'(x)=3x^{2}-4x$. 而当 $x=0$ 时, $f'_{+}(0)=\lim\limits_{x\to 0^{+}}\dfrac{x^{2}(2-x)}{x}=0$, $f'_{-}(0)=\lim\limits_{x\to 0^{-}}\dfrac{x^{2}(x-2)}{x}=0$, 故 $f'(0)=0$. 综上所述, $f'(x)=\begin{cases}3x^{2}-4x, &amp; x&lt;0,\\ 4x-3x^{2}, &amp; 0\leqslant x&lt;2,\\ 3x^{2}-4x, &amp; x&gt;2.\end{cases}$</div></details>
+<details><summary>查看答案</summary><div class="sol">$f'(x)=\begin{cases}3x^{2}-4x, &amp; x&lt;0,\\ 4x-3x^{2}, &amp; 0\leqslant x&lt;2,\\ 3x^{2}-4x, &amp; x&gt;2.\end{cases}$（$f(x)$ 在 $x=2$ 处不可导）</div></details>
+</article><article class="problem" id="q4" data-id="2.6-基础-5" data-sec="2.6">
+<div class="p-head">
+<span class="p-no">基础篇 第 5 题</span>
+<div class="stem">设 $$f(x)=\begin{cases}1+\ln(1-4x), &amp; x\leqslant 0,\\ a+b\mathrm{e}^{x}, &amp; x&gt;0,\end{cases}$$ 试确定 $a,b$ 的值, 使 $f(x)$ 在 $x=0$ 处可导, 并求 $f'(0)$.</div>
+<label class="done-wrap"><input type="checkbox" class="done-cb">完成</label>
+</div>
+
+<details><summary>查看过程解析</summary><div class="sol">$f(x)$ 在 $x=0$ 连续: $\lim\limits_{x\to 0^{+}}(a+b\mathrm{e}^{x})=a+b=1$. $f(x)$ 在 $x=0$ 可导: $f'_{+}(0)=\lim\limits_{x\to 0^{+}}\dfrac{a+b\mathrm{e}^{x}-1}{x}$, $f'_{-}(0)=\lim\limits_{x\to 0^{-}}\dfrac{1+\ln(1-4x)-1}{x}=-4$. 则 $\lim\limits_{x\to 0^{+}}\dfrac{a+b\mathrm{e}^{x}-1}{x}=\lim\limits_{x\to 0^{+}}\dfrac{b(\mathrm{e}^{x}-1)+a+b-1}{x}=\lim\limits_{x\to 0^{+}}\dfrac{b(\mathrm{e}^{x}-1)}{x}\ (a+b=1)=b=-4$, 故 $a=5$, $b=-4$, $f'(0)=-4$.</div></details>
+<details><summary>查看答案</summary><div class="sol">$a=5$, $b=-4$, $f'(0)=-4$.</div></details>
+</article><article class="problem" id="q5" data-id="2.6-基础-6" data-sec="2.6">
+<div class="p-head">
+<span class="p-no">基础篇 第 6 题</span>
+<div class="stem">设 $f(x)$ 的二阶导数连续, 且 $f(0)=0$, 定义 $$g(x)=\begin{cases}\dfrac{f(x)}{x}, &amp; x\neq 0,\\ f'(0), &amp; x=0,\end{cases}$$ 求 $g'(x)$ 并研究 $g'(x)$ 的连续性.</div>
+<label class="done-wrap"><input type="checkbox" class="done-cb">完成</label>
+</div>
+
+<details><summary>查看过程解析</summary><div class="sol">① 当 $x\neq 0$ 时, $g'(x)=\dfrac{xf'(x)-f(x)}{x^{2}}$, 则 $g'(x)$ 在 $(-\infty,0)\cup(0,+\infty)$ 均连续. ② 当 $x=0$ 时, $g'(0)=\lim\limits_{x\to 0}\dfrac{g(x)-g(0)}{x-0}=\lim\limits_{x\to 0}\dfrac{\dfrac{f(x)}{x}-f'(0)}{x}=\lim\limits_{x\to 0}\dfrac{f(x)-xf'(0)}{x^{2}}\overset{L'}{=}\lim\limits_{x\to 0}\dfrac{f'(x)-f'(0)}{2x}=\dfrac{f''(0)}{2}$. 又 $\lim\limits_{x\to 0}g'(x)=\lim\limits_{x\to 0}\dfrac{xf'(x)-f(x)}{x^{2}}\overset{L'}{=}\lim\limits_{x\to 0}\dfrac{xf''(x)}{2x}=\dfrac{f''(0)}{2}=g'(0)$, 故 $g'(x)$ 在 $(-\infty,+\infty)$ 内连续.</div></details>
+<details><summary>查看答案</summary><div class="sol">$g'(x)=\begin{cases}\dfrac{xf'(x)-f(x)}{x^{2}}, &amp; x\neq 0,\\ \dfrac{f''(0)}{2}, &amp; x=0,\end{cases}$ 且 $g'(x)$ 在 $(-\infty,+\infty)$ 内连续.</div></details>
+</article><article class="problem" id="q6" data-id="2.6-基础-7" data-sec="2.6">
+<div class="p-head">
+<span class="p-no">基础篇 第 7 题</span>
+<div class="stem">设 $f(x)=|\sin x|^{3}$ ($-1&lt;x&lt;1$), 求 $f''(x)$.</div>
+<label class="done-wrap"><input type="checkbox" class="done-cb">完成</label>
+</div>
+
+<details><summary>查看过程解析</summary><div class="sol">$$f(x)=\begin{cases}\sin^{3}x, &amp; 0&lt;x&lt;1,\\ 0, &amp; x=0,\\ -\sin^{3}x, &amp; -1&lt;x&lt;0.\end{cases}$$ 由 $f'_{+}(0)=\lim\limits_{x\to 0^{+}}\dfrac{f(x)-f(0)}{x}=\lim\limits_{x\to 0^{+}}\dfrac{\sin^{3}x}{x}=0$, $f'_{-}(0)=\lim\limits_{x\to 0^{-}}\dfrac{f(x)-f(0)}{x}=\lim\limits_{x\to 0^{-}}\dfrac{-\sin^{3}x}{x}=0$, 得 $f'(0)=0$, 所以 $$f'(x)=\begin{cases}3\sin^{2}x\cos x, &amp; 0&lt;x&lt;1,\\ 0, &amp; x=0,\\ -3\sin^{2}x\cos x, &amp; -1&lt;x&lt;0.\end{cases}$$ 又 $f''_{+}(0)=\lim\limits_{x\to 0^{+}}\dfrac{f'(x)-f'(0)}{x}=\lim\limits_{x\to 0^{+}}\dfrac{3\sin^{2}x\cos x}{x}=0$, $f''_{-}(0)=\lim\limits_{x\to 0^{-}}\dfrac{f'(x)-f'(0)}{x}=\lim\limits_{x\to 0^{-}}\dfrac{-3\sin^{2}x\cos x}{x}=0$, 故 $$f''(x)=\begin{cases}6\sin x\cos^{2}x-3\sin^{3}x, &amp; 0&lt;x&lt;1,\\ 0, &amp; x=0,\\ -6\sin x\cos^{2}x+3\sin^{3}x, &amp; -1&lt;x&lt;0.\end{cases}$$</div></details>
+<details><summary>查看答案</summary><div class="sol">$f''(x)=\begin{cases}6\sin x\cos^{2}x-3\sin^{3}x, &amp; 0&lt;x&lt;1,\\ 0, &amp; x=0,\\ -6\sin x\cos^{2}x+3\sin^{3}x, &amp; -1&lt;x&lt;0.\end{cases}$</div></details>
+</article><div class="part-h" data-sec="2.6" data-total="7"><h3>强化篇</h3><span class="cnt done-label"></span><div class="bar"><i style="width:0%"></i></div><span class="cnt">共 7 题</span></div><article class="problem" id="q0" data-id="2.6-强化-1" data-sec="2.6">
+<div class="p-head">
+<span class="p-no">强化篇 第 1 题</span>
+<div class="stem">设 $$f(x)=\begin{cases}a+x+\sqrt{1-x}, &amp; x&lt;0,\\ 1+b\ln(1+x), &amp; x\geqslant 0.\end{cases}$$ (1) 求常数 $a,b$, 使 $f(x)$ 在 $x=0$ 处可导, 并求 $f'(x)$; (2) 求 $y=f(x)$ 在 $x=0$ 处的切线方程与法线方程.</div>
+<label class="done-wrap"><input type="checkbox" class="done-cb">完成</label>
+</div>
+
+<details><summary>查看过程解析</summary><div class="sol">(1) $f(x)$ 在 $x=0$ 连续: $\lim\limits_{x\to 0^{-}}f(x)=\lim\limits_{x\to 0^{-}}(a+x+\sqrt{1-x})=a+1=1$. $f(x)$ 在 $x=0$ 可导: $f'_{+}(0)=\lim\limits_{x\to 0^{+}}\dfrac{f(x)-f(0)}{x-0}=\lim\limits_{x\to 0^{+}}\dfrac{1+b\ln(1+x)-1}{x}=b$, $f'_{-}(0)=\lim\limits_{x\to 0^{-}}\dfrac{a+x+\sqrt{1-x}-1}{x}=\lim\limits_{x\to 0^{-}}\dfrac{x+\sqrt{1-x}-1}{x}=\dfrac{1}{2}\ (a=0)$, 故 $a=0$, $b=\dfrac{1}{2}$, $f'(0)=\dfrac{1}{2}$, $f'(x)=\begin{cases}1-\dfrac{1}{2\sqrt{1-x}}, &amp; x\leqslant 0,\\ \dfrac{1}{2}\cdot\dfrac{1}{1+x}, &amp; x&gt;0.\end{cases}$ (2) 当 $x=0$ 时, $y=f(0)=1$, $f'(0)=\dfrac{1}{2}$. 故切线方程为 $y-1=\dfrac{1}{2}(x-0)$, 即 $y=\dfrac{1}{2}x+1$; 法线方程为 $y-1=-2(x-0)$, 即 $y=-2x+1$.</div></details>
+<details><summary>查看答案</summary><div class="sol">(1) $a=0$, $b=\dfrac{1}{2}$, $f'(0)=\dfrac{1}{2}$, $f'(x)=\begin{cases}1-\dfrac{1}{2\sqrt{1-x}}, &amp; x\leqslant 0,\\ \dfrac{1}{2(1+x)}, &amp; x&gt;0;\end{cases}$ (2) 切线方程 $y=\dfrac{1}{2}x+1$, 法线方程 $y=-2x+1$.</div></details>
+</article><article class="problem" id="q1" data-id="2.6-强化-2" data-sec="2.6">
+<div class="p-head">
+<span class="p-no">强化篇 第 2 题</span>
+<div class="stem">设 $f(x)$ 在 $(-\infty,+\infty)$ 内具有一阶连续导数, 且 $f''(0)$ 存在, $f(0)=1$, $f'(0)=1$, 试证明 $$F(x)=\begin{cases}\dfrac{f(x)-\mathrm{e}^{x}}{x}, &amp; x\neq 0,\\ 0, &amp; x=0\end{cases}$$ 在 $(-\infty,+\infty)$ 内连续, 且具有一阶连续导数.</div>
+<label class="done-wrap"><input type="checkbox" class="done-cb">完成</label>
+</div>
+
+<details><summary>查看过程解析</summary><div class="sol">由 $f(x)$ 在 $(-\infty,+\infty)$ 连续, 则只要证 $F(x)$ 在 $x=0$ 连续. $\lim\limits_{x\to 0}F(x)=\lim\limits_{x\to 0}\dfrac{f(x)-\mathrm{e}^{x}}{x}=\lim\limits_{x\to 0}\dfrac{f(x)-f(0)+f(0)-\mathrm{e}^{x}}{x}=\lim\limits_{x\to 0}\dfrac{f(x)-f(0)}{x-0}+\lim\limits_{x\to 0}\dfrac{1-\mathrm{e}^{x}}{x}\ [f(0)=1]=f'(0)-1=1-1=0=F(0)$, 故 $F(x)$ 在 $(-\infty,+\infty)$ 连续. 当 $x\neq 0$ 时, $F'(x)=\dfrac{[f'(x)-\mathrm{e}^{x}]x-[f(x)-\mathrm{e}^{x}]}{x^{2}}$. 当 $x=0$ 时, $F'(0)=\lim\limits_{x\to 0}\dfrac{F(x)-F(0)}{x-0}=\lim\limits_{x\to 0}\dfrac{\dfrac{f(x)-\mathrm{e}^{x}}{x}-0}{x}=\lim\limits_{x\to 0}\dfrac{f(x)-\mathrm{e}^{x}}{x^{2}}\overset{L'}{=}\lim\limits_{x\to 0}\dfrac{f'(x)-\mathrm{e}^{x}}{2x}=\dfrac{1}{2}\lim\limits_{x\to 0}\dfrac{f'(x)-f'(0)+f'(0)-\mathrm{e}^{x}}{x}=\dfrac{1}{2}\left[\lim\limits_{x\to 0}\dfrac{f'(x)-f'(0)}{x-0}+\lim\limits_{x\to 0}\dfrac{1-\mathrm{e}^{x}}{x}\right]=\dfrac{1}{2}[f''(0)-1]$. 由 $\lim\limits_{x\to 0}F'(x)=\lim\limits_{x\to 0}\dfrac{[f'(x)-\mathrm{e}^{x}]x-[f(x)-\mathrm{e}^{x}]}{x^{2}}=\lim\limits_{x\to 0}\dfrac{f'(x)-\mathrm{e}^{x}}{x}-\lim\limits_{x\to 0}\dfrac{f(x)-\mathrm{e}^{x}}{x^{2}}=f''(0)-1-\left[\dfrac{1}{2}f''(0)-\dfrac{1}{2}\right]=\dfrac{1}{2}f''(0)-\dfrac{1}{2}=\dfrac{1}{2}[f''(0)-1]=F'(0)$, 故 $F'(x)$ 连续, $F(x)$ 有一阶连续导数.</div></details>
+<details><summary>查看答案</summary><div class="sol">$F(x)$ 在 $(-\infty,+\infty)$ 内连续, 且具有一阶连续导数（$F'(0)=\dfrac{1}{2}[f''(0)-1]$, 且 $\lim\limits_{x\to 0}F'(x)=F'(0)$）.</div></details>
+</article><article class="problem" id="q2" data-id="2.6-强化-3" data-sec="2.6">
+<div class="p-head">
+<span class="p-no">强化篇 第 3 题</span>
+<div class="stem">设 $$f(x)=\begin{cases}x^{\alpha}\cos\dfrac{1}{x^{\beta}}, &amp; x&gt;0,\\ 0, &amp; x\leqslant 0\end{cases}$$ ($\alpha&gt;0,\beta&gt;0$), 若 $f'(x)$ 在 $x=0$ 处连续, 则（　　）. (A) $\alpha-\beta&gt;1$　(B) $0&lt;\alpha-\beta\leqslant 1$　(C) $\alpha-\beta&gt;2$　(D) $0&lt;\alpha-\beta\leqslant 2$</div>
+<label class="done-wrap"><input type="checkbox" class="done-cb">完成</label>
+</div>
+
+<details><summary>查看过程解析</summary><div class="sol">当 $x&gt;0$ 时, $f'(x)=\alpha x^{\alpha-1}\cos\dfrac{1}{x^{\beta}}+x^{\alpha}\left(-\sin\dfrac{1}{x^{\beta}}\right)(-\beta)x^{-\beta-1}$; 当 $x=0$ 时, $f'(0)=\lim\limits_{x\to 0^{+}}\dfrac{x^{\alpha}\cos\dfrac{1}{x^{\beta}}}{x}=\lim\limits_{x\to 0^{+}}x^{\alpha-1}\cos\dfrac{1}{x^{\beta}}=0$. (1) 由(1)知 $\alpha-1&gt;0$, $\alpha&gt;1$. $$f'(x)=\begin{cases}\alpha x^{\alpha-1}\cos\dfrac{1}{x^{\beta}}+\beta x^{\alpha}\sin\dfrac{1}{x^{\beta}}\cdot x^{-\beta-1}, &amp; x&gt;0,\\ 0, &amp; x\leqslant 0.\end{cases}$$ 由 $f'(x)$ 连续, $\lim\limits_{x\to 0}\left(\alpha x^{\alpha-1}\cos\dfrac{1}{x^{\beta}}+\beta x^{\alpha-\beta-1}\sin\dfrac{1}{x^{\beta}}\right)=0$, 则 $\alpha-1&gt;0$, $\alpha-\beta-1&gt;0$, 故 $\alpha-\beta&gt;1$, 故选(A).</div></details>
+<details><summary>查看答案</summary><div class="sol">(A)</div></details>
+</article><article class="problem" id="q3" data-id="2.6-强化-4" data-sec="2.6">
+<div class="p-head">
+<span class="p-no">强化篇 第 4 题</span>
+<div class="stem">设 $$f(x)=\begin{cases}x^{2}\sin\dfrac{1}{x}, &amp; x&gt;0,\\ 0, &amp; x=0,\\ \dfrac{1-\cos x^{2}}{x}, &amp; x&lt;0,\end{cases}$$ 求 $f'(x)$, 并讨论 $f'(x)$ 的连续性.</div>
+<label class="done-wrap"><input type="checkbox" class="done-cb">完成</label>
+</div>
+
+<details><summary>查看过程解析</summary><div class="sol">① 当 $x&gt;0$ 时, $f'(x)=2x\sin\dfrac{1}{x}-\cos\dfrac{1}{x}$. ② 当 $x&lt;0$ 时, $f'(x)=2\sin x^{2}-\dfrac{1-\cos x^{2}}{x^{2}}$. ③ 当 $x=0$ 时, $f'_{-}(0)=\lim\limits_{x\to 0^{-}}\dfrac{f(x)-f(0)}{x-0}=\lim\limits_{x\to 0^{-}}\dfrac{1-\cos x^{2}}{x^{2}}=0$, $f'_{+}(0)=\lim\limits_{x\to 0^{+}}\dfrac{f(x)-f(0)}{x-0}=\lim\limits_{x\to 0^{+}}\dfrac{x^{2}\sin\dfrac{1}{x}}{x}=0$, 所以 $$f'(x)=\begin{cases}2x\sin\dfrac{1}{x}-\cos\dfrac{1}{x}, &amp; x&gt;0,\\ 0, &amp; x=0,\\ 2\sin x^{2}-\dfrac{1-\cos x^{2}}{x^{2}}, &amp; x&lt;0.\end{cases}$$ 因为 $\lim\limits_{x\to 0^{-}}f'(x)=\lim\limits_{x\to 0^{-}}\left(2\sin x^{2}-\dfrac{1-\cos x^{2}}{x^{2}}\right)=0$, $\lim\limits_{x\to 0^{+}}f'(x)=\lim\limits_{x\to 0^{+}}\left(2x\sin\dfrac{1}{x}-\cos\dfrac{1}{x}\right)$ 极限不存在, 故 $f'(x)$ 在 $x=0$ 处不连续.</div></details>
+<details><summary>查看答案</summary><div class="sol">$f'(x)=\begin{cases}2x\sin\dfrac{1}{x}-\cos\dfrac{1}{x}, &amp; x&gt;0,\\ 0, &amp; x=0,\\ 2\sin x^{2}-\dfrac{1-\cos x^{2}}{x^{2}}, &amp; x&lt;0,\end{cases}$ 且 $f'(x)$ 在 $x=0$ 处不连续.</div></details>
+</article><article class="problem" id="q4" data-id="2.6-强化-5" data-sec="2.6">
+<div class="p-head">
+<span class="p-no">强化篇 第 5 题</span>
+<div class="stem">设 $$f(x)=\begin{cases}ax^{2}+b\sin x+c, &amp; x\leqslant 0,\\ \ln(1+x), &amp; x&gt;0,\end{cases}$$ 试问 $a,b,c$ 为何值时, $f(x)$ 在 $x=0$ 处一阶导数连续, 但二阶导数不存在?</div>
+<label class="done-wrap"><input type="checkbox" class="done-cb">完成</label>
+</div>
+
+<details><summary>查看过程解析</summary><div class="sol">因为 $f_{-}(0)=f_{+}(0)=0$, $f(0)=c$, 所以 $c=0$. 由 $f'_{-}(0)=\lim\limits_{x\to 0^{-}}\dfrac{f(x)-f(0)}{x}=\lim\limits_{x\to 0^{-}}\dfrac{ax^{2}+b\sin x-0}{x}=b$, $f'_{+}(0)=\lim\limits_{x\to 0^{+}}\dfrac{f(x)-f(0)}{x}=\lim\limits_{x\to 0^{+}}\dfrac{\ln(1+x)-0}{x}=1$, 所以 $b=1$, 且有 $$f'(x)=\begin{cases}2ax+\cos x, &amp; x&lt;0,\\ 1, &amp; x=0,\\ \dfrac{1}{1+x}, &amp; x&gt;0.\end{cases}$$ 又因为 $\lim\limits_{x\to 0}f'(x)=f'(0)=1$, 所以当 $b=1$, $c=0$ 时 $f'(x)$ 在 $x=0$ 处连续. 又 $$f''(0)=\lim_{x\to 0}\dfrac{f'(x)-f'(0)}{x}=\begin{cases}\lim\limits_{x\to 0^{-}}\dfrac{2ax+\cos x-1}{x}=2a,\\ \lim\limits_{x\to 0^{+}}\dfrac{\dfrac{1}{1+x}-1}{x}=-1,\end{cases}$$ 则当 $2a\neq -1$, 即 $a\neq -\dfrac{1}{2}$ 时, $f(x)$ 在 $x=0$ 处二阶不可导. 综上, $a\neq -\dfrac{1}{2}$, $b=1$, $c=0$ 为所求之值.</div></details>
+<details><summary>查看答案</summary><div class="sol">$a\neq -\dfrac{1}{2}$, $b=1$, $c=0$.</div></details>
+</article><article class="problem" id="q5" data-id="2.6-强化-6" data-sec="2.6">
+<div class="p-head">
+<span class="p-no">强化篇 第 6 题</span>
+<div class="stem">设 $f(x)$ 连续, $\varphi(x)=\int_{0}^{1}f(xt)\,\mathrm{d}t$, 且 $\lim\limits_{x\to 0}\dfrac{f(x)}{x}=A$（$A$ 为常数）, 求 $\varphi'(x)$ 并讨论 $\varphi'(x)$ 在 $x=0$ 的连续性.</div>
+<label class="done-wrap"><input type="checkbox" class="done-cb">完成</label>
+</div>
+
+<details><summary>查看过程解析</summary><div class="sol">由 $\lim\limits_{x\to 0}\dfrac{f(x)}{x}=A$, 且 $f(x)$ 连续可知 $f(0)=0$, $\varphi(0)=0$. 令 $xt=u$, $x\neq 0$, 则 $\varphi(x)=\dfrac{1}{x}\int_{0}^{x}f(u)\,\mathrm{d}u$. ① 当 $x\neq 0$ 时, $\varphi'(x)=\dfrac{xf(x)-\int_{0}^{x}f(u)\,\mathrm{d}u}{x^{2}}$. ② 当 $x=0$ 时, $\varphi'(0)=\lim\limits_{x\to 0}\dfrac{\varphi(x)-\varphi(0)}{x}=\lim\limits_{x\to 0}\dfrac{\int_{0}^{x}f(u)\,\mathrm{d}u}{x^{2}}\overset{L'}{=}\dfrac{A}{2}$. 所以 $$\varphi'(x)=\begin{cases}\dfrac{xf(x)-\int_{0}^{x}f(u)\,\mathrm{d}u}{x^{2}}, &amp; x\neq 0,\\ \dfrac{A}{2}, &amp; x=0.\end{cases}$$ 又 $\lim\limits_{x\to 0}\varphi'(x)=\lim\limits_{x\to 0}\dfrac{xf(x)-\int_{0}^{x}f(u)\,\mathrm{d}u}{x^{2}}=\lim\limits_{x\to 0}\dfrac{f(x)}{x}-\lim\limits_{x\to 0}\dfrac{\int_{0}^{x}f(u)\,\mathrm{d}u}{x^{2}}=A-\lim\limits_{x\to 0}\dfrac{f(x)}{2x}=\dfrac{A}{2}=\varphi'(0)$, 故 $\varphi'(x)$ 在 $x=0$ 处连续.</div></details>
+<details><summary>查看答案</summary><div class="sol">$\varphi'(x)=\begin{cases}\dfrac{xf(x)-\int_{0}^{x}f(u)\,\mathrm{d}u}{x^{2}}, &amp; x\neq 0,\\ \dfrac{A}{2}, &amp; x=0,\end{cases}$ 且 $\varphi'(x)$ 在 $x=0$ 处连续.</div></details>
+</article><article class="problem" id="q6" data-id="2.6-强化-7" data-sec="2.6">
+<div class="p-head">
+<span class="p-no">强化篇 第 7 题</span>
+<div class="stem">设 $f(x)=|\ln|x||$, 求 $f'(x)$.</div>
+<label class="done-wrap"><input type="checkbox" class="done-cb">完成</label>
+</div>
+
+<details><summary>查看过程解析</summary><div class="sol">去绝对值得 $$f(x)=\begin{cases}\ln x, &amp; x\geqslant 1,\\ -\ln x, &amp; 0&lt;x&lt;1,\\ -\ln(-x), &amp; -1&lt;x&lt;0,\\ \ln(-x), &amp; x\leqslant -1.\end{cases}$$ 显然, 当 $x=0$ 时, $f(x)$ 无定义. ① 当 $x&gt;1$ 时, $f'(x)=\dfrac{1}{x}$. ② 当 $0&lt;x&lt;1$ 时, $f'(x)=-\dfrac{1}{x}$. ③ 当 $x=1$ 时, $f'_{-}(1)=\lim\limits_{x\to 1^{-}}\dfrac{f(x)-f(1)}{x-1}=\lim\limits_{x\to 1^{-}}\dfrac{-\ln x-0}{x-1}=-1$, $f'_{+}(1)=\lim\limits_{x\to 1^{+}}\dfrac{f(x)-f(1)}{x-1}=\lim\limits_{x\to 1^{+}}\dfrac{\ln x-0}{x-1}=1$, 可知 $f(x)$ 在 $x=1$ 处导数不存在. ④ 当 $-1&lt;x&lt;0$ 时, $f'(x)=-\dfrac{1}{x}$. ⑤ 当 $x&lt;-1$ 时, $f'(x)=\dfrac{1}{x}$. ⑥ 当 $x=-1$ 时, $f'_{-}(-1)=\lim\limits_{x\to -1^{-}}\dfrac{f(x)-f(-1)}{x+1}=\lim\limits_{x\to -1^{-}}\dfrac{\ln(-x)-0}{x+1}=-1$, $f'_{+}(-1)=\lim\limits_{x\to -1^{+}}\dfrac{f(x)-f(-1)}{x+1}=\lim\limits_{x\to -1^{+}}\dfrac{-\ln(-x)-0}{x+1}=1$, 可知 $f(x)$ 在 $x=-1$ 处导数不存在. 故 $f'(x)=\begin{cases}\dfrac{1}{x}, &amp; |x|&gt;1,\\ -\dfrac{1}{x}, &amp; 0&lt;|x|&lt;1.\end{cases}$</div></details>
+<details><summary>查看答案</summary><div class="sol">$f'(x)=\begin{cases}\dfrac{1}{x}, &amp; |x|&gt;1,\\ -\dfrac{1}{x}, &amp; 0&lt;|x|&lt;1.\end{cases}$</div></details>
+</article>
+<div class="pager"><a href="sec-2-5.html">← 上一节 §2.5</a><a href="sec-2-7.html">下一节 §2.7 →</a></div>
+<p class="tiny" style="margin-top:18px">内容转录自杨超《考研数学三大计算》及配套参考答案，仅供个人学习使用。</p>
+</div>
+<script defer src="assets/katex/katex.min.js"></script>
+<script defer src="assets/katex/auto-render.min.js"></script>
+<script defer src="app.js"></script>
+<script defer src="math.js"></script>
+</body>
+</html>

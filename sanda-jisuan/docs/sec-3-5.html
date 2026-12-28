@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>§3.5 三角函数的积分 · 考研数学三大计算 · 自学站</title>
+<link rel="stylesheet" href="assets/katex/katex.min.css">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="data:,">
+</head>
+<body>
+<header class="top"><div class="wrap"><h1>考研数学三大计算 · 自学站</h1><p>杨超《考研数学三大计算》题目 / 过程解析 / 答案 三段式自学</p></div></header>
+<nav class="crumbs wrap"><a href="index.html">← 目录</a></nav>
+<div class="wrap">
+<h2 class="ch">第3章 · 求不定积分 §3.5 三角函数的积分</h2>
+<p class="meta">共 12 题 · 先自做，再展开解析与答案 · 勾选"完成"记录进度</p>
+<div class="btns"><button id="btn-expand">全部展开</button><button id="btn-collapse">全部收起</button></div>
+<div class="part-h" data-sec="3.5" data-total="8"><h3>基础篇</h3><span class="cnt done-label"></span><div class="bar"><i style="width:0%"></i></div><span class="cnt">共 8 题</span></div><article class="problem" id="q0" data-id="3.5-基础-1" data-sec="3.5">
+<div class="p-head">
+<span class="p-no">基础篇 第 1 题</span>
+<div class="stem">$$\int \frac{dx}{3+\sin^{2}x}$$</div>
+<label class="done-wrap"><input type="checkbox" class="done-cb">完成</label>
+</div>
+
+<details><summary>查看过程解析</summary><div class="sol">$$\int \frac{dx}{3+\sin^{2}x}=\int \frac{dx}{4\sin^{2}x+3\cos^{2}x}=\frac{1}{2}\int \frac{d(2\tan x)}{4\tan^{2}x+3}=\frac{1}{2\sqrt{3}}\arctan \frac{2\tan x}{\sqrt{3}}+C.$$</div></details>
+<details><summary>查看答案</summary><div class="sol">$\frac{1}{2\sqrt{3}}\arctan \frac{2\tan x}{\sqrt{3}}+C$</div></details>
+</article><article class="problem" id="q1" data-id="3.5-基础-2" data-sec="3.5">
+<div class="p-head">
+<span class="p-no">基础篇 第 2 题</span>
+<div class="stem">$$\int \frac{dx}{3+\cos x}$$</div>
+<label class="done-wrap"><input type="checkbox" class="done-cb">完成</label>
+</div>
+
+<details><summary>查看过程解析</summary><div class="sol">$$\int \frac{dx}{3+\cos x}=\int \frac{dx}{2+2\cos^{2}\frac{x}{2}}=\frac{1}{2}\int \frac{dx}{\sin^{2}\frac{x}{2}+2\cos^{2}\frac{x}{2}}=\int \frac{d\tan \frac{x}{2}}{\tan^{2}\frac{x}{2}+2}=\frac{1}{\sqrt{2}}\arctan \frac{\tan \frac{x}{2}}{\sqrt{2}}+C.$$</div></details>
+<details><summary>查看答案</summary><div class="sol">$\frac{1}{\sqrt{2}}\arctan \frac{\tan \frac{x}{2}}{\sqrt{2}}+C$</div></details>
+</article><article class="problem" id="q2" data-id="3.5-基础-3" data-sec="3.5">
+<div class="p-head">
+<span class="p-no">基础篇 第 3 题</span>
+<div class="stem">$$\int \frac{dx}{1+\sin x+\cos x}$$</div>
+<label class="done-wrap"><input type="checkbox" class="done-cb">完成</label>
+</div>
+
+<details><summary>查看过程解析</summary><div class="sol">$$\int \frac{dx}{1+\sin x+\cos x}\xrightarrow{u=\tan \frac{x}{2}}\int \frac{\frac{2}{1+u^{2}}du}{1+\frac{2u}{1+u^{2}}+\frac{1-u^{2}}{1+u^{2}}}=\int \frac{\frac{2}{1+u^{2}}du}{\frac{1+u^{2}+2u+1-u^{2}}{1+u^{2}}}=\int \frac{2}{2+2u}du=\ln \left| 1+\tan \frac{x}{2}\right|+C.$$</div></details>
+<details><summary>查看答案</summary><div class="sol">$\ln \left| 1+\tan \frac{x}{2}\right|+C$</div></details>
+</article><article class="problem" id="q3" data-id="3.5-基础-4" data-sec="3.5">
+<div class="p-head">
+<span class="p-no">基础篇 第 4 题</span>
+<div class="stem">$$\int \sqrt{1-x^{2}}\arcsin x\,dx$$</div>
+<label class="done-wrap"><input type="checkbox" class="done-cb">完成</label>
+</div>
+
+<details><summary>查看过程解析</summary><div class="sol">$$\int \sqrt{1-x^{2}}\arcsin x\,dx\xrightarrow{x=\sin t,\ dx=\cos t\,dt}\int \cos t\cdot t\cdot \cos t\,dt=\int t\cos^{2}t\,dt=\frac{1}{2}\int t(1+\cos 2t)\,dt$$ $$=\frac{1}{2}\left[ \frac{1}{2}t^{2}+\frac{1}{2}\left( t\sin 2t+\frac{1}{2}\cos 2t\right) \right]+C$$ $$=\frac{1}{2}\left\{ \frac{1}{2}\arcsin^{2}x+\frac{1}{2}\left[ \arcsin x\cdot 2x\cdot \sqrt{1-x^{2}}+\frac{1}{2}(1-2x^{2})\right] \right\}+C$$ $$=\frac{1}{4}\arcsin^{2}x+\frac{1}{4}\left( 2x\cdot \arcsin x\cdot \sqrt{1-x^{2}}+\frac{1}{2}-x^{2}\right)+C.$$</div></details>
+<details><summary>查看答案</summary><div class="sol">$\frac{1}{4}\arcsin^{2}x+\frac{1}{4}\left( 2x\cdot \arcsin x\cdot \sqrt{1-x^{2}}+\frac{1}{2}-x^{2}\right)+C$</div></details>
+</article><article class="problem" id="q4" data-id="3.5-基础-5" data-sec="3.5">
+<div class="p-head">
+<span class="p-no">基础篇 第 5 题</span>
+<div class="stem">$$\int \frac{\arccos x}{\sqrt{(1-x^{2})^{3}}}\,dx$$</div>
+<label class="done-wrap"><input type="checkbox" class="done-cb">完成</label>
+</div>
+
+<details><summary>查看过程解析</summary><div class="sol">$$\int \frac{\arccos x}{\sqrt{(1-x^{2})^{3}}}\,dx\xrightarrow{x=\cos t,\ dx=-\sin t\,dt}\int \frac{t}{\sin^{3}t}(-\sin t)\,dt=-\int t\csc^{2}t\,dt=\int t\,d(\cot t)$$ $$=t\cot t-\int \cot t\,dt=t\cot t-\ln \left| \sin t\right|+C=\arccos x\cdot \frac{x}{\sqrt{1-x^{2}}}-\ln \sqrt{1-x^{2}}+C.$$</div></details>
+<details><summary>查看答案</summary><div class="sol">$\arccos x\cdot \frac{x}{\sqrt{1-x^{2}}}-\ln \sqrt{1-x^{2}}+C$</div></details>
+</article><article class="problem" id="q5" data-id="3.5-基础-6" data-sec="3.5">
+<div class="p-head">
+<span class="p-no">基础篇 第 6 题</span>
+<div class="stem">$$\int \frac{x\arccos x}{\sqrt{1-x^{2}}}\,dx$$</div>
+<label class="done-wrap"><input type="checkbox" class="done-cb">完成</label>
+</div>
+
+<details><summary>查看过程解析</summary><div class="sol">$$\int \frac{x\arccos x}{\sqrt{1-x^{2}}}\,dx\xrightarrow{x=\cos t,\ dx=-\sin t\,dt}\int \frac{\cos t\cdot t}{\sin t}(-\sin t)\,dt=-\int t\cos t\,dt=-t\sin t-\cos t+C=-\arccos x\cdot \sqrt{1-x^{2}}-x+C.$$</div></details>
+<details><summary>查看答案</summary><div class="sol">$-\arccos x\cdot \sqrt{1-x^{2}}-x+C$</div></details>
+</article><article class="problem" id="q6" data-id="3.5-基础-7" data-sec="3.5">
+<div class="p-head">
+<span class="p-no">基础篇 第 7 题</span>
+<div class="stem">$$\int \frac{\arcsin x}{x^{2}}\cdot \frac{1+x^{2}}{\sqrt{1-x^{2}}}\,dx$$</div>
+<label class="done-wrap"><input type="checkbox" class="done-cb">完成</label>
+</div>
+
+<details><summary>查看过程解析</summary><div class="sol">$$\int \frac{\arcsin x}{x^{2}}\cdot \frac{1+x^{2}}{\sqrt{1-x^{2}}}\,dx=\int \left( \frac{\arcsin x}{x^{2}\sqrt{1-x^{2}}}+\frac{\arcsin x}{\sqrt{1-x^{2}}}\right) dx=\int \frac{\arcsin x}{x^{2}\sqrt{1-x^{2}}}\,dx+\frac{1}{2}(\arcsin x)^{2}.$$ 下面单独计算 $\int \frac{\arcsin x}{x^{2}\sqrt{1-x^{2}}}\,dx$： $$\int \frac{\arcsin x}{x^{2}\sqrt{1-x^{2}}}\,dx\xrightarrow{x=\sin t,\ dx=\cos t\,dt}\int \frac{t}{\sin^{2}t\cdot \cos t}\cdot \cos t\,dt=-\int t\,d(\cot t)=-t\cot t+\int \cot t\,dt$$ $$=-t\cot t+\ln \left| \sin t\right|+C=-\arcsin x\cdot \frac{\sqrt{1-x^{2}}}{x}+\ln \left| x\right|+C.$$ 故原积分 $$=-\arcsin x\cdot \frac{\sqrt{1-x^{2}}}{x}+\ln \left| x\right|+\frac{1}{2}(\arcsin x)^{2}+C.$$</div></details>
+<details><summary>查看答案</summary><div class="sol">$-\arcsin x\cdot \frac{\sqrt{1-x^{2}}}{x}+\ln \left| x\right|+\frac{1}{2}(\arcsin x)^{2}+C$</div></details>
+</article><article class="problem" id="q7" data-id="3.5-基础-8" data-sec="3.5">
+<div class="p-head">
+<span class="p-no">基础篇 第 8 题</span>
+<div class="stem">$$\int \frac{x^{3}\arccos x}{\sqrt{1-x^{2}}}\,dx$$</div>
+<label class="done-wrap"><input type="checkbox" class="done-cb">完成</label>
+</div>
+
+<details><summary>查看过程解析</summary><div class="sol">$$\int \frac{x^{3}\arccos x}{\sqrt{1-x^{2}}}\,dx\xrightarrow{x=\cos t,\ dx=-\sin t\,dt}\int \frac{\cos^{3}t\cdot t}{\sin t}(-\sin t)\,dt=-\int t\cos^{3}t\,dt=-\int t\,d\left( \sin t-\frac{1}{3}\sin^{3}t\right)$$ $$=-t\left( \sin t-\frac{1}{3}\sin^{3}t\right)+\int \left( \sin t-\frac{1}{3}\sin^{3}t\right) dt$$ $$=-t\left( \sin t-\frac{1}{3}\sin^{3}t\right)-\cos t+\frac{1}{3}\left( \cos t-\frac{1}{3}\cos^{3}t\right)+C$$ $$=-\arccos x\left[ \sqrt{1-x^{2}}-\frac{1}{3}\sqrt{(1-x^{2})^{3}}\right]-x+\frac{1}{3}\left( x-\frac{1}{3}x^{3}\right)+C$$ $$=\arccos x\left[ \frac{1}{3}\sqrt{(1-x^{2})^{3}}-\sqrt{1-x^{2}}\right]-\frac{2}{3}x-\frac{1}{9}x^{3}+C.$$</div></details>
+<details><summary>查看答案</summary><div class="sol">$\arccos x\left[ \frac{1}{3}\sqrt{(1-x^{2})^{3}}-\sqrt{1-x^{2}}\right]-\frac{2}{3}x-\frac{1}{9}x^{3}+C$</div></details>
+</article><div class="part-h" data-sec="3.5" data-total="4"><h3>真题自测</h3><span class="cnt done-label"></span><div class="bar"><i style="width:0%"></i></div><span class="cnt">共 4 题</span></div><article class="problem" id="q0" data-id="3.5-真题-1987" data-sec="3.5">
+<div class="p-head">
+<span class="p-no">真题自测 第 1987 题</span>
+<div class="stem">$$\int \frac{1}{a^{2}\sin^{2}x+b^{2}\cos^{2}x}\,dx\quad (a,b\neq 0)$$</div>
+<label class="done-wrap"><input type="checkbox" class="done-cb">完成</label>
+</div>
+
+<details><summary>查看过程解析</summary><div class="sol">$$\int \frac{1}{a^{2}\sin^{2}x+b^{2}\cos^{2}x}\,dx=\frac{1}{a}\int \frac{d(a\tan x)}{a^{2}\tan^{2}x+b^{2}}=\frac{1}{ab}\arctan \frac{a\tan x}{b}+C.$$</div></details>
+<details><summary>查看答案</summary><div class="sol">$\frac{1}{ab}\arctan \frac{a\tan x}{b}+C$</div></details>
+</article><article class="problem" id="q1" data-id="3.5-真题-1993" data-sec="3.5">
+<div class="p-head">
+<span class="p-no">真题自测 第 1993 题</span>
+<div class="stem">$$\int \frac{\tan x}{\sqrt{\cos x}}\,dx$$</div>
+<label class="done-wrap"><input type="checkbox" class="done-cb">完成</label>
+</div>
+
+<details><summary>查看过程解析</summary><div class="sol">$$\int \frac{\tan x}{\sqrt{\cos x}}\,dx=\int \frac{\sin x}{\cos^{\frac{3}{2}}x}\,dx=-\int \frac{d\cos x}{\cos^{\frac{3}{2}}x}=\frac{2}{\sqrt{\cos x}}+C.$$</div></details>
+<details><summary>查看答案</summary><div class="sol">$\frac{2}{\sqrt{\cos x}}+C$</div></details>
+</article><article class="problem" id="q2" data-id="3.5-真题-1994" data-sec="3.5">
+<div class="p-head">
+<span class="p-no">真题自测 第 1994 题</span>
+<div class="stem">$$\int \frac{dx}{\sin 2x+2\sin x}$$</div>
+<label class="done-wrap"><input type="checkbox" class="done-cb">完成</label>
+</div>
+
+<details><summary>查看过程解析</summary><div class="sol">$$\int \frac{dx}{\sin 2x+2\sin x}=\int \frac{dx}{2\sin x\cos x+2\sin x}=\frac{1}{2}\int \frac{dx}{\sin x(\cos x+1)}=\frac{1}{2}\int \frac{dx}{2\sin \frac{x}{2}\cos \frac{x}{2}\cdot 2\cos^{2}\frac{x}{2}}=\frac{1}{8}\int \frac{dx}{\sin \frac{x}{2}\cos^{3}\frac{x}{2}}$$ $$=\frac{1}{8}\left( \int \frac{\sin \frac{x}{2}}{\cos^{3}\frac{x}{2}}\,dx+\int \frac{dx}{\sin \frac{x}{2}\cos \frac{x}{2}}\right)$$ $$=\frac{1}{8}\left( -2\int \frac{d\cos \frac{x}{2}}{\cos^{3}\frac{x}{2}}+2\int \frac{1}{\sin x}\,dx\right)$$ $$=\frac{1}{8}\left( \frac{1}{\cos^{2}\frac{x}{2}}+2\ln \left| \csc x-\cot x\right| \right)+C.$$</div></details>
+<details><summary>查看答案</summary><div class="sol">$\frac{1}{8}\left( \frac{1}{\cos^{2}\frac{x}{2}}+2\ln \left| \csc x-\cot x\right| \right)+C$</div></details>
+</article><article class="problem" id="q3" data-id="3.5-真题-1998" data-sec="3.5">
+<div class="p-head">
+<span class="p-no">真题自测 第 1998 题</span>
+<div class="stem">$$\int \frac{\ln \sin x}{\sin^{2}x}\,dx$$</div>
+<label class="done-wrap"><input type="checkbox" class="done-cb">完成</label>
+</div>
+
+<details><summary>查看过程解析</summary><div class="sol">$$\int \frac{\ln \sin x}{\sin^{2}x}\,dx=-\int \ln \sin x\,d(\cot x)=-\ln \sin x\cdot \cot x+\int \cot^{2}x\,dx=-\ln \sin x\cdot \cot x-\cot x-x+C.$$</div></details>
+<details><summary>查看答案</summary><div class="sol">$-\ln \sin x\cdot \cot x-\cot x-x+C$</div></details>
+</article>
+<div class="pager"><a href="sec-3-4.html">← 上一节 §3.4</a><a href="sec-3-6.html">下一节 §3.6 →</a></div>
+<p class="tiny" style="margin-top:18px">内容转录自杨超《考研数学三大计算》及配套参考答案，仅供个人学习使用。</p>
+</div>
+<script defer src="assets/katex/katex.min.js"></script>
+<script defer src="assets/katex/auto-render.min.js"></script>
+<script defer src="app.js"></script>
+<script defer src="math.js"></script>
+</body>
+</html>

@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>第1章 行列式 · 2026张宇考研数学1000题 刷题版</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<link rel="stylesheet" href="../assets/style.css?v6">
+</head>
+<body data-page="chapter">
+<header class="topbar">
+  <button id="menu-toggle" class="menu-btn" title="打开目录">☰ 目录</button>
+  <a class="back-home" href="../index.html">← 总目录</a>
+  <div class="top-title">基础篇 · 第1章 行列式<span class="top-count">（10题）</span></div>
+  <a class="lib-link" href="../collections.html">📚 收藏库</a>
+  <button id="theme-toggle" class="theme-btn" title="切换夜间模式">🌙</button>
+</header>
+<div class="layout">
+  <aside class="sidebar" id="sidebar">
+    <div class="side-brand">
+      <a class="side-brand-name" href="../index.html">张宇1000题</a>
+      <span class="side-brand-sub">数学一 · 1307题 · 71章</span>
+    </div>
+    <nav class="toc-nav"><div class="toc-l1 has-cur" data-target="toc-p0" style="--acc:#1a6fb8;--acc-12:rgba(26,111,184,.12);--acc-22:rgba(26,111,184,.22);--acc-35:rgba(26,111,184,.35)" role="button" tabindex="0"><span class="toc-caret">▾</span><span class="toc-part-icon">📘</span><span class="toc-l1-name">基础篇</span><span class="toc-l1-count">31</span></div><div class="toc-group open" id="toc-p0" style="--acc:#1a6fb8;--acc-12:rgba(26,111,184,.12);--acc-22:rgba(26,111,184,.22);--acc-35:rgba(26,111,184,.35)"><div class="toc-group-inner"><div class="toc-l2 closed" data-target="toc-p0-s0" role="button" tabindex="0"><span class="toc-caret">▾</span>高等数学<span class="toc-l1-count">19</span></div><div class="toc-group toc-sub" id="toc-p0-s0" style="--acc:#1a6fb8;--acc-12:rgba(26,111,184,.12);--acc-22:rgba(26,111,184,.22);--acc-35:rgba(26,111,184,.35)"><div class="toc-group-inner"><a class="toc-l3" href="chapter-01.html" title="零基础（16题）"><span class="toc-num">0</span><span class="toc-name">零基础</span><span class="toc-qc">16</span></a><a class="toc-l3" href="chapter-02.html" title="第1章 函数极限与连续（23题）"><span class="toc-num">1</span><span class="toc-name">函数极限与连续</span><span class="toc-qc">23</span></a><a class="toc-l3" href="chapter-03.html" title="第2章 数列极限（12题）"><span class="toc-num">2</span><span class="toc-name">数列极限</span><span class="toc-qc">12</span></a><a class="toc-l3" href="chapter-04.html" title="第3章 一元函数微分学的概念（16题）"><span class="toc-num">3</span><span class="toc-name">一元函数微分学的概念</span><span class="toc-qc">16</span></a><a class="toc-l3" href="chapter-05.html" title="第4章 一元函数微分学的计算（16题）"><span class="toc-num">4</span><span class="toc-name">一元函数微分学的计算</span><span class="toc-qc">16</span></a><a class="toc-l3" href="chapter-06.html" title="第5章 一元函数微分学的应用(一)——几何应用（23题）"><span class="toc-num">5</span><span class="toc-name">一元函数微分学的应用(一)——几何应用</span><span class="toc-qc">23</span></a><a class="toc-l3" href="chapter-07.html" title="第6章 一元函数微分学的应用(二)——中值定理、微分等式与微分不等式（22题）"><span class="toc-num">6</span><span class="toc-name">一元函数微分学的应用(二)——中值定理、微分等式与微分不等式</span><span class="toc-qc">22</span></a><a class="toc-l3" href="chapter-08.html" title="第7章 一元函数微分学的应用(三)——物理应用（5题）"><span class="toc-num">7</span><span class="toc-name">一元函数微分学的应用(三)——物理应用</span><span class="toc-qc">5</span></a><a class="toc-l3" href="chapter-09.html" title="第8章 一元函数积分学的概念与性质（25题）"><span class="toc-num">8</span><span class="toc-name">一元函数积分学的概念与性质</span><span class="toc-qc">25</span></a><a class="toc-l3" href="chapter-10.html" title="第9章 一元函数积分学的计算（36题）"><span class="toc-num">9</span><span class="toc-name">一元函数积分学的计算</span><span class="toc-qc">36</span></a><a class="toc-l3" href="chapter-11.html" title="第10章 一元函数积分学的应用(一)——几何应用（20题）"><span class="toc-num">10</span><span class="toc-name">一元函数积分学的应用(一)——几何应用</span><span class="toc-qc">20</span></a><a class="toc-l3" href="chapter-12.html" title="第11章 一元函数积分学的应用(二)——积分等式与积分不等式（11题）"><span class="toc-num">11</span><span class="toc-name">一元函数积分学的应用(二)——积分等式与积分不等式</span><span class="toc-qc">11</span></a><a class="toc-l3" href="chapter-13.html" title="第12章 一元函数积分学的应用(三)——物理应用（8题）"><span class="toc-num">12</span><span class="toc-name">一元函数积分学的应用(三)——物理应用</span><span class="toc-qc">8</span></a><a class="toc-l3" href="chapter-14.html" title="第13章 多元函数微分学（27题）"><span class="toc-num">13</span><span class="toc-name">多元函数微分学</span><span class="toc-qc">27</span></a><a class="toc-l3" href="chapter-15.html" title="第14章 二重积分（24题）"><span class="toc-num">14</span><span class="toc-name">二重积分</span><span class="toc-qc">24</span></a><a class="toc-l3" href="chapter-16.html" title="第15章 微分方程（21题）"><span class="toc-num">15</span><span class="toc-name">微分方程</span><span class="toc-qc">21</span></a><a class="toc-l3" href="chapter-17.html" title="第16章 无穷级数（17题）"><span class="toc-num">16</span><span class="toc-name">无穷级数</span><span class="toc-qc">17</span></a><a class="toc-l3" href="chapter-18.html" title="第17章 多元函数积分学的预备知识（14题）"><span class="toc-num">17</span><span class="toc-name">多元函数积分学的预备知识</span><span class="toc-qc">14</span></a><a class="toc-l3" href="chapter-19.html" title="第18章 多元函数积分学（15题）"><span class="toc-num">18</span><span class="toc-name">多元函数积分学</span><span class="toc-qc">15</span></a></div></div><div class="toc-l2 has-cur" data-target="toc-p0-s1" role="button" tabindex="0"><span class="toc-caret">▾</span>线性代数<span class="toc-l1-count">6</span></div><div class="toc-group toc-sub open" id="toc-p0-s1" style="--acc:#1a6fb8;--acc-12:rgba(26,111,184,.12);--acc-22:rgba(26,111,184,.22);--acc-35:rgba(26,111,184,.35)"><div class="toc-group-inner"><a class="toc-l3 cur" href="chapter-20.html" aria-current="page" title="第1章 行列式（10题）"><span class="toc-num">1</span><span class="toc-name">行列式</span><span class="toc-qc">10</span></a><div class="toc-qs"><span class="toc-qs-label">本章题目</span><div class="toc-qs-grid"><a class="nav-no" href="#q1">1</a><a class="nav-no" href="#q2">2</a><a class="nav-no" href="#q3">3</a><a class="nav-no" href="#q4">4</a><a class="nav-no" href="#q5">5</a><a class="nav-no" href="#q6">6</a><a class="nav-no" href="#q7">7</a><a class="nav-no" href="#q8">8</a><a class="nav-no" href="#q9">9</a><a class="nav-no" href="#q10">10</a></div></div><a class="toc-l3" href="chapter-21.html" title="第2章 矩阵（17题）"><span class="toc-num">2</span><span class="toc-name">矩阵</span><span class="toc-qc">17</span></a><a class="toc-l3" href="chapter-22.html" title="第3章 向量组（11题）"><span class="toc-num">3</span><span class="toc-name">向量组</span><span class="toc-qc">11</span></a><a class="toc-l3" href="chapter-23.html" title="第4章 线性方程组（14题）"><span class="toc-num">4</span><span class="toc-name">线性方程组</span><span class="toc-qc">14</span></a><a class="toc-l3" href="chapter-24.html" title="第5章 特征值与特征向量（22题）"><span class="toc-num">5</span><span class="toc-name">特征值与特征向量</span><span class="toc-qc">22</span></a><a class="toc-l3" href="chapter-25.html" title="第6章 二次型（24题）"><span class="toc-num">6</span><span class="toc-name">二次型</span><span class="toc-qc">24</span></a></div></div><div class="toc-l2 closed" data-target="toc-p0-s2" role="button" tabindex="0"><span class="toc-caret">▾</span>概率论与数理统计<span class="toc-l1-count">6</span></div><div class="toc-group toc-sub" id="toc-p0-s2" style="--acc:#1a6fb8;--acc-12:rgba(26,111,184,.12);--acc-22:rgba(26,111,184,.22);--acc-35:rgba(26,111,184,.35)"><div class="toc-group-inner"><a class="toc-l3" href="chapter-26.html" title="第1章 随机事件与概率（13题）"><span class="toc-num">1</span><span class="toc-name">随机事件与概率</span><span class="toc-qc">13</span></a><a class="toc-l3" href="chapter-27.html" title="第2章 一维随机变量及其分布（11题）"><span class="toc-num">2</span><span class="toc-name">一维随机变量及其分布</span><span class="toc-qc">11</span></a><a class="toc-l3" href="chapter-28.html" title="第3章 多维随机变量及其分布（14题）"><span class="toc-num">3</span><span class="toc-name">多维随机变量及其分布</span><span class="toc-qc">14</span></a><a class="toc-l3" href="chapter-29.html" title="第4章 随机变量的数字特征（19题）"><span class="toc-num">4</span><span class="toc-name">随机变量的数字特征</span><span class="toc-qc">19</span></a><a class="toc-l3" href="chapter-30.html" title="第5章 大数定律与中心极限定理（6题）"><span class="toc-num">5</span><span class="toc-name">大数定律与中心极限定理</span><span class="toc-qc">6</span></a><a class="toc-l3" href="chapter-31.html" title="第6章 数理统计（24题）"><span class="toc-num">6</span><span class="toc-name">数理统计</span><span class="toc-qc">24</span></a></div></div></div></div><div class="toc-l1 closed" data-target="toc-p1" style="--acc:#e67e22;--acc-12:rgba(230,126,34,.12);--acc-22:rgba(230,126,34,.22);--acc-35:rgba(230,126,34,.35)" role="button" tabindex="0"><span class="toc-caret">▾</span><span class="toc-part-icon">🔥</span><span class="toc-l1-name">强化篇</span><span class="toc-l1-count">36</span></div><div class="toc-group" id="toc-p1" style="--acc:#e67e22;--acc-12:rgba(230,126,34,.12);--acc-22:rgba(230,126,34,.22);--acc-35:rgba(230,126,34,.35)"><div class="toc-group-inner"><div class="toc-l2 closed" data-target="toc-p1-s0" role="button" tabindex="0"><span class="toc-caret">▾</span>高等数学<span class="toc-l1-count">18</span></div><div class="toc-group toc-sub" id="toc-p1-s0" style="--acc:#e67e22;--acc-12:rgba(230,126,34,.12);--acc-22:rgba(230,126,34,.22);--acc-35:rgba(230,126,34,.35)"><div class="toc-group-inner"><a class="toc-l3" href="chapter-32.html" title="第1章 函数极限与连续（42题）"><span class="toc-num">1</span><span class="toc-name">函数极限与连续</span><span class="toc-qc">42</span></a><a class="toc-l3" href="chapter-33.html" title="第2章 数列极限（15题）"><span class="toc-num">2</span><span class="toc-name">数列极限</span><span class="toc-qc">15</span></a><a class="toc-l3" href="chapter-34.html" title="第3章 一元函数微分学的概念（25题）"><span class="toc-num">3</span><span class="toc-name">一元函数微分学的概念</span><span class="toc-qc">25</span></a><a class="toc-l3" href="chapter-35.html" title="第4章 一元函数微分学的计算（17题）"><span class="toc-num">4</span><span class="toc-name">一元函数微分学的计算</span><span class="toc-qc">17</span></a><a class="toc-l3" href="chapter-36.html" title="第5章 一元函数微分学的应用(一)——几何应用（43题）"><span class="toc-num">5</span><span class="toc-name">一元函数微分学的应用(一)——几何应用</span><span class="toc-qc">43</span></a><a class="toc-l3" href="chapter-37.html" title="第6章 一元函数微分学的应用(二)——中值定理、微分等式与微分不等式（28题）"><span class="toc-num">6</span><span class="toc-name">一元函数微分学的应用(二)——中值定理、微分等式与微分不等式</span><span class="toc-qc">28</span></a><a class="toc-l3" href="chapter-38.html" title="第7章 一元函数微分学的应用(三)——物理应用（2题）"><span class="toc-num">7</span><span class="toc-name">一元函数微分学的应用(三)——物理应用</span><span class="toc-qc">2</span></a><a class="toc-l3" href="chapter-39.html" title="第8章 一元函数积分学的概念与性质（19题）"><span class="toc-num">8</span><span class="toc-name">一元函数积分学的概念与性质</span><span class="toc-qc">19</span></a><a class="toc-l3" href="chapter-40.html" title="第9章 一元函数积分学的计算（28题）"><span class="toc-num">9</span><span class="toc-name">一元函数积分学的计算</span><span class="toc-qc">28</span></a><a class="toc-l3" href="chapter-41.html" title="第10章 一元函数积分学的应用(一)——几何应用（26题）"><span class="toc-num">10</span><span class="toc-name">一元函数积分学的应用(一)——几何应用</span><span class="toc-qc">26</span></a><a class="toc-l3" href="chapter-42.html" title="第11章 一元函数积分学的应用(二)——积分等式与积分不等式（9题）"><span class="toc-num">11</span><span class="toc-name">一元函数积分学的应用(二)——积分等式与积分不等式</span><span class="toc-qc">9</span></a><a class="toc-l3" href="chapter-43.html" title="第12章 一元函数积分学的应用(三)——物理应用（5题）"><span class="toc-num">12</span><span class="toc-name">一元函数积分学的应用(三)——物理应用</span><span class="toc-qc">5</span></a><a class="toc-l3" href="chapter-44.html" title="第13章 多元函数微分学（52题）"><span class="toc-num">13</span><span class="toc-name">多元函数微分学</span><span class="toc-qc">52</span></a><a class="toc-l3" href="chapter-45.html" title="第14章 二重积分（41题）"><span class="toc-num">14</span><span class="toc-name">二重积分</span><span class="toc-qc">41</span></a><a class="toc-l3" href="chapter-46.html" title="第15章 微分方程（52题）"><span class="toc-num">15</span><span class="toc-name">微分方程</span><span class="toc-qc">52</span></a><a class="toc-l3" href="chapter-47.html" title="第16章 无穷级数（43题）"><span class="toc-num">16</span><span class="toc-name">无穷级数</span><span class="toc-qc">43</span></a><a class="toc-l3" href="chapter-48.html" title="第17章 多元函数积分学的预备知识（15题）"><span class="toc-num">17</span><span class="toc-name">多元函数积分学的预备知识</span><span class="toc-qc">15</span></a><a class="toc-l3" href="chapter-49.html" title="第18章 多元函数积分学（29题）"><span class="toc-num">18</span><span class="toc-name">多元函数积分学</span><span class="toc-qc">29</span></a></div></div><div class="toc-l2 closed" data-target="toc-p1-s1" role="button" tabindex="0"><span class="toc-caret">▾</span>线性代数<span class="toc-l1-count">9</span></div><div class="toc-group toc-sub" id="toc-p1-s1" style="--acc:#e67e22;--acc-12:rgba(230,126,34,.12);--acc-22:rgba(230,126,34,.22);--acc-35:rgba(230,126,34,.35)"><div class="toc-group-inner"><a class="toc-l3" href="chapter-50.html" title="第1章 行列式（8题）"><span class="toc-num">1</span><span class="toc-name">行列式</span><span class="toc-qc">8</span></a><a class="toc-l3" href="chapter-51.html" title="第2章 余子式和代数余子式的计算（3题）"><span class="toc-num">2</span><span class="toc-name">余子式和代数余子式的计算</span><span class="toc-qc">3</span></a><a class="toc-l3" href="chapter-52.html" title="第3章 矩阵运算（12题）"><span class="toc-num">3</span><span class="toc-name">矩阵运算</span><span class="toc-qc">12</span></a><a class="toc-l3" href="chapter-53.html" title="第4章 矩阵的秩（5题）"><span class="toc-num">4</span><span class="toc-name">矩阵的秩</span><span class="toc-qc">5</span></a><a class="toc-l3" href="chapter-54.html" title="第5章 线性方程组（10题）"><span class="toc-num">5</span><span class="toc-name">线性方程组</span><span class="toc-qc">10</span></a><a class="toc-l3" href="chapter-55.html" title="第6章 向量组（9题）"><span class="toc-num">6</span><span class="toc-name">向量组</span><span class="toc-qc">9</span></a><a class="toc-l3" href="chapter-56.html" title="第7章 特征值与特征向量（9题）"><span class="toc-num">7</span><span class="toc-name">特征值与特征向量</span><span class="toc-qc">9</span></a><a class="toc-l3" href="chapter-57.html" title="第8章 相似理论（22题）"><span class="toc-num">8</span><span class="toc-name">相似理论</span><span class="toc-qc">22</span></a><a class="toc-l3" href="chapter-58.html" title="第9章 二次型（24题）"><span class="toc-num">9</span><span class="toc-name">二次型</span><span class="toc-qc">24</span></a></div></div><div class="toc-l2 closed" data-target="toc-p1-s2" role="button" tabindex="0"><span class="toc-caret">▾</span>概率论与数理统计<span class="toc-l1-count">9</span></div><div class="toc-group toc-sub" id="toc-p1-s2" style="--acc:#e67e22;--acc-12:rgba(230,126,34,.12);--acc-22:rgba(230,126,34,.22);--acc-35:rgba(230,126,34,.35)"><div class="toc-group-inner"><a class="toc-l3" href="chapter-59.html" title="第1章 随机事件和概率（5题）"><span class="toc-num">1</span><span class="toc-name">随机事件和概率</span><span class="toc-qc">5</span></a><a class="toc-l3" href="chapter-60.html" title="第2章 一维随机变量及其分布（4题）"><span class="toc-num">2</span><span class="toc-name">一维随机变量及其分布</span><span class="toc-qc">4</span></a><a class="toc-l3" href="chapter-61.html" title="第3章 一维随机变量函数的分布（4题）"><span class="toc-num">3</span><span class="toc-name">一维随机变量函数的分布</span><span class="toc-qc">4</span></a><a class="toc-l3" href="chapter-62.html" title="第4章 多维随机变量及其分布（6题）"><span class="toc-num">4</span><span class="toc-name">多维随机变量及其分布</span><span class="toc-qc">6</span></a><a class="toc-l3" href="chapter-63.html" title="第5章 多维随机变量函数的分布（11题）"><span class="toc-num">5</span><span class="toc-name">多维随机变量函数的分布</span><span class="toc-qc">11</span></a><a class="toc-l3" href="chapter-64.html" title="第6章 数字特征（22题）"><span class="toc-num">6</span><span class="toc-name">数字特征</span><span class="toc-qc">22</span></a><a class="toc-l3" href="chapter-65.html" title="第7章 大数定律与中心极限定理（3题）"><span class="toc-num">7</span><span class="toc-name">大数定律与中心极限定理</span><span class="toc-qc">3</span></a><a class="toc-l3" href="chapter-66.html" title="第8章 统计量及其分布（7题）"><span class="toc-num">8</span><span class="toc-name">统计量及其分布</span><span class="toc-qc">7</span></a><a class="toc-l3" href="chapter-67.html" title="第9章 参数估计与假设检验（28题）"><span class="toc-num">9</span><span class="toc-name">参数估计与假设检验</span><span class="toc-qc">28</span></a></div></div></div></div><div class="toc-l1 closed" data-target="toc-p2" style="--acc:#8e44ad;--acc-12:rgba(142,68,173,.12);--acc-22:rgba(142,68,173,.22);--acc-35:rgba(142,68,173,.35)" role="button" tabindex="0"><span class="toc-caret">▾</span><span class="toc-part-icon">🧩</span><span class="toc-l1-name">综合篇</span><span class="toc-l1-count">4</span></div><div class="toc-group" id="toc-p2" style="--acc:#8e44ad;--acc-12:rgba(142,68,173,.12);--acc-22:rgba(142,68,173,.22);--acc-35:rgba(142,68,173,.35)"><div class="toc-group-inner"><a class="toc-l3" href="chapter-68.html" title="测试卷一（22题）"><span class="toc-num">一</span><span class="toc-name">测试卷</span><span class="toc-qc">22</span></a><a class="toc-l3" href="chapter-69.html" title="测试卷二（22题）"><span class="toc-num">二</span><span class="toc-name">测试卷</span><span class="toc-qc">22</span></a><a class="toc-l3" href="chapter-70.html" title="测试卷三（22题）"><span class="toc-num">三</span><span class="toc-name">测试卷</span><span class="toc-qc">22</span></a><a class="toc-l3" href="chapter-71.html" title="测试卷四（22题）"><span class="toc-num">四</span><span class="toc-name">测试卷</span><span class="toc-qc">22</span></a></div></div></nav>
+  </aside>
+  <main class="content" id="content">
+
+<article class="question" id="q1" data-no="1">
+  <header class="q-head">
+    <span class="q-no">1</span>
+    <span class="q-kind">选择题</span>
+    <span class="star-group">
+      <button class="star-btn wrong-btn" data-cid="20" data-no="1" data-type="wrong" title="收录进错题库">✗</button>
+      <button class="star-btn good-btn" data-cid="20" data-no="1" data-type="good" title="收录进好题库">★</button>
+    </span>
+    <button class="done-btn" data-cid="20" data-no="1" title="标记本题已做">已做</button>
+  </header>
+  <div class="q-stem">设 $a,b,c$ 是方程 $x^3-2x+4=0$ 的三个根，则行列式 $\begin{vmatrix} a &amp; b &amp; c \\ b &amp; c &amp; a \\ c &amp; a &amp; b \end{vmatrix}$ 的值等于（　）.<div class="options"><span class="opt"><b class="opt-key">(A)</b><span class="opt-val">1</span></span><span class="opt"><b class="opt-key">(B)</b><span class="opt-val">0</span></span><span class="opt"><b class="opt-key">(C)</b><span class="opt-val">$-1$</span></span><span class="opt"><b class="opt-key">(D)</b><span class="opt-val">$-2$</span></span></div></div>
+  <div class="divider" aria-hidden="true"></div>
+  <section class="analysis" data-open="true">
+    <button class="fold-btn" aria-expanded="true">【解析】<span class="fold-text">收起解析</span></button>
+    <div class="analysis-wrap"><div class="analysis-inner"><div class="analysis-body">方法一　由 $a,b,c$ 是方程 $x^3-2x+4=0$ 的三个根，有
+$$x^3-2x+4=(x-a)(x-b)(x-c)=x^3-(a+b+c)x^2+(bc+ac+ab)x-abc=0,$$
+从而 $a+b+c=0$，于是
+$$\begin{vmatrix}a&amp;b&amp;c\\b&amp;c&amp;a\\c&amp;a&amp;b\end{vmatrix}=\begin{vmatrix}a+b+c&amp;a+b+c&amp;a+b+c\\b&amp;c&amp;a\\c&amp;a&amp;b\end{vmatrix}=(a+b+c)\begin{vmatrix}1&amp;1&amp;1\\b&amp;c&amp;a\\c&amp;a&amp;b\end{vmatrix}=0.$$
+方法二　方程为 $x^3-2x+4=(x+2)(x^2-2x+2)=0$. 因 $a,b,c$ 是方程 $x^3-2x+4=0$ 的三个根，不妨设 $a=-2$，则 $b,c$ 应满足 $x^2-2x+2=0$，由二次方程根与方程系数的关系，得 $b+c=-(-2)=2$，因此有 $a+b+c=0$. 于是
+$$\begin{vmatrix}a&amp;b&amp;c\\b&amp;c&amp;a\\c&amp;a&amp;b\end{vmatrix}=\begin{vmatrix}a+b+c&amp;a+b+c&amp;a+b+c\\b&amp;c&amp;a\\c&amp;a&amp;b\end{vmatrix}=(a+b+c)\begin{vmatrix}1&amp;1&amp;1\\b&amp;c&amp;a\\c&amp;a&amp;b\end{vmatrix}=0.$$</div><div class="answer-line"><span class="answer-label">最终答案</span><span class="answer-body">(B)</span></div></div></div>
+  </section>
+</article>
+<article class="question" id="q2" data-no="2">
+  <header class="q-head">
+    <span class="q-no">2</span>
+    <span class="q-kind">选择题</span>
+    <span class="star-group">
+      <button class="star-btn wrong-btn" data-cid="20" data-no="2" data-type="wrong" title="收录进错题库">✗</button>
+      <button class="star-btn good-btn" data-cid="20" data-no="2" data-type="good" title="收录进好题库">★</button>
+    </span>
+    <button class="done-btn" data-cid="20" data-no="2" title="标记本题已做">已做</button>
+  </header>
+  <div class="q-stem">行列式 $\begin{vmatrix} x &amp; 1 &amp; 0 &amp; 1 \\ 0 &amp; 1 &amp; x &amp; 1 \\ 1 &amp; x &amp; 1 &amp; 0 \\ 1 &amp; 0 &amp; 1 &amp; x \end{vmatrix}$ 展开式中的常数项为（　）.<div class="options"><span class="opt"><b class="opt-key">(A)</b><span class="opt-val">4</span></span><span class="opt"><b class="opt-key">(B)</b><span class="opt-val">2</span></span><span class="opt"><b class="opt-key">(C)</b><span class="opt-val">1</span></span><span class="opt"><b class="opt-key">(D)</b><span class="opt-val">0</span></span></div></div>
+  <div class="divider" aria-hidden="true"></div>
+  <section class="analysis" data-open="true">
+    <button class="fold-btn" aria-expanded="true">【解析】<span class="fold-text">收起解析</span></button>
+    <div class="analysis-wrap"><div class="analysis-inner"><div class="analysis-body">方法一
+$$\begin{vmatrix}x&amp;1&amp;0&amp;1\\0&amp;1&amp;x&amp;1\\1&amp;x&amp;1&amp;0\\1&amp;0&amp;1&amp;x\end{vmatrix}=\begin{vmatrix}x&amp;1&amp;0&amp;1\\0&amp;1&amp;x&amp;1\\0&amp;x&amp;0&amp;-x\\1&amp;0&amp;1&amp;x\end{vmatrix}\xlongequal{\text{按第 }1\text{ 列展开}}x\begin{vmatrix}* &amp; * &amp; *\\* &amp; * &amp; *\\* &amp; * &amp; *\end{vmatrix}-\begin{vmatrix}1&amp;0&amp;1\\1&amp;x&amp;1\\x&amp;0&amp;-x\end{vmatrix},$$
+上式中，
+$$x\begin{vmatrix}* &amp; * &amp; *\\* &amp; * &amp; *\\* &amp; * &amp; *\end{vmatrix}$$
+展开后每一项均含 $x$，且
+$$\begin{vmatrix}1&amp;0&amp;1\\1&amp;x&amp;1\\x&amp;0&amp;-x\end{vmatrix}=x\begin{vmatrix}1&amp;0&amp;1\\1&amp;x&amp;1\\1&amp;0&amp;-1\end{vmatrix}$$
+展开后每一项也含 $x$，因此
+$$\begin{vmatrix}x&amp;1&amp;0&amp;1\\0&amp;1&amp;x&amp;1\\1&amp;x&amp;1&amp;0\\1&amp;0&amp;1&amp;x\end{vmatrix}$$
+的常数项是 $0$.
+方法二　此行列式展开后为关于 $x$ 的多项式，其常数项对应于取 $x=0$ 时多项式的值，因此
+$$\begin{vmatrix}x&amp;1&amp;0&amp;1\\0&amp;1&amp;x&amp;1\\1&amp;x&amp;1&amp;0\\1&amp;0&amp;1&amp;x\end{vmatrix}$$
+的常数项是它取 $x=0$ 时的值，即
+$$\begin{vmatrix}0&amp;1&amp;0&amp;1\\0&amp;1&amp;0&amp;1\\1&amp;0&amp;1&amp;0\\1&amp;0&amp;1&amp;0\end{vmatrix},$$
+此行列式的第一行与第二行相同，故其值为 $0$.</div><div class="answer-line"><span class="answer-label">最终答案</span><span class="answer-body">(D)</span></div></div></div>
+  </section>
+</article>
+<article class="question" id="q3" data-no="3">
+  <header class="q-head">
+    <span class="q-no">3</span>
+    <span class="q-kind">选择题</span>
+    <span class="star-group">
+      <button class="star-btn wrong-btn" data-cid="20" data-no="3" data-type="wrong" title="收录进错题库">✗</button>
+      <button class="star-btn good-btn" data-cid="20" data-no="3" data-type="good" title="收录进好题库">★</button>
+    </span>
+    <button class="done-btn" data-cid="20" data-no="3" title="标记本题已做">已做</button>
+  </header>
+  <div class="q-stem">多项式 $f(x)=\begin{vmatrix} x &amp; -1 &amp; 2x &amp; -x \\ 2 &amp; x &amp; 2 &amp; 1 \\ 2 &amp; 0 &amp; -x &amp; -1 \\ -1 &amp; 2 &amp; 1 &amp; x \end{vmatrix}$ 的常数项为（　）.<div class="options"><span class="opt"><b class="opt-key">(A)</b><span class="opt-val">2</span></span><span class="opt"><b class="opt-key">(B)</b><span class="opt-val">4</span></span><span class="opt"><b class="opt-key">(C)</b><span class="opt-val">6</span></span><span class="opt"><b class="opt-key">(D)</b><span class="opt-val">8</span></span></div></div>
+  <div class="divider" aria-hidden="true"></div>
+  <section class="analysis" data-open="true">
+    <button class="fold-btn" aria-expanded="true">【解析】<span class="fold-text">收起解析</span></button>
+    <div class="analysis-wrap"><div class="analysis-inner"><div class="analysis-body">要求多项式的常数项，只需令 $x=0$ 求行列式的值即可，故
+$$f(0)=\begin{vmatrix}0&amp;-1&amp;0&amp;0\\2&amp;0&amp;2&amp;1\\2&amp;0&amp;0&amp;-1\\-1&amp;2&amp;1&amp;0\end{vmatrix}=\begin{vmatrix}2&amp;2&amp;1\\2&amp;0&amp;-1\\-1&amp;1&amp;0\end{vmatrix}=6.$$</div><div class="answer-line"><span class="answer-label">最终答案</span><span class="answer-body">(C)</span></div></div></div>
+  </section>
+</article>
+<article class="question" id="q4" data-no="4">
+  <header class="q-head">
+    <span class="q-no">4</span>
+    <span class="q-kind">选择题</span>
+    <span class="star-group">
+      <button class="star-btn wrong-btn" data-cid="20" data-no="4" data-type="wrong" title="收录进错题库">✗</button>
+      <button class="star-btn good-btn" data-cid="20" data-no="4" data-type="good" title="收录进好题库">★</button>
+    </span>
+    <button class="done-btn" data-cid="20" data-no="4" title="标记本题已做">已做</button>
+  </header>
+  <div class="q-stem">不恒为零的函数 $f(x)=\begin{vmatrix} a_1+x &amp; b_1+x &amp; c_1+x \\ a_2+x &amp; b_2+x &amp; c_2+x \\ a_3+x &amp; b_3+x &amp; c_3+x \end{vmatrix}$（　）.<div class="options"><span class="opt"><b class="opt-key">(A)</b><span class="opt-val">没有零点</span></span><span class="opt"><b class="opt-key">(B)</b><span class="opt-val">至多有 1 个零点</span></span><span class="opt"><b class="opt-key">(C)</b><span class="opt-val">恰有 2 个零点</span></span><span class="opt"><b class="opt-key">(D)</b><span class="opt-val">恰有 3 个零点</span></span></div></div>
+  <div class="divider" aria-hidden="true"></div>
+  <section class="analysis" data-open="true">
+    <button class="fold-btn" aria-expanded="true">【解析】<span class="fold-text">收起解析</span></button>
+    <div class="analysis-wrap"><div class="analysis-inner"><div class="analysis-body">在
+$$f(x)=\begin{vmatrix}a_1+x&amp;b_1+x&amp;c_1+x\\a_2+x&amp;b_2+x&amp;c_2+x\\a_3+x&amp;b_3+x&amp;c_3+x\end{vmatrix}$$
+中，将第 1 列乘 $-1$ 分别加到第 2, 3 列上得
+$$f(x)=\begin{vmatrix}a_1+x&amp;b_1+x&amp;c_1+x\\a_2+x&amp;b_2+x&amp;c_2+x\\a_3+x&amp;b_3+x&amp;c_3+x\end{vmatrix}=\begin{vmatrix}a_1+x&amp;b_1-a_1&amp;c_1-a_1\\a_2+x&amp;b_2-a_2&amp;c_2-a_2\\a_3+x&amp;b_3-a_3&amp;c_3-a_3\end{vmatrix}$$
+$$=\begin{vmatrix}a_1&amp;b_1-a_1&amp;c_1-a_1\\a_2&amp;b_2-a_2&amp;c_2-a_2\\a_3&amp;b_3-a_3&amp;c_3-a_3\end{vmatrix}+x\begin{vmatrix}1&amp;b_1-a_1&amp;c_1-a_1\\1&amp;b_2-a_2&amp;c_2-a_2\\1&amp;b_3-a_3&amp;c_3-a_3\end{vmatrix}.$$
+当
+$$\begin{vmatrix}1&amp;b_1-a_1&amp;c_1-a_1\\1&amp;b_2-a_2&amp;c_2-a_2\\1&amp;b_3-a_3&amp;c_3-a_3\end{vmatrix}=0$$
+时，$f(x)$ 是常数，它没有零点；
+当
+$$\begin{vmatrix}1&amp;b_1-a_1&amp;c_1-a_1\\1&amp;b_2-a_2&amp;c_2-a_2\\1&amp;b_3-a_3&amp;c_3-a_3\end{vmatrix}\neq 0$$
+时，$f(x)$ 是 $x$ 的一次多项式，它只有一个零点.</div><div class="answer-line"><span class="answer-label">最终答案</span><span class="answer-body">(B)</span></div></div></div>
+  </section>
+</article>
+<article class="question" id="q5" data-no="5">
+  <header class="q-head">
+    <span class="q-no">5</span>
+    <span class="q-kind">选择题</span>
+    <span class="star-group">
+      <button class="star-btn wrong-btn" data-cid="20" data-no="5" data-type="wrong" title="收录进错题库">✗</button>
+      <button class="star-btn good-btn" data-cid="20" data-no="5" data-type="good" title="收录进好题库">★</button>
+    </span>
+    <button class="done-btn" data-cid="20" data-no="5" title="标记本题已做">已做</button>
+  </header>
+  <div class="q-stem">若 $f(x)=\begin{vmatrix} 3x+1 &amp; x+11 &amp; x-2 \\ x+1 &amp; x+4 &amp; -1 \\ x &amp; 7 &amp; x-1 \end{vmatrix}$，则 $f(x)$ 的拐点为（　）.<div class="options"><span class="opt"><b class="opt-key">(A)</b><span class="opt-val">$(1,7)$</span></span><span class="opt"><b class="opt-key">(B)</b><span class="opt-val">$(-1,-1)$</span></span><span class="opt"><b class="opt-key">(C)</b><span class="opt-val">$(0,0)$</span></span><span class="opt"><b class="opt-key">(D)</b><span class="opt-val">$(-2,-2)$</span></span></div></div>
+  <div class="divider" aria-hidden="true"></div>
+  <section class="analysis" data-open="true">
+    <button class="fold-btn" aria-expanded="true">【解析】<span class="fold-text">收起解析</span></button>
+    <div class="analysis-wrap"><div class="analysis-inner"><div class="analysis-body">$$f(x)\xlongequal{r_3-r_2-r_1}\begin{vmatrix}x&amp;0&amp;0\\x+1&amp;x+4&amp;-1\\x&amp;7&amp;x-1\end{vmatrix}=x\begin{vmatrix}x+4&amp;-1\\7&amp;x-1\end{vmatrix}$$
+$$=x(x^2+3x+3)=x^3+3x^2+3x,$$
+$$f'(x)=3x^2+6x+3=3(x+1)^2.$$
+又 $f''(x)=6x+6$，$f''(-1)=0$，$f'''(x)=6\neq 0$. 所以 $f(x)$ 的拐点为 $(-1,-1)$.</div><div class="answer-line"><span class="answer-label">最终答案</span><span class="answer-body">(B)</span></div></div></div>
+  </section>
+</article>
+<article class="question" id="q6" data-no="6">
+  <header class="q-head">
+    <span class="q-no">6</span>
+    <span class="q-kind">选择题</span>
+    <span class="star-group">
+      <button class="star-btn wrong-btn" data-cid="20" data-no="6" data-type="wrong" title="收录进错题库">✗</button>
+      <button class="star-btn good-btn" data-cid="20" data-no="6" data-type="good" title="收录进好题库">★</button>
+    </span>
+    <button class="done-btn" data-cid="20" data-no="6" title="标记本题已做">已做</button>
+  </header>
+  <div class="q-stem">设 $D=\begin{vmatrix} 1 &amp; -3 &amp; 1 &amp; -2 \\ 2 &amp; -5 &amp; -2 &amp; -2 \\ 0 &amp; -4 &amp; 5 &amp; 1 \\ -3 &amp; 9 &amp; -6 &amp; 7 \end{vmatrix}$，$M_{3j}$ 表示 $D$ 中第 3 行第 $j$ 列元素的余子式（$j=1,2,3,4$），则 $M_{31}+3M_{32}-2M_{33}+2M_{34}=$（　）.<div class="options"><span class="opt"><b class="opt-key">(A)</b><span class="opt-val">0</span></span><span class="opt"><b class="opt-key">(B)</b><span class="opt-val">1</span></span><span class="opt"><b class="opt-key">(C)</b><span class="opt-val">$-2$</span></span><span class="opt"><b class="opt-key">(D)</b><span class="opt-val">$-3$</span></span></div></div>
+  <div class="divider" aria-hidden="true"></div>
+  <section class="analysis" data-open="true">
+    <button class="fold-btn" aria-expanded="true">【解析】<span class="fold-text">收起解析</span></button>
+    <div class="analysis-wrap"><div class="analysis-inner"><div class="analysis-body">记 $A_{3j}$ 表示 $D$ 中第 3 行第 $j$ 列元素的代数余子式，则 $A_{3j}=(-1)^{3+j}M_{3j}\,(j=1,2,3,4)$. 对 $D$ 的第 1 行元素利用代数余子式的性质，得
+$$A_{31}-3A_{32}+A_{33}-2A_{34}=0,$$
+即
+$$M_{31}+3M_{32}+M_{33}+2M_{34}=0,$$
+所以
+$$M_{31}+3M_{32}-2M_{33}+2M_{34}=-3M_{33}=-3\begin{vmatrix}1&amp;-3&amp;-2\\2&amp;-5&amp;-2\\-3&amp;9&amp;7\end{vmatrix}=-3.$$</div><div class="answer-line"><span class="answer-label">最终答案</span><span class="answer-body">(D)</span></div></div></div>
+  </section>
+</article>
+<article class="question" id="q7" data-no="7">
+  <header class="q-head">
+    <span class="q-no">7</span>
+    <span class="q-kind">填空题</span>
+    <span class="star-group">
+      <button class="star-btn wrong-btn" data-cid="20" data-no="7" data-type="wrong" title="收录进错题库">✗</button>
+      <button class="star-btn good-btn" data-cid="20" data-no="7" data-type="good" title="收录进好题库">★</button>
+    </span>
+    <button class="done-btn" data-cid="20" data-no="7" title="标记本题已做">已做</button>
+  </header>
+  <div class="q-stem">$\begin{vmatrix} 2 &amp; 1 &amp; 0 &amp; -1 \\ -1 &amp; 2 &amp; -5 &amp; 3 \\ 3 &amp; 0 &amp; a &amp; b \\ 1 &amp; -3 &amp; 5 &amp; 0 \end{vmatrix}-\begin{vmatrix} 2 &amp; 1 &amp; 0 &amp; -1 \\ -1 &amp; 2 &amp; -5 &amp; 3 \\ 3 &amp; 0 &amp; a &amp; b \\ 1 &amp; -1 &amp; 1 &amp; 0 \end{vmatrix}=\underline{\quad\quad}.$</div>
+  <div class="divider" aria-hidden="true"></div>
+  <section class="analysis" data-open="true">
+    <button class="fold-btn" aria-expanded="true">【解析】<span class="fold-text">收起解析</span></button>
+    <div class="analysis-wrap"><div class="analysis-inner"><div class="analysis-body">$$\begin{vmatrix}2&amp;1&amp;0&amp;-1\\-1&amp;2&amp;-5&amp;3\\3&amp;0&amp;a&amp;b\\1&amp;-3&amp;5&amp;0\end{vmatrix}-\begin{vmatrix}2&amp;1&amp;0&amp;-1\\-1&amp;2&amp;-5&amp;3\\3&amp;0&amp;a&amp;b\\1&amp;-1&amp;1&amp;0\end{vmatrix}=\begin{vmatrix}2&amp;1&amp;0&amp;-1\\-1&amp;2&amp;-5&amp;3\\3&amp;0&amp;a&amp;b\\0&amp;-2&amp;4&amp;0\end{vmatrix}$$
+$$=\begin{vmatrix}0&amp;0&amp;0&amp;-1\\5&amp;5&amp;-5&amp;3\\3+2b&amp;b&amp;a&amp;b\\0&amp;-2&amp;4&amp;0\end{vmatrix}=(-1)\cdot(-1)^{1+4}\begin{vmatrix}5&amp;5&amp;-5\\3+2b&amp;b&amp;a\\0&amp;-2&amp;4\end{vmatrix}$$
+$$=5\begin{vmatrix}1&amp;1&amp;-1\\3+2b&amp;b&amp;a\\0&amp;-2&amp;4\end{vmatrix}=5\begin{vmatrix}1&amp;1&amp;1\\3+2b&amp;b&amp;a+2b\\0&amp;-2&amp;0\end{vmatrix}$$
+$$=10(a-3).$$</div><div class="answer-line"><span class="answer-label">最终答案</span><span class="answer-body">10(a-3)</span></div></div></div>
+  </section>
+</article>
+<article class="question" id="q8" data-no="8">
+  <header class="q-head">
+    <span class="q-no">8</span>
+    <span class="q-kind">填空题</span>
+    <span class="star-group">
+      <button class="star-btn wrong-btn" data-cid="20" data-no="8" data-type="wrong" title="收录进错题库">✗</button>
+      <button class="star-btn good-btn" data-cid="20" data-no="8" data-type="good" title="收录进好题库">★</button>
+    </span>
+    <button class="done-btn" data-cid="20" data-no="8" title="标记本题已做">已做</button>
+  </header>
+  <div class="q-stem">设行列式 $D=\begin{vmatrix} 2 &amp; 0 &amp; -1 &amp; 1 \\ 3 &amp; 1 &amp; 0 &amp; 1 \\ 4 &amp; 1 &amp; 1 &amp; 0 \\ 5 &amp; -1 &amp; 0 &amp; a \end{vmatrix}$，$A_{ij}$ 表示元素 $a_{ij}$（$i,j=1,2,3,4$）的代数余子式. 若 $A_{11}-A_{21}+A_{41}=4$，则 $a=\underline{\quad\quad}$.</div>
+  <div class="divider" aria-hidden="true"></div>
+  <section class="analysis" data-open="true">
+    <button class="fold-btn" aria-expanded="true">【解析】<span class="fold-text">收起解析</span></button>
+    <div class="analysis-wrap"><div class="analysis-inner"><div class="analysis-body">由行列式的展开定理，得
+$$A_{11}-A_{21}+A_{41}=\begin{vmatrix}1&amp;0&amp;-1&amp;1\\-1&amp;1&amp;0&amp;1\\0&amp;1&amp;1&amp;0\\1&amp;-1&amp;0&amp;a\end{vmatrix}=\begin{vmatrix}1&amp;0&amp;-1&amp;1\\0&amp;1&amp;-1&amp;2\\0&amp;1&amp;1&amp;0\\0&amp;-1&amp;1&amp;a-1\end{vmatrix}$$
+$$=\begin{vmatrix}1&amp;-1&amp;2\\1&amp;1&amp;0\\-1&amp;1&amp;a-1\end{vmatrix}=2a+2,$$
+又 $A_{11}-A_{21}+A_{41}=4$，故 $a=1$.
+【注】本题也可以直接用代数余子式的定义进行计算. 注意行列式 $\begin{vmatrix}1&amp;0&amp;-1&amp;1\\-1&amp;1&amp;0&amp;1\\0&amp;1&amp;1&amp;0\\1&amp;-1&amp;0&amp;a\end{vmatrix}$ 与行列式 $\begin{vmatrix}2&amp;0&amp;-1&amp;1\\3&amp;1&amp;0&amp;1\\4&amp;1&amp;1&amp;0\\5&amp;-1&amp;0&amp;a\end{vmatrix}$ 第 1 列元素的代数余子式相同.</div><div class="answer-line"><span class="answer-label">最终答案</span><span class="answer-body">1</span></div></div></div>
+  </section>
+</article>
+<article class="question" id="q9" data-no="9">
+  <header class="q-head">
+    <span class="q-no">9</span>
+    <span class="q-kind">填空题</span>
+    <span class="star-group">
+      <button class="star-btn wrong-btn" data-cid="20" data-no="9" data-type="wrong" title="收录进错题库">✗</button>
+      <button class="star-btn good-btn" data-cid="20" data-no="9" data-type="good" title="收录进好题库">★</button>
+    </span>
+    <button class="done-btn" data-cid="20" data-no="9" title="标记本题已做">已做</button>
+  </header>
+  <div class="q-stem">设 $x\neq 0$，则 $D_4=\begin{vmatrix} x &amp; x &amp; 0 &amp; 0 \\ 1 &amp; 1+2x &amp; 2x &amp; 0 \\ 0 &amp; 2 &amp; 2+3x &amp; 3x \\ 0 &amp; 0 &amp; 3 &amp; 3+4x \end{vmatrix}=\underline{\quad\quad}$.</div>
+  <div class="divider" aria-hidden="true"></div>
+  <section class="analysis" data-open="true">
+    <button class="fold-btn" aria-expanded="true">【解析】<span class="fold-text">收起解析</span></button>
+    <div class="analysis-wrap"><div class="analysis-inner"><div class="analysis-body">方法一　利用行列式性质，则
+$$D_4=x\begin{vmatrix}1&amp;1&amp;0&amp;0\\1&amp;1+2x&amp;2x&amp;0\\0&amp;2&amp;2+3x&amp;3x\\0&amp;0&amp;3&amp;3+4x\end{vmatrix}=x\begin{vmatrix}1&amp;1&amp;0&amp;0\\0&amp;2x&amp;2x&amp;0\\0&amp;2&amp;2+3x&amp;3x\\0&amp;0&amp;3&amp;3+4x\end{vmatrix}$$
+$$=x\cdot 2x\begin{vmatrix}1&amp;1&amp;0&amp;0\\0&amp;1&amp;1&amp;0\\0&amp;2&amp;2+3x&amp;3x\\0&amp;0&amp;3&amp;3+4x\end{vmatrix}=x\cdot 2x\begin{vmatrix}1&amp;1&amp;0&amp;0\\0&amp;1&amp;1&amp;0\\0&amp;0&amp;3x&amp;3x\\0&amp;0&amp;3&amp;3+4x\end{vmatrix}$$
+$$=x\cdot 2x\cdot 3x\begin{vmatrix}1&amp;1&amp;0&amp;0\\0&amp;1&amp;1&amp;0\\0&amp;0&amp;1&amp;1\\0&amp;0&amp;0&amp;4x\end{vmatrix}=x\cdot 2x\cdot 3x\cdot 4x=24x^4.$$
+方法二
+$$D_4=(3+4x)D_3-9xD_2=(3+4x)\left[(2+3x)D_2-4xD_1\right]-9xD_2.$$
+又 $D_1=x$，$D_2=\begin{vmatrix}x&amp;x\\1&amp;1+2x\end{vmatrix}=2x^2$，故
+$$D_4=(3+4x)\left[(2+3x)\cdot 2x^2-4x^2\right]-9x\cdot 2x^2=(3+4x)\cdot 6x^3-18x^3=24x^4.$$
+【注】① $D_n=\begin{vmatrix}a_1&amp;b_1&amp;&amp;&amp;\\c_2&amp;a_2&amp;b_2&amp;&amp;\\&amp;c_3&amp;a_3&amp;b_3&amp;\\&amp;&amp;\ddots&amp;\ddots&amp;\ddots\\&amp;&amp;&amp;c_{n-1}&amp;a_{n-1}&amp;b_{n-1}\\&amp;&amp;&amp;&amp;c_n&amp;a_n\end{vmatrix}=a_nD_{n-1}-b_{n-1}c_nD_{n-2}$，
+这可以作为递推的开端，往下就方便多了.
+② 注意 $D_n$ 元素分布规律为“左上至右下”阶数增加，即 $D_1=a_1$，$D_2=\begin{vmatrix}a_1&amp;b_1\\c_2&amp;a_2\end{vmatrix}$，$D_3=\begin{vmatrix}a_1&amp;b_1&amp;0\\c_2&amp;a_2&amp;b_2\\0&amp;c_3&amp;a_3\end{vmatrix}$，……，别弄反了.</div><div class="answer-line"><span class="answer-label">最终答案</span><span class="answer-body">24x^4</span></div></div></div>
+  </section>
+</article>
+<article class="question" id="q10" data-no="10">
+  <header class="q-head">
+    <span class="q-no">10</span>
+    <span class="q-kind">填空题</span>
+    <span class="star-group">
+      <button class="star-btn wrong-btn" data-cid="20" data-no="10" data-type="wrong" title="收录进错题库">✗</button>
+      <button class="star-btn good-btn" data-cid="20" data-no="10" data-type="good" title="收录进好题库">★</button>
+    </span>
+    <button class="done-btn" data-cid="20" data-no="10" title="标记本题已做">已做</button>
+  </header>
+  <div class="q-stem">设 $\boldsymbol{A}$ 是 3 阶矩阵，$\boldsymbol{\alpha}_1,\boldsymbol{\alpha}_2,\boldsymbol{\alpha}_3$ 是 3 维线性无关列向量，且满足 $\boldsymbol{A}\boldsymbol{\alpha}_1=\boldsymbol{\alpha}_1+2\boldsymbol{\alpha}_2+\boldsymbol{\alpha}_3$，$\boldsymbol{A}\boldsymbol{\alpha}_2=2\boldsymbol{\alpha}_1+\boldsymbol{\alpha}_2+\boldsymbol{\alpha}_3$，$\boldsymbol{A}\boldsymbol{\alpha}_3=\boldsymbol{\alpha}_1+\boldsymbol{\alpha}_2+2\boldsymbol{\alpha}_3$，则 $|\boldsymbol{A}|=\underline{\quad\quad}$.</div>
+  <div class="divider" aria-hidden="true"></div>
+  <section class="analysis" data-open="true">
+    <button class="fold-btn" aria-expanded="true">【解析】<span class="fold-text">收起解析</span></button>
+    <div class="analysis-wrap"><div class="analysis-inner"><div class="analysis-body">由题设条件 $A\alpha_1=\alpha_1+2\alpha_2+\alpha_3$，$A\alpha_2=2\alpha_1+\alpha_2+\alpha_3$，$A\alpha_3=\alpha_1+\alpha_2+2\alpha_3$，故
+$$A[\alpha_1,\alpha_2,\alpha_3]=[\alpha_1+2\alpha_2+\alpha_3,\,2\alpha_1+\alpha_2+\alpha_3,\,\alpha_1+\alpha_2+2\alpha_3]=[\alpha_1,\alpha_2,\alpha_3]\begin{bmatrix}1&amp;2&amp;1\\2&amp;1&amp;1\\1&amp;1&amp;2\end{bmatrix}.$$
+方法一　两边取行列式，得
+$$\left|A[\alpha_1,\alpha_2,\alpha_3]\right|=\left|A\right|\left|[\alpha_1,\alpha_2,\alpha_3]\right|=\left|[\alpha_1,\alpha_2,\alpha_3]\begin{bmatrix}1&amp;2&amp;1\\2&amp;1&amp;1\\1&amp;1&amp;2\end{bmatrix}\right|=\left|[\alpha_1,\alpha_2,\alpha_3]\right|\begin{vmatrix}1&amp;2&amp;1\\2&amp;1&amp;1\\1&amp;1&amp;2\end{vmatrix},$$
+因为 $\alpha_1,\alpha_2,\alpha_3$ 线性无关，所以 $\left|[\alpha_1,\alpha_2,\alpha_3]\right|\neq 0$，可得
+$$\left|A\right|=\begin{vmatrix}1&amp;2&amp;1\\2&amp;1&amp;1\\1&amp;1&amp;2\end{vmatrix}=-4.$$
+方法二　因为 $\alpha_1,\alpha_2,\alpha_3$ 线性无关，记 $P=[\alpha_1,\alpha_2,\alpha_3]$，则 $P$ 是可逆矩阵，从而可得
+$$AP=P\begin{bmatrix}1&amp;2&amp;1\\2&amp;1&amp;1\\1&amp;1&amp;2\end{bmatrix},\text{ 即 }P^{-1}AP=\begin{bmatrix}1&amp;2&amp;1\\2&amp;1&amp;1\\1&amp;1&amp;2\end{bmatrix},$$
+又因为相似矩阵有相同的行列式，所以
+$$\left|A\right|=\begin{vmatrix}1&amp;2&amp;1\\2&amp;1&amp;1\\1&amp;1&amp;2\end{vmatrix}=-4.$$</div><div class="answer-line"><span class="answer-label">最终答案</span><span class="answer-body">-4</span></div></div></div>
+  </section>
+</article>
+    <div class="chapter-footer">
+      <a class="chapter-link" href="chapter-19.html">上一章：第18章 多元函数积分学</a>
+      <a class="chapter-link" href="chapter-21.html">下一章：第2章 矩阵</a>
+    </div>
+    <button id="to-top" title="回到顶部">↑</button>
+  </main>
+</div>
+<script>window.CHAPTER_META = {"cid": 20, "total": 10, "lazy": false};</script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script defer src="../assets/script.js?v6"></script>
+</body>
+</html>
